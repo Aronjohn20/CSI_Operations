@@ -1,13 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { LayoutDashboard, Users, Calendar, Sun, Moon } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { LayoutDashboard, Users, Calendar, Sun, Moon, LogOut } from "lucide-react";
 import { useTheme } from "@/components/ThemeContext";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { theme, toggleTheme } = useTheme();
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      router.replace("/login");
+      router.refresh();
+    }
+  };
 
   const navItems = [
     { name: "Overview", href: "/", icon: LayoutDashboard },
@@ -78,9 +88,17 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Footer */}
-      <div className="px-5 py-3 border-t border-csi-border">
-        <p className="text-xs text-csi-textDim font-mono">CSI Operations v1.2</p>
+      {/* Sign Out & Footer */}
+      <div className="px-4 py-3 border-t border-csi-border space-y-2.5">
+        <button
+          onClick={handleLogout}
+          type="button"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs font-bold transition"
+        >
+          <LogOut className="w-3.5 h-3.5" />
+          <span>Sign Out</span>
+        </button>
+        <p className="text-xs text-csi-textDim font-mono px-1">CSI Operations v1.2</p>
       </div>
     </aside>
   );

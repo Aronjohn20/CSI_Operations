@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
+import AppShell from "@/components/AppShell";
 import { ThemeProvider } from "@/components/ThemeContext";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -38,10 +38,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} min-h-screen bg-csi-bg text-csi-text flex text-[18px] transition-colors duration-200`}>
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-1 ml-60 px-8 py-8 transition-colors duration-200">
-            {children}
-          </main>
+          <AppShell>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>
