@@ -144,10 +144,7 @@ export default function EventContainerPage() {
         throw new Error(data.error || "Failed to create form in Google Drive.");
       }
 
-      const bitlyUrl =
-        data.bitlyUrl ||
-        event.bitly_url ||
-        `https://bit.ly/csi-${event.event_name.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8)}`;
+      const bitlyUrl = data.bitlyUrl || event.bitly_url || "";
 
       const updated: CSIEvent = {
         ...event,
@@ -157,7 +154,7 @@ export default function EventContainerPage() {
         google_sheet_url: data.sheetUrl,
         google_sheet_id: data.sheetId,
         registration_url: data.formUrl,
-        bitly_url: bitlyUrl,
+        ...(bitlyUrl ? { bitly_url: bitlyUrl } : {}),
         is_registration_closed: false,
       };
 
@@ -971,9 +968,8 @@ export default function EventContainerPage() {
       : "all";
 
   const mockRegUrl = event.google_form_url || `https://forms.gle/csi-${event.id}`;
-  const effectiveBitlyUrl =
-    event.bitly_url ||
-    `https://bit.ly/csi-${event.event_name.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8)}`;
+  const effectiveBitlyUrl = event.bitly_url || "";
+  const exportBitlyUrl = effectiveBitlyUrl || "Pending (Create Registration Form in Drive first)";
   const mockBitlyUrl = effectiveBitlyUrl;
   const mockFeedbackUrl = `https://forms.gle/csi-feedback-${event.id}`;
 
@@ -1178,7 +1174,7 @@ export default function EventContainerPage() {
                       rsmsDescription,
                       coordinatorListWithClass,
                       facultyCoordinator,
-                      effectiveBitlyUrl
+                      exportBitlyUrl
                     )
                   }
                   className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-[16px] font-bold flex items-center gap-2 transition shadow"
@@ -1199,7 +1195,7 @@ export default function EventContainerPage() {
                       rsmsDescription,
                       coordinatorListWithClass,
                       facultyCoordinator,
-                      effectiveBitlyUrl
+                      exportBitlyUrl
                     )
                   }
                   className="px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
@@ -1210,7 +1206,7 @@ export default function EventContainerPage() {
                 </button>
                 <button
                   onClick={() => {
-                    const fullNoticeText = `${event.event_name.toUpperCase()}\n\n${rsmsDescription}\n\nDate: ${formattedDateFull}\nTime: ${timeFormatted}\n${venueLabel}: ${event.venue}\n\nStudent Coordinators:\n${coordinatorListWithClass.join("\n")}\n\nFaculty Coordinator: ${facultyCoordinator}\n\nRegistration Link: ${effectiveBitlyUrl}`;
+                    const fullNoticeText = `${event.event_name.toUpperCase()}\n\n${rsmsDescription}\n\nDate: ${formattedDateFull}\nTime: ${timeFormatted}\n${venueLabel}: ${event.venue}\n\nStudent Coordinators:\n${coordinatorListWithClass.join("\n")}\n\nFaculty Coordinator: ${facultyCoordinator}\n\nRegistration Link: ${exportBitlyUrl}`;
                     copyToClipboard(fullNoticeText, "rsmsNotice");
                   }}
                   className="px-4 py-2 rounded-lg bg-purple-900/50 hover:bg-purple-800 text-purple-200 border border-purple-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
@@ -1247,14 +1243,20 @@ export default function EventContainerPage() {
 
               <p>
                 Registration Link:{" "}
-                <a
-                  href={effectiveBitlyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:text-blue-300 underline font-sans font-medium"
-                >
-                  {effectiveBitlyUrl}
-                </a>
+                {effectiveBitlyUrl ? (
+                  <a
+                    href={effectiveBitlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:text-blue-300 underline font-sans font-medium"
+                  >
+                    {effectiveBitlyUrl}
+                  </a>
+                ) : (
+                  <span className="text-amber-400 font-sans text-sm font-medium italic">
+                    Pending — Click &ldquo;Create Registration Form in Drive&rdquo; to generate Bitly link
+                  </span>
+                )}
               </p>
             </div>
           </div>
@@ -1484,7 +1486,7 @@ export default function EventContainerPage() {
                             Cancel
                           </button>
                         </div>
-                      ) : (
+                      ) : effectiveBitlyUrl ? (
                         <a
                           href={effectiveBitlyUrl}
                           target="_blank"
@@ -1493,6 +1495,10 @@ export default function EventContainerPage() {
                         >
                           {effectiveBitlyUrl}
                         </a>
+                      ) : (
+                        <span className="text-amber-400/90 font-mono text-xs italic">
+                          Pending — generated after Drive form creation
+                        </span>
                       )}
                     </div>
 
@@ -1690,13 +1696,17 @@ export default function EventContainerPage() {
                 >
                   {copiedSection === "regUrl" ? "Copied Form Link!" : "Copy Public Link"}
                 </button>
-                <span className="text-slate-600">•</span>
-                <button
-                  onClick={() => copyToClipboard(effectiveBitlyUrl, "bitlyUrlBottom")}
-                  className="text-[16px] text-cyan-300 hover:text-white font-bold underline"
-                >
-                  {copiedSection === "bitlyUrlBottom" ? "Copied Bitly!" : "Copy Bitly Link"}
-                </button>
+                {effectiveBitlyUrl && (
+                  <>
+                    <span className="text-slate-600">•</span>
+                    <button
+                      onClick={() => copyToClipboard(effectiveBitlyUrl, "bitlyUrlBottom")}
+                      className="text-[16px] text-cyan-300 hover:text-white font-bold underline"
+                    >
+                      {copiedSection === "bitlyUrlBottom" ? "Copied Bitly!" : "Copy Bitly Link"}
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>
