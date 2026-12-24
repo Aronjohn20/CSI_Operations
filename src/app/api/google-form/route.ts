@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { authorizeRequest } from "@/lib/auth";
 
 async function shortenWithBitly(longUrl: string): Promise<string | null> {
   const token = process.env.BITLY_ACCESS_TOKEN;
@@ -34,6 +35,14 @@ async function shortenWithBitly(longUrl: string): Promise<string | null> {
 
 export async function POST(req: Request) {
   try {
+    const auth = await authorizeRequest(req, ["admin", "coordinator"]);
+    if (!auth.authorized) {
+      return NextResponse.json(
+        { success: false, error: auth.error },
+        { status: auth.status }
+      );
+    }
+
     const payload = await req.json();
     const action = payload.action || "";
 

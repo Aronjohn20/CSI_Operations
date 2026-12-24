@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { authorizeRequest } from "@/lib/auth";
 import { exec } from "child_process";
 import fs from "fs";
 import path from "path";
@@ -12,6 +13,14 @@ const execAsync = promisify(exec);
 // On Linux (Vercel), we cleanly signal fallbackToVector so client-side vector certificates render.
 export async function POST(req: NextRequest) {
   try {
+    const auth = await authorizeRequest(req, ["admin", "coordinator"]);
+    if (!auth.authorized) {
+      return NextResponse.json(
+        { success: false, error: auth.error },
+        { status: auth.status }
+      );
+    }
+
     const body = await req.json();
     const { action, items, pptxBase64 } = body;
 

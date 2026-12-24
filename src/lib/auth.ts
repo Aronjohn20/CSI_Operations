@@ -8,9 +8,11 @@
 export const SESSION_COOKIE_NAME = "csi_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 hours
 
+export type UserRole = "admin" | "coordinator" | "viewer";
+
 export interface SessionPayload {
   sub: string;
-  role: "admin";
+  role: UserRole;
   iat: number;
   exp: number;
 }
@@ -100,11 +102,14 @@ async function getHmacKey(): Promise<CryptoKey> {
 /**
  * Signs a session payload into a compact `<payloadB64>.<sigB64>` token.
  */
-export async function signSessionToken(username: string): Promise<string> {
+export async function signSessionToken(
+  username: string,
+  role: UserRole = "admin"
+): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const payload: SessionPayload = {
     sub: username,
-    role: "admin",
+    role,
     iat: now,
     exp: now + SESSION_TTL_SECONDS,
   };
@@ -194,5 +199,51 @@ export async function verifyPbkdf2Password(password: string, storedHash: string)
   );
 
   return constantTimeEqual(new Uint8Array(derivedBits), expectedBytes);
+}
+
+/**
+ * Extracts the session cookie from a standard Request header.
+ */
+export function getSessionCookieFromHeader(cookieHeader: string | null): string | undefined {
+  if (!cookieHeader) return undefined;
+  const pairs = cookieHeader.split(";");
+  for (const pair of pairs) {
+    const idx = pair.indexOf("=");
+    if (idx === -1) continue;
+    const key = pair.slice(0, idx).trim();
+    if (key === SESSION_COOKIE_NAME) {
+      return decodeURIComponent(pair.slice(idx + 1).trim());
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Server-side authorization check (RBAC) for API Route Handlers.
+ * Returns `{ session }` if authorized, or `{ errorStatus, errorMessage }` otherwise.
+ */
+export async function authorizeRequest(
+  req: Request,
+  allowedRoles: UserRole[]
+): Promise<
+  | { authorized: true; session: SessionPayload }
+  | { authorized: false; status: 401 | 403; error: string }
+> {
+  const token = getSessionCookieFromHeader(req.headers.get("cookie"));
+  const session = await verifySessionToken(token);
+
+  if (!session) {
+    return { authorized: false, status: 401, error: "Unauthorized: please sign in." };
+  }
+
+  if (!allowedRoles.includes(session.role)) {
+    return {
+      authorized: false,
+      status: 403,
+      error: "Forbidden: you do not have permission for this action.",
+    };
+  }
+
+  return { authorized: true, session };
 }
 

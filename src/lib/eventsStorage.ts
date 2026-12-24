@@ -198,9 +198,22 @@ export function getStoredMembers(): Member[] {
 
   if (!stored) {
     localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(initialMembers));
+    localStorage.setItem("csi_semesters_migrated_v2", "1");
   } else {
     try {
       currentMembers = JSON.parse(stored);
+      // One-time migration: advance odd semester batches (S3->S4, S5->S6, S7->S8)
+      if (!localStorage.getItem("csi_semesters_migrated_v2")) {
+        currentMembers = currentMembers.map((m) => ({
+          ...m,
+          class_batch: m.class_batch
+            .replace(/\bS3\b/g, "S4")
+            .replace(/\bS5\b/g, "S6")
+            .replace(/\bS7\b/g, "S8"),
+        }));
+        localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(currentMembers));
+        localStorage.setItem("csi_semesters_migrated_v2", "1");
+      }
     } catch {
       currentMembers = initialMembers;
     }
@@ -212,6 +225,90 @@ export function getStoredMembers(): Member[] {
   }
 
   return currentMembers;
+}
+
+export function addMember(newMember: Omit<Member, "id">): Member {
+  const currentMembers = getStoredMembers();
+  const created: Member = {
+    ...newMember,
+    id: generateId(),
+  };
+  const nextMembers = [...currentMembers, created];
+  if (typeof window !== "undefined") {
+    localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(nextMembers));
+    window.dispatchEvent(new CustomEvent("csi_members_updated", { detail: nextMembers }));
+  }
+
+  if (supabase) {
+    (async () => {
+      try {
+        await supabase.from("members").insert([
+          {
+            name: created.name,
+            role: created.role,
+            domain: created.domain,
+            class_batch: created.class_batch,
+            member_type: created.member_type,
+            is_active: created.is_active,
+            events_coordinated_count: created.events_coordinated_count || 0,
+          },
+        ]);
+      } catch (err) {
+        console.warn("Supabase member insert failed:", err);
+      }
+    })();
+  }
+
+  return created;
+}
+
+export function updateMember(updated: Member): void {
+  const currentMembers = getStoredMembers();
+  const nextMembers = currentMembers.map((m) => (m.id === updated.id ? updated : m));
+  if (typeof window !== "undefined") {
+    localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(nextMembers));
+    window.dispatchEvent(new CustomEvent("csi_members_updated", { detail: nextMembers }));
+  }
+
+  if (supabase) {
+    (async () => {
+      try {
+        await supabase
+          .from("members")
+          .update({
+            name: updated.name,
+            role: updated.role,
+            domain: updated.domain,
+            class_batch: updated.class_batch,
+            member_type: updated.member_type,
+            is_active: updated.is_active,
+            events_coordinated_count: updated.events_coordinated_count,
+          })
+          .eq("id", updated.id);
+      } catch (err) {
+        console.warn("Supabase member update failed:", err);
+      }
+    })();
+  }
+}
+
+export function deleteMember(id: string): void {
+  const currentMembers = getStoredMembers();
+  const nextMembers = currentMembers.filter((m) => m.id !== id);
+  if (typeof window !== "undefined") {
+    localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(nextMembers));
+    window.dispatchEvent(new CustomEvent("csi_members_updated", { detail: nextMembers }));
+  }
+
+  if (supabase) {
+    (async () => {
+      try {
+        await supabase.from("members").delete().eq("id", id);
+      } catch (err) {
+        console.warn("Supabase member delete failed:", err);
+      }
+    })();
+  }
 }
 
 export function saveNewEvent(newEvent: Omit<CSIEvent, "id">): CSIEvent {

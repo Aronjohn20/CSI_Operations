@@ -130,7 +130,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                 </span>
               </div>
               <p className="text-sm text-slate-300 mt-0.5">
-                {step === 1 ? "Configure core event parameters" : "Assign coordinators from the 23-member roster"}
+                {step === 1 ? "Configure core event parameters" : `Assign coordinators from the ${members.length}-member roster`}
               </p>
             </div>
           </div>
