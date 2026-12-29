@@ -2,7 +2,9 @@
 
 import { useState, FormEvent, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Lock, User, Eye, EyeOff, ShieldCheck, AlertCircle, Loader2 } from "lucide-react";
+import { Eye, EyeOff, ShieldCheck, AlertCircle, Loader2 } from "lucide-react";
+import { UserIcon, LockKeyIcon } from "@phosphor-icons/react";
+import styles from "./login.module.css";
 
 function sanitizeRedirectPath(rawNext: string | null): string {
   if (!rawNext) return "/";
@@ -62,19 +64,19 @@ function LoginForm() {
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-8">
-          <div className="csi-module w-14 h-14 rounded-2xl bg-csi-purple flex items-center justify-center font-extrabold text-xl text-white shadow-lg shadow-csi-purple/30 mb-4">
+          <div className={`${styles.emblem} csi-module w-14 h-14 bg-csi-purple flex items-center justify-center text-xl text-white mb-4`}>
             OP
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-csi-text">
+          <h1 className={`${styles.title} tracking-tight text-csi-text`}>
             Operations Platform
           </h1>
-          <p className="text-sm text-csi-textMuted mt-1">
+          <p className="text-sm font-medium text-csi-textMuted mt-1">
             Sign in to access the Student Chapter Hub
           </p>
         </div>
 
         {/* Login Card */}
-        <div className="csi-panel bg-csi-surface border border-csi-border rounded-2xl p-7 shadow-xl">
+        <div className={`${styles.panel} csi-panel border p-7`}>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-csi-purpleLight mb-6">
             <ShieldCheck className="w-4 h-4" />
             <span>Protected Admin Access</span>
@@ -99,7 +101,7 @@ function LoginForm() {
                 Username or Email
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-csi-textDim absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <UserIcon weight="duotone" aria-hidden="true" className="w-5 h-5 text-csi-textMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="username"
                   name="username"
@@ -110,7 +112,7 @@ function LoginForm() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter your username"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-csi-bg border border-csi-border text-sm text-csi-text placeholder:text-csi-textDim focus:outline-none focus:ring-2 focus:ring-csi-purple focus:border-transparent transition"
+                  className="w-full pl-10 pr-4 border text-csi-text"
                 />
               </div>
             </div>
@@ -123,7 +125,7 @@ function LoginForm() {
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-csi-textDim absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <LockKeyIcon weight="duotone" aria-hidden="true" className="w-5 h-5 text-csi-textMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="password"
                   name="password"
@@ -134,7 +136,7 @@ function LoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-csi-bg border border-csi-border text-sm text-csi-text placeholder:text-csi-textDim focus:outline-none focus:ring-2 focus:ring-csi-purple focus:border-transparent transition"
+                  className="w-full pl-10 pr-11 border text-csi-text"
                 />
                 <button
                   type="button"
@@ -150,7 +152,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="csi-control csi-control--lime w-full py-2.5 px-4 rounded-xl disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-csi-purple/25 transition flex items-center justify-center gap-2"
+              className={`${styles.submit} csi-control csi-control--lime w-full py-2.5 px-4 disabled:opacity-60 flex items-center justify-center gap-2`}
             >
               {isLoading ? (
                 <>
@@ -164,7 +166,7 @@ function LoginForm() {
           </form>
         </div>
 
-        <p className="text-center text-xs text-csi-textDim mt-6 font-mono">
+        <p className="text-center text-xs text-csi-textMuted mt-6 font-mono">
           Operations v1.2 • Secured Session
         </p>
       </div>
