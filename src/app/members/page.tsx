@@ -180,7 +180,7 @@ export default function MembersPage() {
         </div>
 
         {/* Domain Filter */}
-        <div className="flex items-center gap-3">
+        <div className="flex max-w-full flex-wrap items-center gap-3 sm:flex-nowrap">
           <select
             value={filterDomain}
             onChange={(e) => setFilterDomain(e.target.value)}

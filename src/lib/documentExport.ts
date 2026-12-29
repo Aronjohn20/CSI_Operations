@@ -1,5 +1,6 @@
 import { jsPDF } from "jspdf";
 import { RSET_LOGO_BASE64, CSI_LOGO_BASE64 } from "./logosBase64";
+import { generateLocalPermissionParagraphs, PermissionParagraphs } from "./permissionLetter";
 
 /**
  * Format date helpers
@@ -503,7 +504,9 @@ export function exportPermissionPdf(
   venue: string,
   briefDescription: string = "",
   targetBranchesString: string = "eligible",
-  facultyCoordinator: string = "Dr. Tripti C (Faculty Coordinator)"
+  facultyCoordinator: string = "Dr. Tripti C (Faculty Coordinator)",
+  customParagraphs?: PermissionParagraphs,
+  mode?: string
 ) {
   const doc = new jsPDF({
     orientation: "portrait",
@@ -538,14 +541,20 @@ export function exportPermissionPdf(
   doc.text("Respected Sir,", margin, y);
   y += 7;
 
-  // Body Paragraph 1
-  const p1Text = `The Computer Society of India (CSI) Student Branch, RSET, is planning to organize a technical event titled ${eventName}. ${briefDescription || "The event is designed to introduce participants to core Computer Science concepts such as problem solving, logic, and analytical thinking through interactive challenges."}`;
+  const fallbackParas = generateLocalPermissionParagraphs({
+    eventName,
+    briefDescription,
+    branchesString: targetBranchesString,
+    mode,
+    venue,
+  });
+  const p1Text = customParagraphs?.paragraph1?.trim() || fallbackParas.paragraph1;
   const p1Lines = doc.splitTextToSize(p1Text, contentWidth);
   doc.text(p1Lines, margin, y);
   y += p1Lines.length * 5.2 + 5;
 
   // Body Paragraph 2 (Departments & Venue)
-  const p2Text = `The event is open to students from the ${targetBranchesString} departments and will be conducted in the ${venue} using a software-based platform developed by the CSI Student Branch.`;
+  const p2Text = customParagraphs?.paragraph2?.trim() || fallbackParas.paragraph2;
   const p2Lines = doc.splitTextToSize(p2Text, contentWidth);
   doc.text(p2Lines, margin, y);
   y += p2Lines.length * 5.2 + 5;
@@ -589,8 +598,20 @@ export function exportPermissionWord(
   venue: string,
   briefDescription: string = "",
   targetBranchesString: string = "eligible",
-  facultyCoordinator: string = "Dr. Tripti C (Faculty Coordinator)"
+  facultyCoordinator: string = "Dr. Tripti C (Faculty Coordinator)",
+  customParagraphs?: PermissionParagraphs,
+  mode?: string
 ) {
+  const fallbackParas = generateLocalPermissionParagraphs({
+    eventName,
+    briefDescription,
+    branchesString: targetBranchesString,
+    mode,
+    venue,
+  });
+  const p1Text = customParagraphs?.paragraph1?.trim() || fallbackParas.paragraph1;
+  const p2Text = customParagraphs?.paragraph2?.trim() || fallbackParas.paragraph2;
+
   const html = `
     <p style="margin: 0 0 3pt 0;">To</p>
     <p style="margin: 0 0 3pt 0;">The Principal,</p>
@@ -602,11 +623,11 @@ export function exportPermissionWord(
     <p style="margin: 0 0 10pt 0;">Respected Sir,</p>
 
     <p style="margin: 0 0 12pt 0; text-align: justify;">
-      The Computer Society of India (CSI) Student Branch, RSET, is planning to organize a technical event titled <strong>${eventName}</strong>. ${briefDescription || "The event is designed to introduce participants to core Computer Science concepts such as problem solving, logic, and analytical thinking through interactive challenges."}
+      ${p1Text}
     </p>
 
     <p style="margin: 0 0 12pt 0; text-align: justify;">
-      The event is open to students from the <strong>${targetBranchesString}</strong> departments and will be conducted in the <strong>${venue}</strong> using a software-based platform developed by the CSI Student Branch.
+      ${p2Text}
     </p>
 
     <p style="margin: 0 0 8pt 0;">We kindly request your permission to conduct this event as per the details given below:</p>

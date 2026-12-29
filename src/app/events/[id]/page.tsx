@@ -76,6 +76,7 @@ import {
   formatFullDateWithDay,
   formatShortSlashDate,
 } from "@/lib/documentExport";
+import { generateLocalPermissionParagraphs } from "@/lib/permissionLetter";
 
 export default function EventContainerPage() {
   const params = useParams();
@@ -107,6 +108,13 @@ export default function EventContainerPage() {
   const [isEditingBitly, setIsEditingBitly] = useState(false);
   const [customBitlyInput, setCustomBitlyInput] = useState("");
   const [isShorteningBitly, setIsShorteningBitly] = useState(false);
+
+  // Crisp Permission Letter State
+  const [permissionP1, setPermissionP1] = useState("");
+  const [permissionP2, setPermissionP2] = useState("");
+  const [isGeneratingPermission, setIsGeneratingPermission] = useState(false);
+  const [isEditingPermission, setIsEditingPermission] = useState(false);
+  const [permissionNotice, setPermissionNotice] = useState<{ type: "success" | "error" | "info"; text: string } | null>(null);
 
   // Google Sheet / Registrations Sync State
   const [isSyncModalOpen, setIsSyncModalOpen] = useState(false);
@@ -144,7 +152,9 @@ export default function EventContainerPage() {
         throw new Error(data.error || "Failed to create form in Google Drive.");
       }
 
-      const bitlyUrl = data.bitlyUrl || event.bitly_url || "";
+      // Always use freshly shortened Bitly link for the newly created Google Form
+      // (never carry over a stale/fake bitly_url from an earlier state)
+      const freshBitlyUrl = data.bitlyUrl || "";
 
       const updated: CSIEvent = {
         ...event,
@@ -154,17 +164,17 @@ export default function EventContainerPage() {
         google_sheet_url: data.sheetUrl,
         google_sheet_id: data.sheetId,
         registration_url: data.formUrl,
-        ...(bitlyUrl ? { bitly_url: bitlyUrl } : {}),
+        bitly_url: freshBitlyUrl || undefined,
         is_registration_closed: false,
       };
 
       setEvent(updated);
       updateEvent(updated);
       setDriveActionNotice({
-        type: "success",
+        type: data.bitlyUrl ? "success" : "error",
         text: data.bitlyUrl
           ? `Google Form created & shortened to Bitly: ${data.bitlyUrl}`
-          : "Google Form & Responses Sheet created directly in your CSI Google Drive!",
+          : `Google Form created, but Bitly shortening failed: ${data.bitlyError || "Verify BITLY_ACCESS_TOKEN in .env.local / Vercel."}`,
       });
     } catch (err: any) {
       setDriveActionNotice({
@@ -995,6 +1005,54 @@ export default function EventContainerPage() {
   // RSMS Notice description (Standard format from approved template without brief description/impromptu)
   const rsmsDescription = `The Computer Society of India SB RSET, is conducting ${event.mode === "Online" ? "an online competition" : "a technical event"}, ${event.event_name}, for students of all years.`;
 
+  const defaultPermissionParas = generateLocalPermissionParagraphs({
+    eventName: event.event_name,
+    briefDescription: event.brief_description,
+    branchesString,
+    mode: event.mode,
+    venue: event.venue,
+  });
+  const activePermissionP1 = permissionP1 || defaultPermissionParas.paragraph1;
+  const activePermissionP2 = permissionP2 || defaultPermissionParas.paragraph2;
+
+  const handleGenerateCrispPermission = async () => {
+    setIsGeneratingPermission(true);
+    setPermissionNotice(null);
+    try {
+      const res = await fetch("/api/summarize-permission", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          eventName: event.event_name,
+          briefDescription: event.brief_description || "",
+          branchesString,
+          mode: event.mode,
+          venue: event.venue,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Failed to generate crisp permission letter.");
+      }
+      setPermissionP1(data.paragraph1);
+      setPermissionP2(data.paragraph2);
+      setPermissionNotice({
+        type: data.mode === "gemini" ? "success" : "info",
+        text:
+          data.mode === "gemini"
+            ? "Crisp 2-paragraph summary generated with Google Gemini!"
+            : data.notice || "Crisp summary generated using local formatter.",
+      });
+    } catch (err: any) {
+      setPermissionNotice({
+        type: "error",
+        text: err.message || "Could not generate crisp permission letter.",
+      });
+    } finally {
+      setIsGeneratingPermission(false);
+    }
+  };
+
   return (
     <div className="space-y-8 max-w-6xl mx-auto pb-12">
       {/* Top Header Navigation */}
@@ -1023,7 +1081,7 @@ export default function EventContainerPage() {
               </span>
             </div>
             <p className="text-sm text-slate-400 mt-1">
-              Event Container ID: <span className="font-mono text-purple-300 font-semibold">{event.id}</span>
+              Event Container ID: <span className="break-all font-mono text-purple-300 font-semibold">{event.id}</span>
             </p>
           </div>
         </div>
@@ -1272,6 +1330,29 @@ export default function EventContainerPage() {
               {/* Actions */}
               <div className="flex items-center gap-2 flex-wrap">
                 <button
+                  type="button"
+                  onClick={handleGenerateCrispPermission}
+                  disabled={isGeneratingPermission}
+                  className="px-4 py-2 rounded-lg bg-purple-900/60 hover:bg-purple-800 disabled:opacity-60 text-purple-100 border border-purple-500/50 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  title="Generate crisp 2-paragraph summary using Gemini (with local fallback)"
+                >
+                  <RefreshCw className={`w-4 h-4 ${isGeneratingPermission ? "animate-spin" : ""}`} />
+                  <span>{isGeneratingPermission ? "Generating..." : "Generate Crisp Letter"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!isEditingPermission) {
+                      if (!permissionP1) setPermissionP1(activePermissionP1);
+                      if (!permissionP2) setPermissionP2(activePermissionP2);
+                    }
+                    setIsEditingPermission((prev) => !prev);
+                  }}
+                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                >
+                  <span>{isEditingPermission ? "Done Editing" : "Edit Text"}</span>
+                </button>
+                <button
                   onClick={() =>
                     exportPermissionPdf(
                       `Permission_Letter_${event.event_name}`,
@@ -1281,7 +1362,9 @@ export default function EventContainerPage() {
                       event.venue,
                       event.brief_description || "",
                       branchesString,
-                      facultyCoordinator
+                      facultyCoordinator,
+                      { paragraph1: activePermissionP1, paragraph2: activePermissionP2 },
+                      event.mode
                     )
                   }
                   className="px-4 py-2 rounded-lg bg-cyan-900/50 hover:bg-cyan-800 text-cyan-200 border border-cyan-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
@@ -1300,7 +1383,9 @@ export default function EventContainerPage() {
                       event.venue,
                       event.brief_description || "",
                       branchesString,
-                      facultyCoordinator
+                      facultyCoordinator,
+                      { paragraph1: activePermissionP1, paragraph2: activePermissionP2 },
+                      event.mode
                     )
                   }
                   className="px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
@@ -1311,6 +1396,20 @@ export default function EventContainerPage() {
                 </button>
               </div>
             </div>
+
+            {permissionNotice && (
+              <div
+                className={`px-4 py-2.5 rounded-xl text-sm font-semibold border ${
+                  permissionNotice.type === "success"
+                    ? "bg-emerald-950/50 text-emerald-300 border-emerald-500/40"
+                    : permissionNotice.type === "info"
+                    ? "bg-amber-950/50 text-amber-200 border-amber-500/40"
+                    : "bg-red-950/50 text-red-300 border-red-500/40"
+                }`}
+              >
+                {permissionNotice.text}
+              </div>
+            )}
 
             {/* Exact Permission Letter Preview */}
             <div className="bg-black p-6 rounded-xl border border-white/20 text-white font-serif text-[17px] leading-relaxed shadow-inner space-y-4">
@@ -1327,13 +1426,37 @@ export default function EventContainerPage() {
 
               <p>Respected Sir,</p>
 
-              <p className="text-justify">
-                The Computer Society of India (CSI) Student Branch, RSET, is planning to organize a technical event titled <strong>{event.event_name}</strong>. {event.brief_description || "The event is designed to introduce participants to core Computer Science concepts and technical skills through interactive sessions and challenges."}
-              </p>
-
-              <p className="text-justify">
-                The event is open to students from the <strong>{branchesString}</strong> departments and will be conducted in the <strong>{event.venue}</strong> using a software-based platform developed by the CSI Student Branch.
-              </p>
+              {isEditingPermission ? (
+                <div className="space-y-3 font-sans">
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-slate-400 mb-1">
+                      Paragraph 1 (What the event is)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={permissionP1}
+                      onChange={(e) => setPermissionP1(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#12101C] border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-slate-400 mb-1">
+                      Paragraph 2 (Departments, mode &amp; coordination)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={permissionP2}
+                      onChange={(e) => setPermissionP2(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#12101C] border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p className="text-justify">{activePermissionP1}</p>
+                  <p className="text-justify">{activePermissionP2}</p>
+                </>
+              )}
 
               <p>We kindly request your permission to conduct this event as per the details given below:</p>
 

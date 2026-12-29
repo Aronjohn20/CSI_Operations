@@ -315,7 +315,7 @@ export default function EventsArchivePage() {
       <div className="space-y-4">
         {/* Archive Status Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-purple-500/20 pb-3">
-          <div className="flex items-center gap-2 bg-black/60 p-1.5 rounded-xl border border-purple-500/30">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-black/60 p-1.5 rounded-xl border border-purple-500/30">
             <button
               onClick={() => setActiveTab("all")}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${

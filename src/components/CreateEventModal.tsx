@@ -115,13 +115,13 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
       <div className="bg-[#12101C] border border-purple-500/40 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden my-6 max-h-[92vh] flex flex-col text-white">
         {/* Header with Step Indicator */}
-        <div className="px-7 py-5 border-b border-purple-500/20 flex items-center justify-between bg-[#0B0912]">
+        <div className="px-4 py-3 sm:px-7 sm:py-5 border-b border-purple-500/20 flex items-center justify-between bg-[#0B0912]">
           <div className="flex items-center space-x-3.5">
             <div className="w-11 h-11 rounded-xl bg-purple-600/30 text-purple-300 flex items-center justify-center font-bold">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-3">
                 <h2 className="text-xl font-bold text-white tracking-wide">
                   Create Event Container
                 </h2>
@@ -136,7 +136,8 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
           </div>
           <button
             onClick={handleClose}
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition"
+            aria-label="Close event form"
+            className="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition"
           >
             <X className="w-6 h-6" />
           </button>

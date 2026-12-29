@@ -105,7 +105,7 @@ export default function Home() {
 
       {/* Recent Activity Table */}
       <div className="bg-[#12101C] rounded-2xl border-2 border-purple-500/30 overflow-hidden shadow-xl">
-        <div className="px-7 py-5 border-b-2 border-purple-500/30 flex items-center justify-between bg-[#0B0912]">
+        <div className="px-4 sm:px-7 py-5 border-b-2 border-purple-500/30 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between bg-[#0B0912]">
           <div>
             <h2 className="text-xl font-extrabold text-white">Recent Events Activity</h2>
             <p className="text-sm text-slate-400">Summary of latest CSI events and assigned coordinators</p>

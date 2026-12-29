@@ -1,36 +1,54 @@
 import { NextResponse } from "next/server";
 import { authorizeRequest } from "@/lib/auth";
 
-async function shortenWithBitly(longUrl: string): Promise<string | null> {
-  const token = process.env.BITLY_ACCESS_TOKEN;
-  if (!token || !longUrl) return null;
+async function shortenWithBitly(
+  longUrl: string
+): Promise<{ bitlyUrl: string | null; error?: string }> {
+  const token = process.env.BITLY_ACCESS_TOKEN?.trim();
+  if (!token) {
+    return {
+      bitlyUrl: null,
+      error: "BITLY_ACCESS_TOKEN is not configured in .env.local or Vercel Environment Variables.",
+    };
+  }
+
+  const cleanLongUrl = typeof longUrl === "string" ? longUrl.trim() : "";
+  if (!cleanLongUrl || (!cleanLongUrl.startsWith("https://") && !cleanLongUrl.startsWith("http://"))) {
+    return {
+      bitlyUrl: null,
+      error: "A valid Google Form URL (https://...) is required to create a Bitly link.",
+    };
+  }
 
   try {
     const bitlyRes = await fetch("https://api-ssl.bitly.com/v4/shorten", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${token.trim()}`,
+        Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        long_url: longUrl,
+        long_url: cleanLongUrl,
         domain: "bit.ly",
       }),
     });
 
-    if (bitlyRes.ok) {
-      const bitlyData = await bitlyRes.json();
-      if (bitlyData.link) {
-        return bitlyData.link;
-      }
-    } else {
-      const errorText = await bitlyRes.text().catch(() => "");
-      console.warn("Bitly API responded with status:", bitlyRes.status, errorText);
+    const bitlyData = await bitlyRes.json().catch(() => ({}));
+    if (bitlyRes.ok && bitlyData?.link) {
+      return { bitlyUrl: bitlyData.link };
     }
-  } catch (err) {
-    console.warn("Bitly shortening failed gracefully:", err);
+
+    const msg =
+      bitlyData?.description ||
+      bitlyData?.message ||
+      `Bitly API responded with HTTP ${bitlyRes.status}`;
+    console.warn("Bitly API error:", bitlyRes.status, msg);
+    return { bitlyUrl: null, error: msg };
+  } catch (err: any) {
+    const msg = err?.message || "Bitly network request failed.";
+    console.warn("Bitly shortening failed:", msg);
+    return { bitlyUrl: null, error: msg };
   }
-  return null;
 }
 
 export async function POST(req: Request) {
@@ -55,24 +73,34 @@ export async function POST(req: Request) {
           { status: 400 }
         );
       }
-      const bitlyUrl = await shortenWithBitly(longUrl);
+      const { bitlyUrl, error: bitlyError } = await shortenWithBitly(longUrl);
+      if (!bitlyUrl) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: bitlyError || "Bitly failed to shorten the URL.",
+            bitlyUrl: null,
+          },
+          { status: 502 }
+        );
+      }
       return NextResponse.json({
         success: true,
-        bitlyUrl: bitlyUrl || null,
+        bitlyUrl,
       });
     }
 
     // Route feedback actions to feedback webhook (or master fallback), and registration actions to master webhook (or feedback fallback)
     const isFeedbackAction = action.includes("feedback");
     const webhookUrl = isFeedbackAction
-      ? (process.env.NEXT_PUBLIC_CSI_FEEDBACK_WEBHOOK_URL || process.env.NEXT_PUBLIC_CSI_GOOGLE_WEBHOOK_URL)
-      : (process.env.NEXT_PUBLIC_CSI_GOOGLE_WEBHOOK_URL || process.env.NEXT_PUBLIC_CSI_FEEDBACK_WEBHOOK_URL);
+      ? (process.env.CSI_FEEDBACK_WEBHOOK_URL || process.env.CSI_GOOGLE_WEBHOOK_URL)
+      : (process.env.CSI_GOOGLE_WEBHOOK_URL || process.env.CSI_FEEDBACK_WEBHOOK_URL);
 
     if (!webhookUrl) {
       return NextResponse.json(
         {
           success: false,
-          error: "Neither NEXT_PUBLIC_CSI_FEEDBACK_WEBHOOK_URL nor NEXT_PUBLIC_CSI_GOOGLE_WEBHOOK_URL is configured in .env.local",
+          error: "Google Drive webhook is not configured on the server.",
         },
         { status: 500 }
       );
@@ -105,13 +133,11 @@ export async function POST(req: Request) {
         
         // Auto-shorten Registration Form URL if created
         if (action === "create_form" && result.success && result.formUrl) {
-          try {
-            const bitlyUrl = await shortenWithBitly(result.formUrl);
-            if (bitlyUrl) {
-              result.bitlyUrl = bitlyUrl;
-            }
-          } catch (bErr) {
-            console.warn("Bitly auto-shorten skipped:", bErr);
+          const { bitlyUrl, error: bitlyError } = await shortenWithBitly(result.formUrl);
+          if (bitlyUrl) {
+            result.bitlyUrl = bitlyUrl;
+          } else if (bitlyError) {
+            result.bitlyError = bitlyError;
           }
         }
 
