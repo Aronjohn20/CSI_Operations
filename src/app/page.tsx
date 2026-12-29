@@ -6,6 +6,7 @@ import { UsersThree as Users, CalendarDots as Calendar, CheckCircle as CheckCirc
 import { ArrowRight } from "lucide-react";
 import { CSIEvent, Member } from "@/lib/types";
 import { getStoredEvents, getStoredMembers } from "@/lib/eventsStorage";
+import styles from "./overview.module.css";
 
 export default function Home() {
   const [events, setEvents] = useState<CSIEvent[]>([]);
@@ -46,28 +47,28 @@ export default function Home() {
       label: "ACTIVE COORDINATORS",
       value: totalMembers,
       sub: `${newCoords} New • ${oldCoords} Senior/Old`,
-      borderColor: "border-t-green-500",
+      material: styles.blue,
       icon: Users,
     },
     {
       label: "TOTAL EVENTS",
       value: totalEvents,
       sub: "Active term calendar",
-      borderColor: "border-t-purple-500",
+      material: styles.graphite,
       icon: Calendar,
     },
     {
       label: "COMPLETED EVENTS",
       value: completedEvents,
       sub: `${activeEvents} upcoming / active`,
-      borderColor: "border-t-cyan-500",
+      material: styles.lime,
       icon: CheckCircle2,
     },
     {
       label: "PLATFORM STATUS",
       value: "Online",
       sub: "CSI Chapter Active",
-      borderColor: "border-t-pink-500",
+      material: styles.online,
       icon: Activity,
     },
   ];
@@ -89,26 +90,26 @@ export default function Home() {
           return (
             <div
               key={card.label}
-              className={`csi-panel bg-[#12101C] rounded-2xl border-2 border-purple-500/30 border-t-4 ${card.borderColor} p-6 shadow-xl`}
+              className={`csi-panel ${styles.widget} ${card.material} p-6`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-xs font-bold uppercase tracking-wider">
                   {card.label}
                 </span>
-                <Icon weight="duotone" size={28} className="csi-icon text-slate-400" />
+                <Icon weight="duotone" size={28} className="csi-icon shrink-0" aria-hidden="true" />
               </div>
-              <p className="csi-stat text-4xl font-extrabold text-white mb-1.5">{card.value}</p>
-              <p className="text-sm text-slate-300 font-medium">{card.sub}</p>
+              <p className={`csi-stat ${styles.value} mb-1.5`}>{card.value}</p>
+              <p className="text-sm font-medium">{card.sub}</p>
             </div>
           );
         })}
       </div>
 
       {/* Recent Activity Table */}
-      <div className="csi-panel bg-[#12101C] rounded-2xl border-2 border-purple-500/30 overflow-hidden shadow-xl">
-        <div className="px-4 sm:px-7 py-5 border-b-2 border-purple-500/30 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between bg-[#0B0912]">
+      <div className={`csi-panel ${styles.activity} overflow-hidden`}>
+        <div className={`${styles.tableHeader} px-4 sm:px-7 py-5 border-b flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between`}>
           <div>
-            <h2 className="text-xl font-extrabold text-white">Recent Events Activity</h2>
+            <h2 className={styles.heading}>Recent Events Activity</h2>
             <p className="text-sm text-slate-400">Summary of latest CSI events and assigned coordinators</p>
           </div>
           <Link
@@ -122,7 +123,7 @@ export default function Home() {
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b-2 border-purple-500/30 text-slate-300 bg-csi-sidebar/50 text-[20px] font-bold">
+              <tr className={`${styles.tableHeader} border-b font-bold`}>
                 <th className="py-4 px-6">EVENT NAME</th>
                 <th className="py-4 px-6">DATE</th>
                 <th className="py-4 px-6">STATUS</th>
@@ -130,7 +131,7 @@ export default function Home() {
                 <th className="py-4 px-6 text-right">VIEW</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-purple-500/20 text-[18px]">
+            <tbody className="divide-y divide-purple-500/20">
               {events.slice(0, 6).map((event) => {
                 const statusMap: Record<string, { text: string; cls: string }> = {
                   planned: { text: "Planned", cls: "bg-amber-500/20 text-amber-300 border border-amber-500/40" },
@@ -141,14 +142,14 @@ export default function Home() {
 
                 return (
                   <tr key={event.id} className="hover:bg-purple-950/20 transition">
-                    <td className="py-4 px-6 font-bold text-white text-[18px]">
+                    <td className={`${styles.eventName} py-4 px-6`}>
                       {event.event_name}
                     </td>
-                    <td className="py-4 px-6 text-slate-300 font-mono text-[17px]">
+                    <td className="py-4 px-6 text-slate-300 font-mono whitespace-nowrap">
                       {event.event_date}
                     </td>
                     <td className="py-4 px-6">
-                      <span className={`text-sm px-3.5 py-1 rounded-full font-bold ${statusInfo.cls}`}>
+                      <span className={`${styles.badge} inline-block px-3.5 py-1 font-bold ${statusInfo.cls}`}>
                         {statusInfo.text}
                       </span>
                     </td>
@@ -156,13 +157,13 @@ export default function Home() {
                       {event.assigned_coordinators.length > 0 ? (
                         event.assigned_coordinators.join(", ")
                       ) : (
-                        <span className="text-slate-500 italic text-base">None Assigned</span>
+                        <span className="text-slate-400 italic">None Assigned</span>
                       )}
                     </td>
                     <td className="py-4 px-6 text-right">
                       <Link
                         href={`/events/${event.id}`}
-                        className="text-base text-purple-300 hover:text-white font-extrabold underline"
+                        className={`csi-control ${styles.action} inline-block whitespace-nowrap px-3 py-1.5`}
                       >
                         Container →
                       </Link>
