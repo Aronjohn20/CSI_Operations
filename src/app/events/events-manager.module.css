@@ -1,0 +1,83 @@
+.metric {
+  --surface-shadow: inset 1px 1px 0 var(--rim), 0 3px 0 var(--edge), 0 7px 12px var(--ambient);
+  min-width: 0;
+}
+.metric svg {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 1px 1px var(--ambient));
+}
+
+:global(.csi-ui) .spotlight {
+  --face: linear-gradient(145deg, #3930ff, #2419f5 55%, #2015da);
+  --surface-shadow: inset 1px 2px 0 rgb(255 255 255 / 13%),
+    0 5px 0 #160ba9, 0 11px 20px var(--ambient);
+  --relief: 0 1px 0 #cbc9f5, 0 2px 0 #a7a2e0, 0 3px 0 #160ba9,
+    0 5px 7px rgb(0 0 0 / 25%);
+  --focus: #d5f66c;
+  color: #f2f1ed;
+  background-color: #2419f5;
+  border-color: #746aff;
+  border-radius: 12px;
+}
+.spotlight h2.title { font-size: clamp(42px, 4vw, 48px); }
+.spotlight svg { color: inherit; }
+.dot { box-shadow: inset 1px 1px 1px rgb(255 255 255 / 50%), 0 2px 0 #160ba9; }
+.label, .caption { font-family: 'Chakra Petch', sans-serif; font-weight: 600; }
+.label, .name, .tag {
+  border: 1px solid rgb(213 210 255 / 38%);
+  border-radius: 6px;
+  background: #2015ba;
+}
+.label, .tag { box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 2px 0 #160ba9; }
+.tag[data-status=confirmed] {
+  color: #20270f;
+  background: linear-gradient(#d5f66c, #c8f04d);
+  border-color: #defa91;
+  box-shadow: 0 2px 0 #779916;
+}
+.coordinators {
+  --inset-shadow: inset 1px 2px 5px rgb(14 5 119 / 65%), 0 1px 0 rgb(255 255 255 / 18%);
+  min-width: 0;
+  background: #2015da;
+  border: 1px solid #3023be;
+}
+.name { overflow-wrap: anywhere; }
+.manage, .certificates {
+  --control-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 3px 0 var(--edge), 0 5px 9px rgb(0 0 0 / 20%);
+}
+.certificates {
+  --edge: #0e0e13;
+  color: #f4e3b4;
+  background: linear-gradient(#35353e, #24242b);
+  border: 1px solid #55545b;
+}
+.segments {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: var(--inset-shadow);
+  background: var(--background);
+}
+.segments button[aria-pressed=false] { background: rgb(128 122 152 / 8%); }
+.segments button[aria-pressed=true] {
+  background-image: var(--face);
+  box-shadow: var(--control-shadow);
+}
+.tile {
+  --face: linear-gradient(150deg, #292931, #1b1b20 85%);
+  --surface-shadow: inset 1px 1px 0 rgb(255 255 255 / 6%), 0 4px 0 #090909, 0 9px 16px var(--ambient);
+  min-width: 0;
+  border-color: #37373e;
+  border-top-color: #414149;
+}
+:global(html.light) .tile {
+  --face: linear-gradient(150deg, #fff, #efedf4);
+  --surface-shadow: inset 1px 1px 0 white, 0 4px 0 var(--edge), 0 9px 16px var(--ambient);
+  border-color: #d3d1dc;
+}
+.tileTitle {
+  font: 700 clamp(20px, 2vw, 24px)/1.2 Oxanium, sans-serif;
+  overflow-wrap: anywhere;
+}
+.tileTitle:hover { text-decoration: underline; text-underline-offset: 3px; }
+.status { border-radius: 6px; box-shadow: inset 0 1px 0 var(--rim), 0 2px 0 var(--edge); }
