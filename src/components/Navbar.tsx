@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Users, Calendar, Sun, Moon, LogOut } from "lucide-react";
+import { Sun, Moon, LogOut } from "lucide-react";
+import { SquaresFour as LayoutDashboard, UsersThree as Users, CalendarDots as Calendar } from "@phosphor-icons/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useTheme } from "@/components/ThemeContext";
 
 export default function Navbar() {
+  const reduceMotion = useReducedMotion();
   const pathname = usePathname();
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -30,7 +33,7 @@ export default function Navbar() {
       {/* Brand */}
       <div className="px-4 py-2 lg:px-5 lg:py-6 lg:border-b border-csi-border">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-csi-purple flex items-center justify-center font-extrabold text-base text-white shadow-lg shadow-csi-purple/30">
+          <div className="csi-module w-10 h-10 rounded-xl bg-csi-purple flex items-center justify-center font-extrabold text-base text-white shadow-lg shadow-csi-purple/30">
             CSI
           </div>
           <div>
@@ -58,7 +61,9 @@ export default function Navbar() {
                   : "text-csi-textMuted hover:bg-csi-surfaceLight hover:text-white"
               }`}
             >
-              <Icon className="w-5 h-5" />
+              <motion.span className="inline-flex" animate={{ y: isActive && !reduceMotion ? -1 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.15 }}>
+                <Icon size={21} weight={isActive ? "fill" : "duotone"} />
+              </motion.span>
               <span>{item.name}</span>
             </Link>
           );

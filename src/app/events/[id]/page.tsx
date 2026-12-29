@@ -1277,7 +1277,7 @@ export default function EventContainerPage() {
             </div>
 
             {/* Exact RSMS Notice Preview (Pure Black/White with Clickable Blue Link) */}
-            <div className="bg-black p-6 rounded-xl border border-white/20 text-white font-serif text-[17px] leading-relaxed shadow-inner space-y-4">
+            <div className="csi-artwork bg-black p-6 rounded-xl border border-white/20 text-white font-serif text-[17px] leading-relaxed shadow-inner space-y-4">
               <p className="font-bold underline text-xl tracking-wide">{event.event_name}</p>
 
               <p className="text-justify leading-relaxed">{rsmsDescription}</p>
@@ -1412,7 +1412,7 @@ export default function EventContainerPage() {
             )}
 
             {/* Exact Permission Letter Preview */}
-            <div className="bg-black p-6 rounded-xl border border-white/20 text-white font-serif text-[17px] leading-relaxed shadow-inner space-y-4">
+            <div className="csi-artwork bg-black p-6 rounded-xl border border-white/20 text-white font-serif text-[17px] leading-relaxed shadow-inner space-y-4">
               <div className="space-y-1">
                 <p>To</p>
                 <p>The Principal,</p>
@@ -2291,7 +2291,7 @@ export default function EventContainerPage() {
 
           {/* Official Document Sheet Preview (Matches Exact Scanned Format) */}
           <div
-            className="bg-white text-black p-6 sm:p-9 rounded-xl border border-slate-300 shadow-2xl overflow-x-auto"
+            className="csi-artwork bg-white text-black p-6 sm:p-9 rounded-xl border border-slate-300 shadow-2xl overflow-x-auto"
             style={{ fontFamily: "'Calibri', 'Segoe UI', Arial, sans-serif" }}
           >
             {/* Header with Logos */}

@@ -62,7 +62,7 @@ function LoginForm() {
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-csi-purple flex items-center justify-center font-extrabold text-xl text-white shadow-lg shadow-csi-purple/30 mb-4">
+          <div className="csi-module w-14 h-14 rounded-2xl bg-csi-purple flex items-center justify-center font-extrabold text-xl text-white shadow-lg shadow-csi-purple/30 mb-4">
             OP
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight text-csi-text">
@@ -74,7 +74,7 @@ function LoginForm() {
         </div>
 
         {/* Login Card */}
-        <div className="bg-csi-surface border border-csi-border rounded-2xl p-7 shadow-xl">
+        <div className="csi-panel bg-csi-surface border border-csi-border rounded-2xl p-7 shadow-xl">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-csi-purpleLight mb-6">
             <ShieldCheck className="w-4 h-4" />
             <span>Protected Admin Access</span>
@@ -150,7 +150,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-2.5 px-4 rounded-xl bg-csi-purple hover:bg-csi-purple/90 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-csi-purple/25 transition flex items-center justify-center gap-2"
+              className="csi-control csi-control--lime w-full py-2.5 px-4 rounded-xl disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-csi-purple/25 transition flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>

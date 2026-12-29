@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import "@fontsource/oxanium/latin-700.css";
+import "@fontsource/oxanium/latin-800.css";
+import "@fontsource/rajdhani/latin-700.css";
+import "@fontsource/chakra-petch/latin-600.css";
+import "@fontsource/chakra-petch/latin-700.css";
+import "@fontsource/exo-2/latin-400.css";
+import "@fontsource/exo-2/latin-500.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./globals.css";
+import "./interface.css";
 import AppShell from "@/components/AppShell";
 import { ThemeProvider } from "@/components/ThemeContext";
 
-const inter = Inter({ subsets: ["latin"] });
+
 
 export const metadata: Metadata = {
   title: "CSI Operations | Student Branch Management",
@@ -36,7 +44,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} min-h-screen bg-csi-bg text-csi-text flex text-[18px] transition-colors duration-200`}>
+      <body className="csi-ui min-h-screen bg-csi-bg text-csi-text flex transition-colors duration-200">
         <ThemeProvider>
           <AppShell>{children}</AppShell>
         </ThemeProvider>

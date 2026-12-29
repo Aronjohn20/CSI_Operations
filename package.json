@@ -9,6 +9,12 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource/chakra-petch": "^6.0.1",
+    "@fontsource/exo-2": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/oxanium": "^6.0.0",
+    "@fontsource/rajdhani": "^6.0.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@supabase/supabase-js": "^2.119.0",
     "@types/jszip": "^3.4.0",
     "chart.js": "^4.6.1",
@@ -16,6 +22,7 @@
     "jspdf": "^4.2.1",
     "jszip": "^3.10.2",
     "lucide-react": "^0.453.0",
+    "motion": "^15.0.3",
     "next": "14.2.15",
     "pptxviewjs": "^1.1.9",
     "qrcode": "^1.5.4",

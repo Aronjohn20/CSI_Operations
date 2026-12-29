@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Users, Calendar, CheckCircle2, ArrowRight, Activity } from "lucide-react";
+import { UsersThree as Users, CalendarDots as Calendar, CheckCircle as CheckCircle2, Pulse as Activity } from "@phosphor-icons/react";
+import { ArrowRight } from "lucide-react";
 import { CSIEvent, Member } from "@/lib/types";
 import { getStoredEvents, getStoredMembers } from "@/lib/eventsStorage";
 
@@ -88,15 +89,15 @@ export default function Home() {
           return (
             <div
               key={card.label}
-              className={`bg-[#12101C] rounded-2xl border-2 border-purple-500/30 border-t-4 ${card.borderColor} p-6 shadow-xl`}
+              className={`csi-panel bg-[#12101C] rounded-2xl border-2 border-purple-500/30 border-t-4 ${card.borderColor} p-6 shadow-xl`}
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   {card.label}
                 </span>
-                <Icon className="w-5 h-5 text-slate-400" />
+                <Icon weight="duotone" size={28} className="csi-icon text-slate-400" />
               </div>
-              <p className="text-4xl font-extrabold text-white mb-1.5">{card.value}</p>
+              <p className="csi-stat text-4xl font-extrabold text-white mb-1.5">{card.value}</p>
               <p className="text-sm text-slate-300 font-medium">{card.sub}</p>
             </div>
           );
@@ -104,7 +105,7 @@ export default function Home() {
       </div>
 
       {/* Recent Activity Table */}
-      <div className="bg-[#12101C] rounded-2xl border-2 border-purple-500/30 overflow-hidden shadow-xl">
+      <div className="csi-panel bg-[#12101C] rounded-2xl border-2 border-purple-500/30 overflow-hidden shadow-xl">
         <div className="px-4 sm:px-7 py-5 border-b-2 border-purple-500/30 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between bg-[#0B0912]">
           <div>
             <h2 className="text-xl font-extrabold text-white">Recent Events Activity</h2>
@@ -178,7 +179,7 @@ export default function Home() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Link
           href="/events"
-          className="group p-7 bg-[#12101C] rounded-2xl border-2 border-purple-500/30 hover:border-purple-400 hover:shadow-xl hover:shadow-purple-600/20 transition"
+          className="group p-7 csi-panel bg-[#12101C] rounded-2xl border-2 border-purple-500/30 hover:border-purple-400 hover:shadow-xl hover:shadow-purple-600/20 transition"
         >
           <div className="flex items-center justify-between">
             <div className="w-14 h-14 rounded-2xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-4">
@@ -196,7 +197,7 @@ export default function Home() {
 
         <Link
           href="/members"
-          className="group p-7 bg-[#12101C] rounded-2xl border-2 border-purple-500/30 hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-500/20 transition"
+          className="group p-7 csi-panel bg-[#12101C] rounded-2xl border-2 border-purple-500/30 hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-500/20 transition"
         >
           <div className="flex items-center justify-between">
             <div className="w-14 h-14 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center mb-4">
