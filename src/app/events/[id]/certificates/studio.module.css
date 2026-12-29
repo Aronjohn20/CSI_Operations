@@ -1,0 +1,83 @@
+:global(.csi-ui) h1.title {
+  font: 700 clamp(32px, 3vw, 36px)/1.15 Oxanium, sans-serif;
+  text-shadow: var(--relief);
+}
+.toolbar { --control-shadow: inset 1px 1px 0 var(--rim), 0 2px 0 var(--edge), 0 4px 8px var(--ambient); }
+.backBtn {
+  background: linear-gradient(#33343b, #24242b);
+  border: 1px solid #414149;
+  border-top-color: #595961;
+  color: #f2f1ed;
+}
+:global(html.light) .backBtn {
+  background: linear-gradient(#ffffff, #eeedf4);
+  border-color: #d3d0da;
+  color: #0f172a;
+}
+.gold {
+  --metal: #ffc857;
+  --face-top: #3d3220;
+  --face-base: #29231a;
+  --metal-edge: #614919;
+}
+.ice {
+  --metal: #8dd9f4;
+  --face-top: #27414d;
+  --face-base: #203640;
+  --metal-edge: #13242c;
+}
+:global(.csi-ui) button.download {
+  --edge: var(--metal-edge);
+  --control-shadow: inset 1px 1px 0 rgb(255 255 255 / 9%),
+    0 4px 0 var(--edge), 0 8px 14px var(--ambient);
+  border: 1px solid var(--metal-edge);
+  border-top-color: var(--metal);
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--face-top), var(--face-base));
+  color: #f2f1ed;
+}
+.download:disabled { opacity: .72; }
+.awardIcon { flex: none; color: var(--metal); filter: drop-shadow(0 2px 1px #17171a); }
+.count { font: 700 22px/1 Rajdhani, sans-serif; color: var(--metal); font-variant-numeric: tabular-nums; }
+.cloud {
+  --face: linear-gradient(145deg, #292931, #1b1b20);
+  --surface-shadow: inset 1px 1px 0 var(--rim), 0 4px 0 #090909, 0 9px 16px var(--ambient);
+  border-color: #414149;
+  border-top-color: #595961;
+}
+.recessedBox {
+  background: #151518;
+  border-color: #414149;
+}
+.template {
+  --face: linear-gradient(150deg, var(--face-top), #1b1b20 85%);
+  --surface-shadow: inset 1px 1px 0 var(--rim), 0 2px 0 var(--metal-edge), 0 5px 10px var(--ambient);
+  min-width: 0;
+  border-color: var(--metal-edge);
+  border-top-color: var(--metal);
+}
+.template > div:first-child { gap: 8px; flex-wrap: wrap; }
+.roster { font-family: 'Exo 2', sans-serif; }
+.rosterRow { transition: background-color 140ms ease; }
+.segments {
+  border: 1px solid #414149;
+  border-radius: 10px;
+  box-shadow: var(--inset-shadow);
+  background: #151518;
+}
+.segments button[aria-pressed=false] { background: rgb(128 122 152 / 8%); }
+.segments button[aria-pressed=true] {
+  background-image: var(--face);
+  box-shadow: var(--control-shadow);
+}
+:global(html.light) .cloud, :global(html.light) .template {
+  --face: linear-gradient(145deg, white, #f1f0f4);
+  --surface-shadow: inset 1px 1px 0 white, 0 3px 0 var(--edge), 0 7px 13px var(--ambient);
+  border-color: #d3d0da;
+}
+:global(html.light) .recessedBox, :global(html.light) .segments {
+  background: #f4f3f7;
+  border-color: #d3d0da;
+}
+:global(html.light) .template { border-top-color: var(--metal); }
+:global(html.light) .template h3, :global(html.light) .template label { color: var(--metal-edge); }

@@ -1,6 +1,21 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import {
+  TrophyIcon,
+  MedalIcon,
+  CloudIcon,
+  ArrowLeftIcon,
+  DownloadSimpleIcon,
+  UploadSimpleIcon,
+  ArrowCounterClockwiseIcon,
+  ShieldCheckIcon,
+  FileTextIcon,
+  TableIcon,
+  ArrowsClockwiseIcon,
+  UsersThreeIcon,
+} from "@phosphor-icons/react";
+import styles from "./studio.module.css";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -20,7 +35,6 @@ import {
   Link2,
   Clipboard,
   ShieldCheck,
-  Cloud,
   Users,
 } from "lucide-react";
 import { CSIEvent, FeedbackAttendee } from "@/lib/types";
@@ -975,63 +989,63 @@ export default function CertificateStudioPage() {
         <div className="flex items-center space-x-4">
           <Link
             href={`/events/${event.id}`}
-            className="w-10 h-10 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center text-slate-300 hover:text-white hover:border-purple-400 transition"
+            className={`csi-control ${styles.backBtn} w-10 h-10 rounded-xl flex items-center justify-center transition`}
             title="Back to Event Details"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeftIcon weight="bold" size={20} />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h1 className={`${styles.title} text-white`}>
               Certificate Studio: {event.event_name}
             </h1>
           </div>
         </div>
 
         {/* Sync & Import Controls */}
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className={`${styles.toolbar} flex items-center gap-2.5 flex-wrap`}>
           <Link
             href={`/events/${event.id}`}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 text-white text-[15px] font-bold flex items-center gap-2 transition shadow-lg shadow-blue-900/30 border border-blue-400/40"
+            className="csi-control px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 text-white text-[14px] font-bold flex items-center gap-2 transition border border-blue-400/40"
             title="Coordinator Certificates (Admin Easter Egg)"
           >
-            <ShieldCheck className="w-4 h-4 text-blue-200" />
+            <ShieldCheckIcon weight="duotone" size={18} className="text-blue-200" />
             <span>Coordinator Studio</span>
           </Link>
 
           <Link
             href={`/events/${event.id}/certificates/pdf`}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-600 hover:to-teal-600 text-white text-[15px] font-bold flex items-center gap-2 transition shadow-lg shadow-emerald-900/30 border border-emerald-400/40"
+            className="csi-control px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-600 hover:to-teal-600 text-white text-[14px] font-bold flex items-center gap-2 transition border border-emerald-400/40"
             title="Convert and export pristine PDFs client-side with zero Linux/Vercel issues"
           >
-            <FileText className="w-4 h-4 text-emerald-200" />
+            <FileTextIcon weight="duotone" size={18} className="text-emerald-200" />
             <span>PDF Studio</span>
           </Link>
 
           <button
             onClick={() => setIsImportModalOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white text-[15px] font-bold flex items-center gap-2 transition shadow-lg shadow-purple-900/30 border border-purple-400/40"
+            className="csi-control px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white text-[14px] font-bold flex items-center gap-2 transition border border-purple-400/40"
             title="Import responses from Excel (.xlsx), CSV, or Google Sheet"
           >
-            <FileSpreadsheet className="w-4 h-4 text-purple-200" />
+            <TableIcon weight="duotone" size={18} className="text-purple-200" />
             <span>Import Responses</span>
           </button>
 
           <button
             onClick={handleSyncFromDriveSheet}
             disabled={isSyncing}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[15px] font-bold flex items-center gap-2 transition shadow-lg shadow-emerald-600/30 disabled:opacity-50"
+            className="csi-control px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[14px] font-bold flex items-center gap-2 transition disabled:opacity-50"
             title="Pull latest feedback submissions directly from Google Drive Sheet"
           >
-            <RefreshCw className={`w-4 h-4 ${isSyncing ? "animate-spin" : ""}`} />
+            <ArrowsClockwiseIcon weight="bold" size={17} className={isSyncing ? "animate-spin" : ""} />
             <span>{isSyncing ? "Syncing..." : "Sync Latest Feedback"}</span>
           </button>
 
           <button
             onClick={handleLoadSampleAttendees}
-            className="px-3.5 py-2.5 rounded-xl bg-purple-900/40 hover:bg-purple-900/70 border border-purple-500/40 text-purple-200 text-[14px] font-bold transition flex items-center gap-2"
+            className={`csi-control ${styles.backBtn} px-3.5 py-2.5 rounded-xl text-[14px] font-bold transition flex items-center gap-2`}
             title="Load realistic sample CSE attendees for testing"
           >
-            <Users className="w-4 h-4 text-purple-300" />
+            <UsersThreeIcon weight="duotone" size={18} className="text-purple-300" />
             <span>Load Sample Attendees</span>
           </button>
         </div>
@@ -1066,13 +1080,13 @@ export default function CertificateStudioPage() {
         <button
           onClick={handleDownloadWinnersZip}
           disabled={isExportingWinnersZip || totalWinnersCount === 0}
-          className="p-5 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-700 to-orange-700 hover:from-amber-500 hover:to-orange-600 text-white font-extrabold flex items-center justify-between transition shadow-xl shadow-amber-900/30 disabled:opacity-40 disabled:cursor-not-allowed"
+          className={`csi-control ${styles.download} ${styles.gold} p-5 flex items-center justify-between gap-2 disabled:cursor-not-allowed`}
         >
           <div className="flex items-center gap-3">
             {isExportingWinnersZip ? (
               <RefreshCw className="w-6 h-6 text-amber-200 animate-spin" />
             ) : (
-              <Trophy className="w-6 h-6 text-amber-200" />
+              <TrophyIcon size={30} weight="duotone" className={styles.awardIcon} />
             )}
             <div className="text-left">
               <div className="text-lg font-extrabold">
@@ -1081,24 +1095,24 @@ export default function CertificateStudioPage() {
               <div className="text-xs text-amber-100 font-normal">
                 {isExportingWinnersZip
                   ? "Packaging customized PowerPoint slides into ZIP..."
-                  : `${totalWinnersCount} Winner(s) (Individual & Master .pptx)`}
+                  : <><span className={styles.count}>{totalWinnersCount}</span> Winner(s) (Individual & Master .pptx)</>}
               </div>
             </div>
           </div>
-          <Download className="w-5 h-5 text-amber-200" />
+          <DownloadSimpleIcon weight="bold" size={20} className="text-amber-200 shrink-0" />
         </button>
 
         {/* BUTTON 2: Participation ZIP */}
         <button
           onClick={handleDownloadParticipationZip}
           disabled={isExportingParticipationZip || totalParticipantsCount === 0}
-          className="p-5 rounded-2xl bg-gradient-to-r from-cyan-600 via-teal-600 to-cyan-700 hover:from-cyan-500 hover:to-teal-500 text-white font-extrabold flex items-center justify-between transition shadow-xl shadow-cyan-900/30 disabled:opacity-40 disabled:cursor-not-allowed"
+          className={`csi-control ${styles.download} ${styles.ice} p-5 flex items-center justify-between gap-2 disabled:cursor-not-allowed`}
         >
           <div className="flex items-center gap-3">
             {isExportingParticipationZip ? (
               <RefreshCw className="w-6 h-6 text-cyan-200 animate-spin" />
             ) : (
-              <Award className="w-6 h-6 text-cyan-200" />
+              <MedalIcon size={30} weight="duotone" className={styles.awardIcon} />
             )}
             <div className="text-left">
               <div className="text-lg font-extrabold">
@@ -1107,27 +1121,27 @@ export default function CertificateStudioPage() {
               <div className="text-xs text-cyan-100 font-normal">
                 {isExportingParticipationZip
                   ? "Packaging customized PowerPoint slides into ZIP..."
-                  : `${totalParticipantsCount} Participant(s) (Individual & Master .pptx)`}
+                  : <><span className={styles.count}>{totalParticipantsCount}</span> Participant(s) (Individual & Master .pptx)</>}
               </div>
             </div>
           </div>
-          <Download className="w-5 h-5 text-cyan-200" />
+          <DownloadSimpleIcon weight="bold" size={20} className="text-cyan-200 shrink-0" />
         </button>
       </div>
 
       {/* CLOUD CERTIFICATES ARCHIVE (SHARED WITH ALL ASSOCIATES) */}
-      <div className="bg-gradient-to-br from-[#131126] to-[#1c1433] rounded-2xl border border-purple-500/30 p-5 shadow-2xl space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-500/20 pb-4">
+      <div className={`csi-panel ${styles.cloud} border p-5 space-y-4`}>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700/60 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center text-purple-300">
-              <Cloud className="w-5 h-5 text-purple-400" />
+            <div className="csi-module w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-600/70 flex items-center justify-center text-slate-200">
+              <CloudIcon weight="duotone" size={24} className="text-cyan-300" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-white">
                   Team Cloud Certificates
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 flex items-center gap-1">
+                <span className="csi-badge px-2 py-0.5 text-[11px] font-semibold bg-emerald-950 border border-emerald-500/40 text-[#65D6A0] flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   Supabase Storage
                 </span>
@@ -1141,10 +1155,10 @@ export default function CertificateStudioPage() {
           <button
             onClick={handleCompileAllToCloud}
             disabled={isCompilingToCloud || attendees.length === 0}
-            className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-2 transition shadow-lg shadow-purple-600/30 disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+            className="csi-control px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
             title="Generate batch vector PDFs and save directly to Supabase bucket"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isCompilingToCloud ? "animate-spin" : ""}`} />
+            <ArrowsClockwiseIcon weight="bold" size={15} className={isCompilingToCloud ? "animate-spin" : ""} />
             <span>{isCompilingToCloud ? "Compiling & Uploading..." : "Compile & Save to Cloud"}</span>
           </button>
         </div>
@@ -1152,9 +1166,9 @@ export default function CertificateStudioPage() {
         {/* Cloud Files Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {/* Winners Cloud File */}
-          <div className="bg-black/40 rounded-xl p-4 border border-amber-500/30 flex items-center justify-between gap-3">
+          <div className={`csi-inset ${styles.recessedBox} rounded-xl p-4 border border-amber-500/30 flex items-center justify-between gap-3`}>
             <div className="flex items-center gap-3 min-w-0">
-              <Trophy className="w-5 h-5 text-amber-400 shrink-0" />
+              <TrophyIcon weight="duotone" size={22} className="text-amber-400 shrink-0" />
               <div className="min-w-0">
                 <div className="text-sm font-bold text-amber-200 truncate">
                   Winners Batch Presentation (.pptx)
@@ -1198,9 +1212,9 @@ export default function CertificateStudioPage() {
           </div>
 
           {/* Participation Cloud File */}
-          <div className="bg-black/40 rounded-xl p-4 border border-cyan-500/30 flex items-center justify-between gap-3">
+          <div className={`csi-inset ${styles.recessedBox} rounded-xl p-4 border border-cyan-500/30 flex items-center justify-between gap-3`}>
             <div className="flex items-center gap-3 min-w-0">
-              <Award className="w-5 h-5 text-cyan-400 shrink-0" />
+              <MedalIcon weight="duotone" size={22} className="text-cyan-400 shrink-0" />
               <div className="min-w-0">
                 <div className="text-sm font-bold text-cyan-200 truncate">
                   Participation Batch Presentation (.pptx)
@@ -1253,23 +1267,23 @@ export default function CertificateStudioPage() {
 
       {/* COMPACT WINNER SELECTION (ONLY SHOWN WHEN PARTICIPANTS ARE LOADED) */}
       {attendees.length > 0 && (
-        <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-5 space-y-4 shadow-xl">
+        <div className={`csi-panel ${styles.cloud} ${styles.roster} border p-5 space-y-4`}>
           <div className="flex items-center justify-between flex-wrap gap-2">
             <span className="text-sm font-bold text-white flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-amber-400" />
+              <TrophyIcon weight="duotone" size={18} className="text-amber-400" />
               <span>Select Winners ({attendees.length} participants loaded):</span>
             </span>
             <span className="text-xs text-slate-400 font-medium">
-              1st: <strong className="text-amber-300">{firstPlaceWinners.length}</strong> • 2nd: <strong className="text-slate-300">{secondPlaceWinners.length}</strong> • 3rd: <strong className="text-amber-500">{thirdPlaceWinners.length}</strong>
+              1st: <strong className="text-amber-300 font-mono">{firstPlaceWinners.length}</strong> • 2nd: <strong className="text-slate-200 font-mono">{secondPlaceWinners.length}</strong> • 3rd: <strong className="text-amber-500 font-mono">{thirdPlaceWinners.length}</strong>
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {/* 1st Place Multi-Select */}
-            <div className="bg-black/60 p-3 rounded-xl border border-amber-500/40 space-y-2">
+            <div className={`csi-inset ${styles.recessedBox} p-3 rounded-xl border border-amber-500/40 space-y-2`}>
               <div className="flex items-center justify-between text-xs font-bold text-amber-300">
                 <span>🥇 1st Place</span>
-                <span className="text-[11px] font-mono text-amber-400">{firstPlaceWinners.length}</span>
+                <span className="text-[12px] font-mono text-amber-400">{firstPlaceWinners.length}</span>
               </div>
               <div className="max-h-32 overflow-y-auto space-y-1 pr-1">
                 {attendees.map((a) => {
@@ -1278,7 +1292,7 @@ export default function CertificateStudioPage() {
                   return (
                     <label
                       key={key}
-                      className={`flex items-center justify-between p-1.5 rounded text-xs cursor-pointer ${
+                      className={`${styles.rosterRow} flex items-center justify-between p-1.5 rounded text-xs cursor-pointer ${
                         isChecked ? "bg-amber-950/80 text-amber-200 font-bold" : "text-slate-300 hover:bg-slate-900"
                       }`}
                     >
@@ -1296,10 +1310,10 @@ export default function CertificateStudioPage() {
             </div>
 
             {/* 2nd Place Multi-Select */}
-            <div className="bg-black/60 p-3 rounded-xl border border-slate-400/40 space-y-2">
+            <div className={`csi-inset ${styles.recessedBox} p-3 rounded-xl border border-slate-400/40 space-y-2`}>
               <div className="flex items-center justify-between text-xs font-bold text-slate-200">
                 <span>🥈 2nd Place</span>
-                <span className="text-[11px] font-mono text-slate-300">{secondPlaceWinners.length}</span>
+                <span className="text-[12px] font-mono text-slate-300">{secondPlaceWinners.length}</span>
               </div>
               <div className="max-h-32 overflow-y-auto space-y-1 pr-1">
                 {attendees.map((a) => {
@@ -1308,7 +1322,7 @@ export default function CertificateStudioPage() {
                   return (
                     <label
                       key={key}
-                      className={`flex items-center justify-between p-1.5 rounded text-xs cursor-pointer ${
+                      className={`${styles.rosterRow} flex items-center justify-between p-1.5 rounded text-xs cursor-pointer ${
                         isChecked ? "bg-slate-800 text-white font-bold" : "text-slate-300 hover:bg-slate-900"
                       }`}
                     >
@@ -1326,10 +1340,10 @@ export default function CertificateStudioPage() {
             </div>
 
             {/* 3rd Place Multi-Select */}
-            <div className="bg-black/60 p-3 rounded-xl border border-amber-700/40 space-y-2">
+            <div className={`csi-inset ${styles.recessedBox} p-3 rounded-xl border border-amber-700/40 space-y-2`}>
               <div className="flex items-center justify-between text-xs font-bold text-amber-500">
                 <span>🥉 3rd Place</span>
-                <span className="text-[11px] font-mono text-amber-400">{thirdPlaceWinners.length}</span>
+                <span className="text-[12px] font-mono text-amber-400">{thirdPlaceWinners.length}</span>
               </div>
               <div className="max-h-32 overflow-y-auto space-y-1 pr-1">
                 {attendees.map((a) => {
@@ -1338,7 +1352,7 @@ export default function CertificateStudioPage() {
                   return (
                     <label
                       key={key}
-                      className={`flex items-center justify-between p-1.5 rounded text-xs cursor-pointer ${
+                      className={`${styles.rosterRow} flex items-center justify-between p-1.5 rounded text-xs cursor-pointer ${
                         isChecked ? "bg-amber-950/60 text-amber-300 font-bold" : "text-slate-300 hover:bg-slate-900"
                       }`}
                     >
@@ -1361,10 +1375,10 @@ export default function CertificateStudioPage() {
       {/* PPTX TEMPLATE UPLOAD BOXES */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {/* Appreciation Template Box */}
-        <div className="bg-[#12101C] rounded-2xl border border-amber-500/30 p-5 space-y-3 shadow-xl">
+        <div className={`csi-panel ${styles.template} ${styles.gold} border p-5 space-y-3`}>
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-amber-300 flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-amber-400" />
+              <TrophyIcon weight="duotone" size={18} className="text-amber-400" />
               Certificate of Appreciation
             </h3>
             <div className="flex items-center gap-2">
@@ -1394,17 +1408,17 @@ export default function CertificateStudioPage() {
                     text: "Switched to Official CSI SB RSET Appreciation Certificate vector template.",
                   });
                 }}
-                className="text-xs px-2.5 py-1 rounded-lg bg-purple-900/40 hover:bg-purple-800 text-purple-200 hover:text-white flex items-center gap-1 font-bold border border-purple-500/30 transition"
+                className="csi-control text-xs px-2.5 py-1 rounded-lg bg-purple-900/40 hover:bg-purple-800 text-purple-200 hover:text-white flex items-center gap-1 font-bold border border-purple-500/30 transition"
                 title="Reset to built-in official CSI SB RSET vector template"
               >
-                <RotateCcw className="w-3 h-3" />
+                <ArrowCounterClockwiseIcon weight="bold" size={13} />
                 <span>Use Official Template</span>
               </button>
             </div>
           </div>
 
-          <label className="flex items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-amber-500/50 hover:border-amber-400 bg-black/40 text-amber-200 text-xs font-bold cursor-pointer transition">
-            <Upload className="w-4 h-4 text-amber-400" />
+          <label className={`csi-inset ${styles.recessedBox} flex items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-amber-500/50 hover:border-amber-400 text-amber-200 text-xs font-bold cursor-pointer transition`}>
+            <UploadSimpleIcon weight="bold" size={16} className="text-amber-400" />
             <span className="truncate">
               {appreciationPptxFile
                 ? `Loaded: ${appreciationPptxFile.name}`
@@ -1422,10 +1436,10 @@ export default function CertificateStudioPage() {
         </div>
 
         {/* Participation Template Box */}
-        <div className="bg-[#12101C] rounded-2xl border border-cyan-500/30 p-5 space-y-3 shadow-xl">
+        <div className={`csi-panel ${styles.template} ${styles.ice} border p-5 space-y-3`}>
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-cyan-300 flex items-center gap-2">
-              <Award className="w-4 h-4 text-cyan-400" />
+              <MedalIcon weight="duotone" size={18} className="text-cyan-400" />
               Certificate of Participation
             </h3>
             <div className="flex items-center gap-2">
@@ -1455,17 +1469,17 @@ export default function CertificateStudioPage() {
                     text: "Switched to Official CSI SB RSET Participation Certificate vector template.",
                   });
                 }}
-                className="text-xs px-2.5 py-1 rounded-lg bg-purple-900/40 hover:bg-purple-800 text-purple-200 hover:text-white flex items-center gap-1 font-bold border border-purple-500/30 transition"
+                className="csi-control text-xs px-2.5 py-1 rounded-lg bg-purple-900/40 hover:bg-purple-800 text-purple-200 hover:text-white flex items-center gap-1 font-bold border border-purple-500/30 transition"
                 title="Reset to built-in official CSI SB RSET vector template"
               >
-                <RotateCcw className="w-3 h-3" />
+                <ArrowCounterClockwiseIcon weight="bold" size={13} />
                 <span>Use Official Template</span>
               </button>
             </div>
           </div>
 
-          <label className="flex items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-cyan-500/50 hover:border-cyan-400 bg-black/40 text-cyan-200 text-xs font-bold cursor-pointer transition">
-            <Upload className="w-4 h-4 text-cyan-400" />
+          <label className={`csi-inset ${styles.recessedBox} flex items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-cyan-500/50 hover:border-cyan-400 text-cyan-200 text-xs font-bold cursor-pointer transition`}>
+            <UploadSimpleIcon weight="bold" size={16} className="text-cyan-400" />
             <span className="truncate">
               {participationPptxFile
                 ? `Loaded: ${participationPptxFile.name}`
@@ -1486,10 +1500,10 @@ export default function CertificateStudioPage() {
       {/* IMPORT RESPONSES MODAL */}
       {isImportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#12101C] border border-purple-500/40 w-full max-w-lg rounded-2xl p-6 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-purple-500/30 pb-3">
+          <div className={`csi-panel ${styles.cloud} border w-full max-w-lg rounded-2xl p-6 space-y-5`}>
+            <div className="flex items-center justify-between border-b border-slate-700/60 pb-3">
               <div className="flex items-center gap-2.5">
-                <FileSpreadsheet className="w-5 h-5 text-purple-400" />
+                <TableIcon weight="duotone" size={22} className="text-purple-400" />
                 <h3 className="text-lg font-bold text-white">Import Feedback Responses</h3>
               </div>
               <button
@@ -1501,25 +1515,27 @@ export default function CertificateStudioPage() {
             </div>
 
             {/* Import Method Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-black p-1 rounded-xl border border-purple-500/30 text-xs font-bold">
+            <div className={`${styles.segments} grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 text-xs font-bold`}>
               <button
                 type="button"
+                aria-pressed={importMethod === "file"}
                 onClick={() => setImportMethod("file")}
                 className={`py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition ${
                   importMethod === "file"
-                    ? "bg-purple-600 text-white shadow"
+                    ? "bg-purple-600 text-white"
                     : "text-slate-400 hover:text-white"
                 }`}
               >
-                <Upload className="w-3.5 h-3.5" />
+                <UploadSimpleIcon weight="bold" size={14} />
                 <span>Upload File</span>
               </button>
               <button
                 type="button"
+                aria-pressed={importMethod === "sheet"}
                 onClick={() => setImportMethod("sheet")}
                 className={`py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition ${
                   importMethod === "sheet"
-                    ? "bg-purple-600 text-white shadow"
+                    ? "bg-purple-600 text-white"
                     : "text-slate-400 hover:text-white"
                 }`}
               >
@@ -1528,10 +1544,11 @@ export default function CertificateStudioPage() {
               </button>
               <button
                 type="button"
+                aria-pressed={importMethod === "paste"}
                 onClick={() => setImportMethod("paste")}
                 className={`py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition ${
                   importMethod === "paste"
-                    ? "bg-purple-600 text-white shadow"
+                    ? "bg-purple-600 text-white"
                     : "text-slate-400 hover:text-white"
                 }`}
               >
@@ -1540,14 +1557,15 @@ export default function CertificateStudioPage() {
               </button>
               <button
                 type="button"
+                aria-pressed={importMethod === "sample"}
                 onClick={() => setImportMethod("sample")}
                 className={`py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition ${
                   importMethod === "sample"
-                    ? "bg-purple-600 text-white shadow"
+                    ? "bg-purple-600 text-white"
                     : "text-slate-400 hover:text-white"
                 }`}
               >
-                <Users className="w-3.5 h-3.5" />
+                <UsersThreeIcon weight="duotone" size={15} />
                 <span>Sample Data</span>
               </button>
             </div>
