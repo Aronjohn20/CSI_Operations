@@ -1,5 +1,7 @@
 "use client";
 
+import styles from "./container.module.css";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -1056,17 +1058,18 @@ export default function EventContainerPage() {
   return (
     <div className="space-y-8 max-w-6xl mx-auto pb-12">
       {/* Top Header Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-csi-border pb-6">
+      <div className={`${styles.header} flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5`}>
         <div className="flex items-center space-x-4">
           <Link
             href="/events"
-            className="w-10 h-10 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center text-slate-300 hover:text-white hover:border-purple-400 transition"
+            aria-label="Back to events"
+            className={`csi-control ${styles.back} w-10 h-10 shrink-0 flex items-center justify-center`}
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-3xl font-extrabold text-white tracking-tight">{event.event_name}</h1>
+              <h1 className={`${styles.title} text-white tracking-tight`}>{event.event_name}</h1>
               <span
                 className={`text-xs px-3 py-1 rounded-full font-bold border capitalize ${
                   event.status === "completed"
@@ -1080,7 +1083,7 @@ export default function EventContainerPage() {
                 {event.mode}
               </span>
             </div>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="font-mono text-[12px] text-slate-400 mt-1">
               Event Container ID: <span className="break-all font-mono text-purple-300 font-semibold">{event.id}</span>
             </p>
           </div>
@@ -1092,10 +1095,10 @@ export default function EventContainerPage() {
             <button
               onClick={() => handleUpdateStatus("completed")}
               disabled={isUpdatingStatus}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center gap-2 transition shadow-lg shadow-emerald-900/30 border border-emerald-400/40 disabled:opacity-50"
+              className={`csi-control csi-control--lime ${styles.complete} px-4 py-2 flex items-center gap-2 disabled:opacity-50`}
               title="Mark event as Completed and move to Completed Archive"
             >
-              <CheckCircle2 className="w-4 h-4 text-emerald-200" />
+              <CheckCircle2 className="w-4 h-4" />
               <span>Mark as Completed</span>
             </button>
           ) : (
@@ -1112,7 +1115,7 @@ export default function EventContainerPage() {
 
           <button
             onClick={handleDeleteEvent}
-            className="px-3.5 py-2 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-500/30 text-xs font-bold flex items-center gap-1.5 transition"
+            className={`csi-control ${styles.remove} px-3.5 py-2 flex items-center gap-1.5`}
             title="Delete this event container"
           >
             <Trash2 className="w-4 h-4 text-red-400" />
@@ -1122,8 +1125,8 @@ export default function EventContainerPage() {
       </div>
 
       {/* Event Overview Card with Larger Fonts */}
-      <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-6 space-y-5 shadow-xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+      <div className={`${styles.panel} border p-6 space-y-5`}>
+        <div className={`${styles.modules} grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5`}>
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center text-purple-300">
               <Calendar className="w-5 h-5" />
@@ -1174,7 +1177,7 @@ export default function EventContainerPage() {
             event.assigned_coordinators.map((name) => (
               <span
                 key={name}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-900/40 text-purple-200 border border-purple-500/40"
+                className={`${styles.team} px-3 py-1.5 rounded-lg text-xs font-bold border`}
               >
                 {name}
               </span>
@@ -1191,7 +1194,7 @@ export default function EventContainerPage() {
             event.target_branches.map((b) => (
               <span
                 key={b}
-                className="px-2.5 py-1 rounded-md text-xs font-bold bg-cyan-950/70 text-cyan-300 border border-cyan-500/40 font-mono"
+                className={`${styles.branch} px-2.5 py-1 rounded-md text-xs font-bold border font-mono`}
               >
                 {b}
               </span>
@@ -1211,9 +1214,9 @@ export default function EventContainerPage() {
 
         <div className="space-y-6">
           {/* RSMS Notice */}
-          <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-6 space-y-4 shadow-xl">
+          <div className={`${styles.panel} border p-6 space-y-4`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-lg font-bold text-slate-200 tracking-wide flex items-center gap-2">
+              <span className={`${styles.sectionTitle} text-lg font-bold text-slate-200 tracking-wide flex items-center gap-2`}>
                 <FileText className="w-5 h-5 text-slate-300" />
                 RSMS Notice (Official Black &amp; White)
               </span>
@@ -1235,7 +1238,7 @@ export default function EventContainerPage() {
                       exportBitlyUrl
                     )
                   }
-                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Direct Download as PDF"
                 >
                   <Download className="w-4 h-4" />
@@ -1256,7 +1259,7 @@ export default function EventContainerPage() {
                       exportBitlyUrl
                     )
                   }
-                  className="px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Direct Download as Word (.doc)"
                 >
                   <FileDown className="w-4 h-4" />
@@ -1267,7 +1270,7 @@ export default function EventContainerPage() {
                     const fullNoticeText = `${event.event_name.toUpperCase()}\n\n${rsmsDescription}\n\nDate: ${formattedDateFull}\nTime: ${timeFormatted}\n${venueLabel}: ${event.venue}\n\nStudent Coordinators:\n${coordinatorListWithClass.join("\n")}\n\nFaculty Coordinator: ${facultyCoordinator}\n\nRegistration Link: ${exportBitlyUrl}`;
                     copyToClipboard(fullNoticeText, "rsmsNotice");
                   }}
-                  className="px-4 py-2 rounded-lg bg-purple-900/50 hover:bg-purple-800 text-purple-200 border border-purple-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-purple-900/50 hover:bg-purple-800 text-purple-200 border border-purple-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Copy formatted notice to clipboard"
                 >
                   <Copy className="w-4 h-4" />
@@ -1320,9 +1323,9 @@ export default function EventContainerPage() {
           </div>
 
           {/* Permission Letter */}
-          <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-6 space-y-4 shadow-xl">
+          <div className={`${styles.panel} border p-6 space-y-4`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-lg font-bold text-cyan-300 tracking-wide flex items-center gap-2">
+              <span className={`${styles.sectionTitle} text-lg font-bold text-cyan-300 tracking-wide flex items-center gap-2`}>
                 <FileText className="w-5 h-5 text-cyan-400" />
                 Permission Letter to Principal
               </span>
@@ -1367,7 +1370,7 @@ export default function EventContainerPage() {
                       event.mode
                     )
                   }
-                  className="px-4 py-2 rounded-lg bg-cyan-900/50 hover:bg-cyan-800 text-cyan-200 border border-cyan-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-cyan-900/50 hover:bg-cyan-800 text-cyan-200 border border-cyan-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Direct Download as PDF"
                 >
                   <Download className="w-4 h-4" />
@@ -1388,7 +1391,7 @@ export default function EventContainerPage() {
                       event.mode
                     )
                   }
-                  className="px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Direct Download as Word (.doc)"
                 >
                   <FileDown className="w-4 h-4" />
@@ -1479,10 +1482,10 @@ export default function EventContainerPage() {
           </div>
 
           {/* Registration Form */}
-          <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-6 space-y-4 shadow-xl">
+          <div className={`${styles.panel} border p-6 space-y-4`}>
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <span className="text-lg font-bold text-amber-300 tracking-wide flex items-center gap-2">
+                <span className={`${styles.sectionTitle} text-lg font-bold text-amber-300 tracking-wide flex items-center gap-2`}>
                   <ExternalLink className="w-5 h-5 text-amber-400" />
                   Registration Form
                 </span>
@@ -1835,10 +1838,10 @@ export default function EventContainerPage() {
           </div>
 
           {/* Feedback Form & QR Code */}
-          <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-6 space-y-4 shadow-xl">
+          <div className={`${styles.panel} border p-6 space-y-4`}>
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <span className="text-lg font-bold text-pink-300 tracking-wide flex items-center gap-2">
+                <span className={`${styles.sectionTitle} text-lg font-bold text-pink-300 tracking-wide flex items-center gap-2`}>
                   <QrCode className="w-5 h-5 text-pink-400" />
                   Feedback Form &amp; QR Code
                 </span>
@@ -2213,7 +2216,7 @@ export default function EventContainerPage() {
 
         {/* Attendance Sheet - Only for Offline events */}
         {event.mode === "Online" ? (
-          <div className="bg-[#12101C] rounded-2xl border border-cyan-500/30 p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className={`${styles.panel} border p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}>
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
                 <FileText className="w-6 h-6" />
@@ -2234,7 +2237,7 @@ export default function EventContainerPage() {
             </div>
           </div>
         ) : (
-          <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-6 space-y-5 shadow-xl">
+          <div className={`${styles.panel} border p-6 space-y-5`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="text-lg font-bold text-emerald-400 tracking-wide flex items-center gap-2">
@@ -2263,7 +2266,7 @@ export default function EventContainerPage() {
                     event.registered_attendees
                   )
                 }
-                className="px-4 py-2 rounded-lg bg-emerald-900/50 hover:bg-emerald-800 text-emerald-200 border border-emerald-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-emerald-900/50 hover:bg-emerald-800 text-emerald-200 border border-emerald-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
                 title="Direct Download Attendance Sheet as PDF"
               >
                 <Download className="w-4 h-4" />
@@ -2280,7 +2283,7 @@ export default function EventContainerPage() {
                     event.registered_attendees
                   )
                 }
-                className="px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
                 title="Direct Download Attendance Sheet as Word (.doc)"
               >
                 <FileDown className="w-4 h-4" />
