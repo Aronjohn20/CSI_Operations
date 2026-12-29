@@ -616,7 +616,7 @@ export default function CertificatePdfStudioPage() {
   const totalParticipantsCount = attendees.length - totalWinnersCount;
 
   return (
-    <div className="min-h-screen bg-csi-bg text-slate-100 p-4 sm:p-8 space-y-6 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#08070E] text-slate-100 p-4 sm:p-8 space-y-6 max-w-7xl mx-auto">
       {/* Preload Google Cursive Calligraphy Fonts */}
       <link
         rel="stylesheet"

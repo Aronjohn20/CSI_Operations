@@ -11,11 +11,11 @@ const config: Config = {
     extend: {
       colors: {
         csi: {
-          bg: "#06091F",          // Deep electric-navy dark background
-          surface: "#0D1338",     // Elevated navy card/panel background
-          surfaceLight: "#141D4D", // Hover / elevated navy surface
-          border: "#1E275E",      // Crisp electric-navy borders
-          sidebar: "#080D2B",     // Deep sapphire sidebar background
+          bg: "#0B0B1A",          // Main dark background
+          surface: "#12122A",     // Card/panel background
+          surfaceLight: "#1A1A3E", // Hover / elevated surface
+          border: "#2A2A4A",      // Subtle borders
+          sidebar: "#0E0E22",     // Sidebar background
           purple: "#7C3AED",      // Primary purple accent
           purpleLight: "#A78BFA", // Light purple text
           green: "#22C55E",       // Active / Completed

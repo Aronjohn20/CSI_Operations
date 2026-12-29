@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #06091f;
-  --foreground: #f2f1ed;
+  --background: #0b0914;
+  --foreground: #ffffff;
 }
 
 html.light,
