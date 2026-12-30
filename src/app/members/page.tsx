@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, FormEvent } from "react";
-import { Search, Plus, Pencil, Trash2, X } from "lucide-react";
+import { MagnifyingGlassIcon as Search, PlusIcon as Plus, PencilSimpleIcon as Pencil, TrashIcon as Trash2, XIcon as X } from "@phosphor-icons/react";
 import { Member } from "@/lib/types";
 import {
   getStoredMembers,
@@ -144,7 +144,7 @@ export default function MembersPage() {
   };
 
   return (
-    <div className="space-y-7 max-w-7xl mx-auto">
+    <div className="member-directory space-y-7 max-w-7xl mx-auto">
       {/* Header */}
       <div className="border-b border-csi-border pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -160,7 +160,7 @@ export default function MembersPage() {
           onClick={openAddModal}
           className="px-4 py-2.5 rounded-xl bg-csi-purple hover:bg-csi-purple/90 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-csi-purple/25 transition shrink-0"
         >
-          <Plus className="w-4 h-4" />
+          <Plus weight="bold" className="w-4 h-4" />
           <span>Add Member</span>
         </button>
       </div>
@@ -169,7 +169,7 @@ export default function MembersPage() {
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         {/* Search */}
         <div className="relative w-full sm:w-88">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <Search weight="bold" className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
           <input
             type="text"
             placeholder="Search members by name, role, class..."
@@ -182,6 +182,7 @@ export default function MembersPage() {
         {/* Domain Filter */}
         <div className="flex max-w-full flex-wrap items-center gap-3 sm:flex-nowrap">
           <select
+            data-filtered={filterDomain !== "all"}
             value={filterDomain}
             onChange={(e) => setFilterDomain(e.target.value)}
             className="px-4 py-2.5 rounded-xl bg-black border border-purple-500/40 text-[18px] text-white focus:outline-none focus:border-purple-400 font-medium"
@@ -198,7 +199,7 @@ export default function MembersPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 shadow-xl overflow-hidden">
+      <div className="csi-panel roster-surface border overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
@@ -223,7 +224,7 @@ export default function MembersPage() {
                       idx % 2 === 0 ? "bg-[#12101C]" : "bg-[#0E0C16]"
                     }`}
                   >
-                    <td className="px-5 py-3.5 font-bold text-white text-[19px]">
+                    <td className="px-5 py-3.5 font-medium text-white text-[18px]">
                       {member.name}
                     </td>
                     <td className="px-5 py-3.5">
@@ -246,16 +247,16 @@ export default function MembersPage() {
                     </td>
                     <td className="px-5 py-3.5">
                       <span className={`font-bold text-[18px] ${member.events_coordinated_count === 0 ? "text-slate-500" : "text-white"}`}>
-                        {member.events_coordinated_count} event(s)
+                        <strong className="assignment-count">{member.events_coordinated_count}</strong> event(s)
                       </span>
                     </td>
                     <td className="px-5 py-3.5">
                       {member.is_active ? (
-                        <span className="bg-green-500/20 text-green-300 border border-green-500/40 text-xs px-3 py-1 rounded-full font-bold">
+                        <span className="roster-status bg-green-500/20 text-green-300 border border-green-500/40 text-xs px-3 py-1 rounded-full font-bold">
                           Active
                         </span>
                       ) : (
-                        <span className="bg-red-500/20 text-red-300 border border-red-500/40 text-xs px-3 py-1 rounded-full font-bold">
+                        <span className="roster-status bg-red-500/20 text-red-300 border border-red-500/40 text-xs px-3 py-1 rounded-full font-bold">
                           Inactive
                         </span>
                       )}
@@ -268,7 +269,7 @@ export default function MembersPage() {
                           title="Edit member"
                           className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
                         >
-                          <Pencil className="w-4 h-4" />
+                          <Pencil weight="bold" className="w-4 h-4" />
                         </button>
                         <button
                           type="button"
@@ -276,7 +277,7 @@ export default function MembersPage() {
                           title="Remove member"
                           className="p-2 rounded-lg bg-red-950/50 hover:bg-red-900/60 text-red-300 border border-red-500/30 transition"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 weight="bold" className="w-4 h-4" />
                         </button>
                       </div>
                     </td>
@@ -291,7 +292,7 @@ export default function MembersPage() {
       {/* Add / Edit Member Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4">
-          <div className="w-full max-w-lg rounded-2xl bg-[#12101C] border border-purple-500/40 p-6 shadow-2xl space-y-5">
+          <div className="csi-panel w-full max-w-lg rounded-2xl bg-[#12101C] border border-purple-500/40 p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-bold text-white">
                 {editingMember ? "Edit Member" : "Add New Member"}
@@ -301,7 +302,7 @@ export default function MembersPage() {
                 onClick={() => setIsModalOpen(false)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition"
               >
-                <X className="w-5 h-5" />
+                <X weight="bold" className="w-5 h-5" />
               </button>
             </div>
 

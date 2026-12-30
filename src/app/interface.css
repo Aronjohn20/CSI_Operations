@@ -58,6 +58,60 @@ html.light .csi-ui {
 }
 .csi-ui :is(.csi-module, .csi-badge) { box-shadow: var(--control-shadow); }
 .csi-ui .csi-badge { border-radius: 7px; }
+
+/* Roster, allocation form and Google Forms share the same graphite material. */
+.roster-surface, .event-form-shell, .registration-surface {
+  --face: linear-gradient(145deg, #292931, #1b1b20);
+  --surface-shadow: inset 1px 1px 0 var(--rim), 0 3px 0 #090909, 0 8px 14px var(--ambient);
+  border-color: #414149;
+}
+.csi-ui .event-form-shell {
+  --surface-shadow: inset 1px 1px 0 var(--rim), 0 4px 0 #090909, 0 9px 18px var(--ambient);
+  border-radius: 12px;
+}
+html.light :is(.roster-surface, .event-form-shell, .registration-surface) {
+  --face: linear-gradient(145deg, white, #f0eef5);
+  --surface-shadow: inset 1px 1px 0 white, 0 3px 0 var(--edge), 0 8px 14px var(--ambient);
+  border-color: #d3d0db;
+}
+.csi-ui .roster-surface tbody tr { box-shadow: none; }
+html.light .csi-ui .roster-surface tbody tr { box-shadow: none !important; }
+.assignment-count { font: 700 24px/1 Rajdhani, sans-serif; font-variant-numeric: tabular-nums; }
+.coordinator-option .assignment-count { font-size: 18px; }
+.roster-status, .coordinator-option { box-shadow: inset 0 1px 0 var(--rim), 0 2px 0 var(--edge); }
+.member-directory :is(input:not([type=checkbox]),select), .event-form-shell :is(input,textarea) {
+  background: #151518;
+  border-radius: 7px;
+}
+.csi-ui .member-directory select[data-filtered=true] {
+  border-color: #a9a5ff;
+  box-shadow: var(--control-shadow);
+}
+.csi-ui .event-form-shell h2 {
+  font: 700 clamp(30px, 3vw, 34px)/1.15 Oxanium, sans-serif;
+  text-shadow: var(--relief);
+}
+.event-form-shell label { font: 600 15px/1.45 'Chakra Petch', sans-serif; }
+.event-form-shell :is(input, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.event-form-shell [aria-pressed=true] { background-image: var(--face); }
+.event-form-shell .coordinator-option[data-selected=true] { border-color: #aaa5ff; }
+.event-form-shell .form-back { background: linear-gradient(#35353d, #24242b); color: #f2f1ed; }
+html.light .event-form-shell .form-back { background: linear-gradient(#fff, #e2e0e8); }
+.csi-ui .registration-surface { background: var(--face); box-shadow: var(--surface-shadow); border-radius: 10px; }
+.registration-surface svg:not(.form-qr-frame *) { stroke-width: 2.6; }
+.registration-surface .form-url {
+  max-width: 100%;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+  background: #151518;
+  color: #a9a5ff;
+  border-radius: 7px;
+  box-shadow: var(--inset-shadow);
+}
+.registration-surface .form-qr-frame { box-shadow: 0 3px 0 var(--edge), 0 6px 12px var(--ambient); }
 /* Legacy light theme assigns important shadows to named background utilities. */
 html.light .csi-ui .csi-panel { box-shadow: var(--surface-shadow) !important; }
 html.light .csi-ui .csi-module { box-shadow: var(--control-shadow) !important; }

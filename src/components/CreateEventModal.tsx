@@ -113,9 +113,9 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="bg-[#12101C] border border-purple-500/40 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden my-6 max-h-[92vh] flex flex-col text-white">
+      <div className="event-form-shell csi-panel border w-full max-w-4xl overflow-hidden my-6 max-h-[92vh] flex flex-col text-white">
         {/* Header with Step Indicator */}
-        <div className="px-4 py-3 sm:px-7 sm:py-5 border-b border-purple-500/20 flex items-center justify-between bg-[#0B0912]">
+        <div className="px-4 py-3 sm:px-7 sm:py-5 border-b border-purple-500/20 flex items-center justify-between">
           <div className="flex items-center space-x-3.5">
             <div className="w-11 h-11 rounded-xl bg-purple-600/30 text-purple-300 flex items-center justify-center font-bold">
               <Sparkles className="w-6 h-6" />
@@ -145,7 +145,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
         {/* STEP 1: EVENT DETAILS ONLY */}
         {step === 1 && (
-          <form onSubmit={goToStep2} className="p-7 overflow-y-auto space-y-6 flex-1 bg-[#12101C]">
+          <form onSubmit={goToStep2} className="p-7 overflow-y-auto space-y-6 flex-1">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label className="block text-[18px] font-bold text-white mb-2">
@@ -184,6 +184,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                 <div className="grid grid-cols-2 gap-1.5 bg-black p-1.5 rounded-xl border border-purple-500/50">
                   <button
                     type="button"
+                    aria-pressed={mode === "Offline"}
                     onClick={() => setMode("Offline")}
                     className={`py-2 text-[18px] font-bold rounded-lg transition ${
                       mode === "Offline"
@@ -195,6 +196,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                   </button>
                   <button
                     type="button"
+                    aria-pressed={mode === "Online"}
                     onClick={() => setMode("Online")}
                     className={`py-2 text-[18px] font-bold rounded-lg transition ${
                       mode === "Online"
@@ -264,6 +266,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                   return (
                     <button
                       key={branch}
+                      aria-pressed={isSelected}
                       type="button"
                       onClick={() => toggleBranch(branch)}
                       className={`py-2 px-2 rounded-xl border text-[18px] font-bold transition flex items-center justify-center gap-1.5 ${
@@ -293,17 +296,17 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
             </div>
 
             {/* Step 1 Actions */}
-            <div className="pt-5 border-t border-purple-500/20 flex items-center justify-between">
+            <div className="pt-5 border-t border-purple-500/20 flex flex-wrap gap-2 items-center justify-between">
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-[18px] font-bold text-slate-200 transition"
+                className="csi-control form-back px-5 py-3 text-[18px] font-bold text-slate-200 transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-[18px] font-bold shadow-lg shadow-purple-600/30 transition flex items-center gap-2"
+                className="csi-control csi-control--lime px-6 py-3 font-bold transition flex items-center gap-2"
               >
                 <span>Next: Allocate Coordinators</span>
                 <ArrowRight className="w-5 h-5" />
@@ -314,7 +317,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
         {/* STEP 2: COORDINATOR ALLOCATION ONLY */}
         {step === 2 && (
-          <div className="p-7 overflow-y-auto space-y-6 flex-1 bg-[#12101C]">
+          <div className="p-7 overflow-y-auto space-y-6 flex-1">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-500/20 pb-4">
               <div>
                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
@@ -372,8 +375,9 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                 return (
                   <div
                     key={member.id}
+                    data-selected={isSelected}
                     onClick={() => toggleCoordinator(member.name)}
-                    className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-start justify-between ${
+                    className={`coordinator-option p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-start justify-between ${
                       isSelected
                         ? "bg-purple-900/40 border-purple-400 text-white shadow-lg shadow-purple-600/30"
                         : "bg-[#181622] border-slate-700 hover:border-purple-500/50 text-slate-200 hover:text-white"
@@ -394,7 +398,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                           {member.domain}
                         </span>
                         <span className="text-xs text-slate-400 font-mono">
-                          {member.events_coordinated_count} past event(s)
+                          <strong className="assignment-count">{member.events_coordinated_count}</strong> past event(s)
                         </span>
                       </div>
                     </div>
@@ -414,11 +418,11 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
             </div>
 
             {/* Step 2 Actions */}
-            <div className="pt-5 border-t border-purple-500/20 flex items-center justify-between">
+            <div className="pt-5 border-t border-purple-500/20 flex flex-wrap gap-2 items-center justify-between">
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-[18px] font-bold text-slate-200 transition flex items-center gap-2"
+                className="csi-control form-back px-5 py-3 text-[18px] font-bold text-slate-200 transition flex items-center gap-2"
               >
                 <ArrowLeft className="w-5 h-5" />
                 <span>Back to Event Details</span>
@@ -427,7 +431,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
               <button
                 type="button"
                 onClick={handleFinalSubmit}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-[18px] font-bold shadow-lg shadow-purple-600/30 transition flex items-center gap-2"
+                className="csi-control csi-control--lime px-6 py-3 font-bold transition flex items-center gap-2"
               >
                 <Sparkles className="w-5 h-5" />
                 <span>Create Event &amp; Open Container</span>

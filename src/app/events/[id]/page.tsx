@@ -1482,7 +1482,7 @@ export default function EventContainerPage() {
           </div>
 
           {/* Registration Form */}
-          <div className={`${styles.panel} border p-6 space-y-4`}>
+          <div className={`${styles.panel} registration-surface border p-6 space-y-4`}>
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                 <span className={`${styles.sectionTitle} text-lg font-bold text-amber-300 tracking-wide flex items-center gap-2`}>
@@ -1505,11 +1505,11 @@ export default function EventContainerPage() {
                     </span>
                   )}
                   {event.is_registration_closed ? (
-                    <span className="text-[14px] px-3 py-1 rounded-full bg-red-500/20 text-red-300 font-bold border border-red-500/30">
+                    <span className="roster-status text-[14px] px-3 py-1 rounded-full bg-red-500/20 text-red-300 font-bold border border-red-500/30">
                       Registration Closed
                     </span>
                   ) : event.google_form_url ? (
-                    <span className="text-[14px] px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                    <span className="roster-status text-[14px] px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
                       Registration Open
                     </span>
                   ) : null}
@@ -1553,7 +1553,7 @@ export default function EventContainerPage() {
                       href={event.google_form_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-cyan-300 hover:text-cyan-200 flex items-center gap-2 transition font-semibold"
+                      className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-cyan-300 hover:text-cyan-200 flex items-center gap-2 transition font-semibold"
                     >
                       <ExternalLink className="w-4 h-4 text-cyan-400" />
                       <span className="truncate">Live Student Form</span>
@@ -1563,7 +1563,7 @@ export default function EventContainerPage() {
                         href={event.google_form_edit_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-purple-300 hover:text-purple-200 flex items-center gap-2 transition font-semibold"
+                        className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-purple-300 hover:text-purple-200 flex items-center gap-2 transition font-semibold"
                       >
                         <FileCode className="w-4 h-4 text-purple-400" />
                         <span className="truncate">Edit in Forms</span>
@@ -1574,7 +1574,7 @@ export default function EventContainerPage() {
                         href={event.google_sheet_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-emerald-300 hover:text-emerald-200 flex items-center gap-2 transition font-semibold"
+                        className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-emerald-300 hover:text-emerald-200 flex items-center gap-2 transition font-semibold"
                       >
                         <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
                         <span className="truncate">Responses Sheet</span>
@@ -1617,7 +1617,7 @@ export default function EventContainerPage() {
                           href={effectiveBitlyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-cyan-300 hover:text-cyan-200 underline font-mono text-xs font-semibold"
+                          className="form-url underline font-mono text-xs font-semibold"
                         >
                           {effectiveBitlyUrl}
                         </a>
@@ -1838,7 +1838,7 @@ export default function EventContainerPage() {
           </div>
 
           {/* Feedback Form & QR Code */}
-          <div className={`${styles.panel} border p-6 space-y-4`}>
+          <div className={`${styles.panel} registration-surface border p-6 space-y-4`}>
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                 <span className={`${styles.sectionTitle} text-lg font-bold text-pink-300 tracking-wide flex items-center gap-2`}>
@@ -1855,11 +1855,11 @@ export default function EventContainerPage() {
                     <span>{showFeedbackPreview ? "Hide Preview" : "Show Preview"}</span>
                   </button>
                   {event.is_feedback_closed ? (
-                    <span className="text-[14px] px-3 py-1 rounded-full bg-red-500/20 text-red-300 font-bold border border-red-500/30">
+                    <span className="roster-status text-[14px] px-3 py-1 rounded-full bg-red-500/20 text-red-300 font-bold border border-red-500/30">
                       Feedback Closed
                     </span>
                   ) : event.feedback_google_form_url ? (
-                    <span className="text-[14px] px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                    <span className="roster-status text-[14px] px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
                       Feedback Open
                     </span>
                   ) : null}
@@ -1899,7 +1899,7 @@ export default function EventContainerPage() {
                       href={event.feedback_google_form_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-cyan-300 hover:text-cyan-200 flex items-center gap-2 transition font-semibold"
+                      className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-cyan-300 hover:text-cyan-200 flex items-center gap-2 transition font-semibold"
                     >
                       <ExternalLink className="w-4 h-4 text-cyan-400" />
                       <span className="truncate">Live Feedback Form</span>
@@ -1909,7 +1909,7 @@ export default function EventContainerPage() {
                         href={event.feedback_google_form_edit_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-purple-300 hover:text-purple-200 flex items-center gap-2 transition font-semibold"
+                        className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-purple-300 hover:text-purple-200 flex items-center gap-2 transition font-semibold"
                       >
                         <FileCode className="w-4 h-4 text-purple-400" />
                         <span className="truncate">Edit in Forms</span>
@@ -1920,7 +1920,7 @@ export default function EventContainerPage() {
                         href={event.feedback_google_sheet_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-emerald-300 hover:text-emerald-200 flex items-center gap-2 transition font-semibold"
+                        className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-emerald-300 hover:text-emerald-200 flex items-center gap-2 transition font-semibold"
                       >
                         <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
                         <span className="truncate">Responses Sheet</span>
@@ -1933,7 +1933,7 @@ export default function EventContainerPage() {
               {/* Projector Display Ready QR Code with Direct Download */}
               <div className="bg-slate-950 p-6 rounded-xl border border-pink-500/30 mb-4">
                 <div className="flex flex-col sm:flex-row items-center gap-6">
-                  <div className="w-32 h-32 bg-white p-2.5 rounded-xl flex items-center justify-center shrink-0 shadow-xl border border-white/20">
+                  <div className="form-qr-frame w-32 h-32 bg-white p-2.5 rounded-xl flex items-center justify-center shrink-0 shadow-xl border border-white/20">
                     {qrDataUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -1947,7 +1947,7 @@ export default function EventContainerPage() {
                   </div>
 
                   <div className="space-y-3 text-center sm:text-left flex-1">
-                    <p className="text-cyan-300 font-mono text-[17px] break-all">
+                    <p className="form-url font-mono text-[17px] break-all">
                       {event.feedback_google_form_url || mockFeedbackUrl}
                     </p>
 
@@ -1956,7 +1956,7 @@ export default function EventContainerPage() {
                         <a
                           href={qrDataUrl}
                           download={`${event.event_name.replace(/[^a-zA-Z0-9_-]/g, "_")}_Feedback_QR.png`}
-                          className="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-[15px] font-bold inline-flex items-center gap-2 transition shadow shadow-pink-600/30"
+                          className="csi-control px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-[15px] font-bold inline-flex items-center gap-2 transition shadow shadow-pink-600/30"
                         >
                           <Download className="w-4 h-4" />
                           <span>Download QR Code (PNG)</span>
@@ -2392,7 +2392,7 @@ export default function EventContainerPage() {
       {/* GOOGLE APPS SCRIPT GENERATOR MODAL */}
       {isScriptModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#12101C] border border-purple-500/40 w-full max-w-3xl rounded-2xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
+          <div className="csi-panel registration-surface border w-full max-w-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-purple-500/20 pb-3 shrink-0">
               <div className="flex items-center gap-2.5 text-white font-bold text-base">
                 <FileCode className="w-5 h-5 text-purple-400" />
@@ -2499,7 +2499,7 @@ export default function EventContainerPage() {
       {/* GOOGLE SHEET REGISTRATIONS IMPORT MODAL */}
       {isSyncModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#12101C] border border-purple-500/40 w-full max-w-lg rounded-2xl p-6 space-y-5 shadow-2xl">
+          <div className="csi-panel registration-surface border w-full max-w-lg p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
               <div className="flex items-center gap-2.5 text-white font-bold text-base">
                 <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
@@ -2587,7 +2587,7 @@ export default function EventContainerPage() {
       {/* FEEDBACK GOOGLE APPS SCRIPT GENERATOR MODAL */}
       {isFeedbackScriptModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#12101C] border border-pink-500/40 w-full max-w-3xl rounded-2xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
+          <div className="csi-panel registration-surface border w-full max-w-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-purple-500/20 pb-3 shrink-0">
               <div className="flex items-center gap-2.5 text-white font-bold text-base">
                 <FileCode className="w-5 h-5 text-pink-400" />
@@ -2694,7 +2694,7 @@ export default function EventContainerPage() {
       {/* FEEDBACK SHEET RESPONSES IMPORT MODAL */}
       {isFeedbackSyncModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#12101C] border border-emerald-500/40 w-full max-w-lg rounded-2xl p-6 space-y-5 shadow-2xl">
+          <div className="csi-panel registration-surface border w-full max-w-lg p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
               <div className="flex items-center gap-2.5 text-white font-bold text-base">
                 <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
