@@ -998,7 +998,7 @@ export default function CertificateStudioPage() {
         <div className={`${styles.toolbar} flex items-center gap-2.5 flex-wrap`}>
           <Link
             href={`/events/${event.id}`}
-            className="csi-control px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 text-white text-[14px] font-bold flex items-center gap-2 transition border border-blue-400/40"
+            className="csi-control studio-nav px-4 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition border border-blue-400/40"
             title="Coordinator Certificates (Admin Easter Egg)"
           >
             <ShieldCheckIcon weight="duotone" size={18} className="text-blue-200" />
@@ -1260,9 +1260,9 @@ export default function CertificateStudioPage() {
 
       {/* COMPACT WINNER SELECTION (ONLY SHOWN WHEN PARTICIPANTS ARE LOADED) */}
       {attendees.length > 0 && (
-        <div className={`csi-panel ${styles.cloud} ${styles.roster} border p-5 space-y-4`}>
+        <div className={`csi-panel response-module ${styles.roster} border p-5 space-y-4`}>
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <span className="text-sm font-bold text-white flex items-center gap-2">
+            <span className="roster-heading text-sm font-bold text-white flex items-center gap-2">
               <TrophyIcon weight="duotone" size={18} className="text-amber-400" />
               <span>Select Winners ({attendees.length} participants loaded):</span>
             </span>
@@ -1294,7 +1294,7 @@ export default function CertificateStudioPage() {
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleWinner(key, "1st")}
-                        className="rounded border-amber-500 text-amber-500 focus:ring-0 ml-2"
+                        className="response-check rounded border-amber-500 text-amber-500 focus:ring-0 ml-2"
                       />
                     </label>
                   );
@@ -1324,7 +1324,7 @@ export default function CertificateStudioPage() {
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleWinner(key, "2nd")}
-                        className="rounded border-slate-400 text-slate-400 focus:ring-0 ml-2"
+                        className="response-check rounded border-slate-400 text-slate-400 focus:ring-0 ml-2"
                       />
                     </label>
                   );
@@ -1354,7 +1354,7 @@ export default function CertificateStudioPage() {
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleWinner(key, "3rd")}
-                        className="rounded border-amber-700 text-amber-700 focus:ring-0 ml-2"
+                        className="response-check rounded border-amber-700 text-amber-700 focus:ring-0 ml-2"
                       />
                     </label>
                   );

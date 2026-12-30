@@ -1838,7 +1838,7 @@ export default function EventContainerPage() {
           </div>
 
           {/* Feedback Form & QR Code */}
-          <div className={`${styles.panel} registration-surface border p-6 space-y-4`}>
+          <div className={`${styles.panel} registration-surface response-module border p-6 space-y-4`}>
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                 <span className={`${styles.sectionTitle} text-lg font-bold text-pink-300 tracking-wide flex items-center gap-2`}>
@@ -2216,7 +2216,7 @@ export default function EventContainerPage() {
 
         {/* Attendance Sheet - Only for Offline events */}
         {event.mode === "Online" ? (
-          <div className={`${styles.panel} border p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}>
+          <div className={`${styles.panel} response-module border p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}>
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
                 <FileText className="w-6 h-6" />
@@ -2237,8 +2237,8 @@ export default function EventContainerPage() {
             </div>
           </div>
         ) : (
-          <div className={`${styles.panel} border p-6 space-y-5`}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className={`${styles.panel} response-module border p-6 space-y-5`}>
+          <div className="response-toolbar flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="text-lg font-bold text-emerald-400 tracking-wide flex items-center gap-2">
                 <FileText className="w-5 h-5" />
@@ -2499,7 +2499,7 @@ export default function EventContainerPage() {
       {/* GOOGLE SHEET REGISTRATIONS IMPORT MODAL */}
       {isSyncModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="csi-panel registration-surface border w-full max-w-lg p-6 space-y-5 shadow-2xl">
+          <div className="csi-panel registration-surface response-module border w-full max-w-lg p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
               <div className="flex items-center gap-2.5 text-white font-bold text-base">
                 <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
@@ -2694,7 +2694,7 @@ export default function EventContainerPage() {
       {/* FEEDBACK SHEET RESPONSES IMPORT MODAL */}
       {isFeedbackSyncModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="csi-panel registration-surface border w-full max-w-lg p-6 space-y-5 shadow-2xl">
+          <div className="csi-panel registration-surface response-module border w-full max-w-lg p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
               <div className="flex items-center gap-2.5 text-white font-bold text-base">
                 <FileSpreadsheet className="w-5 h-5 text-emerald-400" />

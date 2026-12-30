@@ -590,7 +590,7 @@ export default function CertificatePdfStudioPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#08070E] flex items-center justify-center text-white">
+      <div className="pdf-workbench min-h-screen bg-[#08070E] flex items-center justify-center text-white">
         <RefreshCw className="w-8 h-8 animate-spin text-purple-400 mr-3" />
         <span>Loading PDF Studio...</span>
       </div>
@@ -627,7 +627,7 @@ export default function CertificatePdfStudioPage() {
         <div className="space-y-1">
           <Link
             href={`/events/${event.id}/certificates`}
-            className="inline-flex items-center gap-1.5 text-xs text-purple-400 hover:text-purple-300 transition mb-1 font-semibold"
+            className="csi-control studio-nav px-2 py-1 inline-flex items-center gap-1.5 text-xs hover:text-purple-300 transition mb-1 font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Certificate Studio (PPTX)</span>
@@ -645,7 +645,7 @@ export default function CertificatePdfStudioPage() {
           <button
             onClick={handleDownloadMasterPdf}
             disabled={isExportingMasterPdf || targetAttendees.length === 0}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold flex items-center gap-2 transition shadow-lg shadow-purple-900/30 disabled:opacity-40"
+            className="csi-control studio-export px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold flex items-center gap-2 transition shadow-lg shadow-purple-900/30 disabled:opacity-40"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isExportingMasterPdf ? "animate-spin" : ""}`} />
             <span>{isExportingMasterPdf ? "Compiling PDF..." : "Download Combined PDF"}</span>
@@ -681,8 +681,9 @@ export default function CertificatePdfStudioPage() {
         {/* Left Column: Template Background & Export Cards */}
         <div className="space-y-5">
           {/* Category Toggle */}
-          <div className="bg-[#12101C] p-1.5 rounded-2xl border border-purple-500/30 grid grid-cols-2 gap-2 text-xs font-bold">
+          <div className="csi-inset studio-controls p-1.5 rounded-2xl border border-purple-500/30 grid grid-cols-2 gap-2 text-xs font-bold">
             <button
+              aria-pressed={activeTab === "appreciation"}
               onClick={() => {
                 setActiveTab("appreciation");
                 setPreviewAttendeeIndex(0);
@@ -697,6 +698,7 @@ export default function CertificatePdfStudioPage() {
               <span>Winners ({totalWinnersCount})</span>
             </button>
             <button
+              aria-pressed={activeTab === "participation"}
               onClick={() => {
                 setActiveTab("participation");
                 setPreviewAttendeeIndex(0);
@@ -713,7 +715,7 @@ export default function CertificatePdfStudioPage() {
           </div>
 
           {/* Dedicated Template Background Card */}
-          <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-5 space-y-3.5 shadow-xl">
+          <div className="csi-panel studio-controls border p-5 space-y-3.5 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <Upload className="w-4 h-4 text-purple-400" />
@@ -756,7 +758,7 @@ export default function CertificatePdfStudioPage() {
                 : "Upload the slide image or PPTX for Participation Certificates. Each participant's name is dynamically stamped."}
             </p>
 
-            <label className="flex items-center justify-center gap-2 p-3.5 rounded-xl border border-dashed border-purple-500/50 hover:border-purple-400 bg-black/40 text-purple-200 text-xs font-bold cursor-pointer transition">
+            <label className="csi-inset studio-field flex items-center justify-center gap-2 p-3.5 rounded-xl border border-dashed border-purple-500/50 hover:border-purple-400 bg-black/40 text-purple-200 text-xs font-bold cursor-pointer transition">
               <Upload className="w-4 h-4 text-purple-400" />
               <span>
                 Upload {activeTab === "appreciation" ? "Appreciation" : "Participation"} Slide (.png / .jpg / .pptx)
@@ -771,7 +773,7 @@ export default function CertificatePdfStudioPage() {
           </div>
 
           {/* Export Action Card */}
-          <div className="bg-gradient-to-br from-purple-950/60 to-indigo-950/60 rounded-2xl border border-purple-500/40 p-5 space-y-3.5 shadow-xl">
+          <div className="csi-panel studio-controls border p-5 space-y-3.5 shadow-xl">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Download className="w-4 h-4 text-purple-300" />
               <span>Export {activeTab === "appreciation" ? "Winners" : "Participation"} Folder</span>
@@ -787,7 +789,7 @@ export default function CertificatePdfStudioPage() {
                 (activeTab === "appreciation" ? isExportingWinners : isExportingParticipation) ||
                 targetAttendees.length === 0
               }
-              className={`w-full py-3 rounded-xl font-extrabold text-xs flex items-center justify-center gap-2 transition shadow-lg ${
+              className={`csi-control studio-export w-full py-3 rounded-xl font-extrabold text-xs flex items-center justify-center gap-2 transition shadow-lg ${
                 activeTab === "appreciation"
                   ? "bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-amber-900/40"
                   : "bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white shadow-cyan-900/40"
@@ -811,7 +813,7 @@ export default function CertificatePdfStudioPage() {
 
         {/* Right Column (2 spans): Interactive Live Stamped Preview */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="bg-[#12101C] rounded-2xl border border-purple-500/30 p-5 space-y-3 shadow-xl">
+          <div className="csi-panel studio-controls border p-5 space-y-3 shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-500/20 pb-3">
               <div className="flex items-center gap-2">
                 <Eye className="w-4 h-4 text-purple-400" />
@@ -821,11 +823,11 @@ export default function CertificatePdfStudioPage() {
               {/* Select Attendee to Preview */}
               {targetAttendees.length > 0 && (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-400">Previewing:</span>
+                  <span className="studio-label text-xs text-slate-400">Previewing:</span>
                   <select
                     value={previewAttendeeIndex}
                     onChange={(e) => setPreviewAttendeeIndex(Number(e.target.value))}
-                    className="bg-black border border-purple-500/40 text-xs text-white rounded-lg px-2.5 py-1 font-medium focus:outline-none"
+                    className="studio-field border border-purple-500/40 text-xs text-white rounded-lg px-2.5 py-1 font-medium focus:outline-none"
                   >
                     {targetAttendees.map((a, i) => {
                       const pos = getWinnerPosition(a, winnersObject);
@@ -841,10 +843,10 @@ export default function CertificatePdfStudioPage() {
             </div>
 
             {/* Canvas Container */}
-            <div className="bg-slate-950 p-2 sm:p-4 rounded-xl border border-purple-500/30 flex items-center justify-center overflow-hidden">
+            <div className="studio-preview-frame p-2 sm:p-4 border flex items-center justify-center overflow-hidden">
               <canvas
                 ref={previewCanvasRef}
-                className="w-full h-auto object-contain rounded-lg shadow-2xl border border-purple-500/20"
+                className="w-full h-auto object-contain"
                 style={{ aspectRatio: "16/9" }}
               />
             </div>

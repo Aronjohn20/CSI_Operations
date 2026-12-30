@@ -112,6 +112,66 @@ html.light .event-form-shell .form-back { background: linear-gradient(#fff, #e2e
   box-shadow: var(--inset-shadow);
 }
 .registration-surface .form-qr-frame { box-shadow: 0 3px 0 var(--edge), 0 6px 12px var(--ambient); }
+
+@media screen {
+  .csi-ui .response-module {
+    --surface-shadow: inset 0 1px 0 var(--rim), 0 3px 0 #090909, 0 8px 15px var(--ambient);
+    background: #1b1b20;
+    border-color: #414149;
+    border-radius: 9px;
+    box-shadow: var(--surface-shadow);
+  }
+  .response-toolbar, .response-module > div:first-child:has(> .roster-heading) {
+    background: #292931;
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .response-toolbar h3, .response-module .roster-heading {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 600;
+  }
+  .response-module label:has(input[type=checkbox]) { font: 500 14px/1.45 'Exo 2', sans-serif; }
+  .response-check { accent-color: currentColor; width: 16px; height: 16px; }
+  .response-check:checked { outline: 1px solid currentColor; outline-offset: 1px; }
+  .response-module :is(button, a) svg { stroke-width: 2.6; }
+  html.light .csi-ui .response-module {
+    background: #fff;
+    border-color: #d5d2dc;
+    --surface-shadow: inset 0 1px 0 white, 0 3px 0 var(--edge), 0 8px 15px var(--ambient);
+  }
+  html.light .response-module > div:first-child:has(> .roster-heading),
+  html.light .response-toolbar { background: #f1eff5; }
+}
+
+.csi-ui .studio-nav {
+  color: #e3dfff;
+  background: linear-gradient(150deg, #454063, #302b4b);
+  border: 1px solid #77709c;
+}
+.pdf-workbench .studio-controls {
+  background: #1b1b20;
+  border-color: #414149;
+}
+.pdf-workbench .studio-field {
+  background: #151518;
+  box-shadow: var(--inset-shadow);
+  max-width: 100%;
+}
+.pdf-workbench label, .pdf-workbench .studio-label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 600;
+}
+.studio-preview-frame {
+  background: #292931;
+  border-color: #414149;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 var(--rim), 0 3px 0 #090909, 0 7px 13px var(--ambient);
+}
+.studio-export { --control-shadow: inset 0 1px 0 var(--rim), 0 4px 0 var(--edge), 0 7px 12px var(--ambient); }
+.pdf-workbench button svg { stroke-width: 2.6; }
+html.light .pdf-workbench { background: var(--background); color: var(--foreground); }
+html.light .pdf-workbench .studio-controls { background: #faf9fc; border-color: #d5d2dc; }
+html.light .pdf-workbench .studio-field { background: #f2f0f6; color: #403953; }
 /* Legacy light theme assigns important shadows to named background utilities. */
 html.light .csi-ui .csi-panel { box-shadow: var(--surface-shadow) !important; }
 html.light .csi-ui .csi-module { box-shadow: var(--control-shadow) !important; }
