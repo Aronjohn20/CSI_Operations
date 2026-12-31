@@ -19,17 +19,17 @@ import CreateEventModal from "@/components/CreateEventModal";
 const statusStyles: Record<string, { text: string; class: string; icon: any }> = {
   planned: {
     text: "Planned",
-    class: "bg-amber-500/20 text-amber-300 border border-amber-500/40",
+    class: "border state-pending",
     icon: Clock,
   },
   confirmed: {
     text: "Confirmed",
-    class: "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40",
+    class: "border state-confirmed",
     icon: CheckCircle2,
   },
   completed: {
     text: "Completed",
-    class: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40",
+    class: "border state-completed",
     icon: Trophy,
   },
 };
@@ -140,58 +140,58 @@ export default function EventsArchivePage() {
       {/* Header with Title and Create Action */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-csi-border pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">
-            Events Hosted Archive
+          <h1 className="text-3xl font-extrabold text-csi-ink tracking-tight">
+            Events Manager
           </h1>
-          <p className="text-slate-300 text-[16px] mt-1.5 max-w-3xl">
-            Comprehensive history and active operations container repository for all technical competitions, workshops, and flagship events hosted by Computer Society of India (CSI) SB RSET.
+          <p className="text-csi-muted text-[16px] mt-1.5 max-w-3xl">
+            Manage upcoming events and browse past competitions, workshops, and flagship events hosted by CSI SB RSET.
           </p>
         </div>
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold px-5 py-3 rounded-xl text-[16px] transition shadow-lg shadow-purple-600/30 flex items-center gap-2 self-start md:self-auto shrink-0 border border-purple-400/30"
+          className="csi-control csi-control--lime font-extrabold px-5 py-3 rounded-xl text-[16px] transition shadow-lg flex items-center gap-2 self-start md:self-auto shrink-0 border border-csi-shine"
         >
           <Plus className="w-5 h-5" />
-          <span>+ Create New Event</span>
+          <span>Create New Event</span>
         </button>
       </div>
 
       {/* KPI Summary Metrics Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className={`csi-panel ${styles.metric} bg-[#12101C] border border-purple-500/30 p-5 flex items-center gap-4`}>
-          <div className="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300 shrink-0">
+        <div className={`csi-panel ${styles.metric} bg-csi-surface border border-csi-border p-5 flex items-center gap-4`}>
+          <div className="w-12 h-12 rounded-xl bg-csi-glass border border-csi-border flex items-center justify-center text-csi-link shrink-0">
             <Trophy weight="duotone" className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-csi-muted uppercase tracking-wider block">
               Total Events Hosted
             </span>
-            <span className="csi-stat text-2xl font-black text-white font-mono">{metrics.totalEvents}</span>
+            <span className="csi-stat text-2xl font-black text-csi-ink font-mono">{metrics.totalEvents}</span>
           </div>
         </div>
 
-        <div className={`csi-panel ${styles.metric} bg-[#12101C] border border-cyan-500/30 p-5 flex items-center gap-4`}>
-          <div className="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
+        <div className={`csi-panel ${styles.metric} bg-csi-surface border border-csi-border p-5 flex items-center gap-4`}>
+          <div className="w-12 h-12 rounded-xl bg-csi-glass border border-csi-border flex items-center justify-center text-csi-link shrink-0">
             <Clock weight="duotone" className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-csi-muted uppercase tracking-wider block">
               Active / Upcoming
             </span>
-            <span className="csi-stat text-2xl font-black text-cyan-300 font-mono">{metrics.activeEvents}</span>
+            <span className="csi-stat text-2xl font-black text-csi-link font-mono">{metrics.activeEvents}</span>
           </div>
         </div>
 
-        <div className={`csi-panel ${styles.metric} bg-[#12101C] border border-emerald-500/30 p-5 flex items-center gap-4`}>
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0">
+        <div className={`csi-panel ${styles.metric} bg-csi-surface border border-csi-border p-5 flex items-center gap-4`}>
+          <div className="w-12 h-12 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-positive shrink-0">
             <CheckCircle2 weight="duotone" className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-csi-muted uppercase tracking-wider block">
               Completed Events
             </span>
-            <span className="csi-stat text-2xl font-black text-emerald-300 font-mono">{metrics.completedEvents}</span>
+            <span className="csi-stat text-2xl font-black text-csi-positive font-mono">{metrics.completedEvents}</span>
           </div>
         </div>
       </div>
@@ -199,16 +199,16 @@ export default function EventsArchivePage() {
       {/* FEATURED ACTIVE OR LATEST EVENT HIGHLIGHT CONTAINER */}
       {activeOrUpcomingEvent && (
         <div className={`csi-panel ${styles.spotlight} border p-6 space-y-4`}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-500/30 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-csi-border pb-3">
             <div className="flex items-center gap-2.5">
               <span
                 className={`${styles.dot} w-2.5 h-2.5 shrink-0 rounded-full ${
                   activeOrUpcomingEvent.status !== "completed"
-                    ? "bg-green-400"
-                    : "bg-purple-400"
+                    ? "bg-csi-lime"
+                    : "bg-csi-mint"
                 }`}
               ></span>
-              <span className={`${styles.label} text-xs uppercase tracking-widest px-3 py-1`}>
+              <span data-active={activeOrUpcomingEvent.status !== "completed"} className={`${styles.label} text-xs uppercase tracking-widest px-3 py-1`}>
                 {activeOrUpcomingEvent.status !== "completed"
                   ? "Current Spotlight • Active Event Container"
                   : "Latest Event Container"}
@@ -229,7 +229,7 @@ export default function EventsArchivePage() {
             <div className="space-y-3 md:col-span-2">
               <div className="flex items-center gap-3 flex-wrap">
                 <h2 className={`csi-title ${styles.title}`}>{activeOrUpcomingEvent.event_name}</h2>
-                <span className={`${styles.tag} text-xs px-2.5 py-0.5 font-bold`}>
+                <span data-mode={activeOrUpcomingEvent.mode} className={`${styles.tag} text-xs px-2.5 py-0.5 font-bold`}>
                   {activeOrUpcomingEvent.mode}
                 </span>
                 <span data-status={activeOrUpcomingEvent.status}
@@ -240,15 +240,15 @@ export default function EventsArchivePage() {
 
               <div className="flex items-center gap-5 text-sm flex-wrap font-medium">
                 <span className="flex items-center gap-1.5 font-mono">
-                  <Calendar weight="duotone" className="w-4 h-4 text-purple-400" />
+                  <Calendar weight="duotone" className="w-4 h-4 text-csi-link" />
                   {formatOrdinalDate(activeOrUpcomingEvent.event_date)}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <MapPin weight="duotone" className="w-4 h-4 text-cyan-400" />
+                  <MapPin weight="duotone" className="w-4 h-4 text-csi-link" />
                   {activeOrUpcomingEvent.venue}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-emerald-400" />
+                  <Users className="w-4 h-4 text-csi-positive" />
                   {activeOrUpcomingEvent.assigned_coordinators.length} Coordinators Assigned
                 </span>
               </div>
@@ -284,7 +284,7 @@ export default function EventsArchivePage() {
               <div className="pt-2 flex flex-wrap items-center gap-2">
                 <Link
                   href={`/events/${activeOrUpcomingEvent.id}`}
-                  className={`csi-control csi-control--lime ${styles.manage} flex-1 py-2 px-2 text-center`}
+                  className="csi-control csi-control--lime flex-1 py-2 px-2 text-center"
                 >
                   Manage Container
                 </Link>
@@ -305,19 +305,19 @@ export default function EventsArchivePage() {
       {/* Control Bar: Status Tabs, Search, Filters, View Toggle */}
       <div className="space-y-4">
         {/* Archive Status Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-purple-500/20 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-csi-border pb-3">
           <div className={`${styles.segments} flex flex-wrap items-center gap-2 p-1.5`}>
             <button
               aria-pressed={activeTab === "all"}
               onClick={() => setActiveTab("all")}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
                 activeTab === "all"
-                  ? "bg-purple-600 text-white shadow-md shadow-purple-600/30"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-csi-brand shadow-md"
+                  : "text-csi-muted hover:text-csi-ink"
               }`}
             >
               <span>All Events</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-white/10 text-[10px]">
+              <span className="px-1.5 py-0.5 rounded-full bg-csi-glass text-[10px]">
                 {events.length}
               </span>
             </button>
@@ -327,12 +327,12 @@ export default function EventsArchivePage() {
               onClick={() => setActiveTab("active")}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
                 activeTab === "active"
-                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-600/30"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-csi-brand shadow-md"
+                  : "text-csi-muted hover:text-csi-ink"
               }`}
             >
               <span>Active &amp; Planned</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-white/10 text-[10px]">
+              <span className="px-1.5 py-0.5 rounded-full bg-csi-glass text-[10px]">
                 {metrics.activeEvents}
               </span>
             </button>
@@ -342,12 +342,12 @@ export default function EventsArchivePage() {
               onClick={() => setActiveTab("completed")}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
                 activeTab === "completed"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-csi-brand shadow-md"
+                  : "text-csi-muted hover:text-csi-ink"
               }`}
             >
               <span>Completed Archive</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-white/10 text-[10px]">
+              <span className="px-1.5 py-0.5 rounded-full bg-csi-glass text-[10px]">
                 {metrics.completedEvents}
               </span>
             </button>
@@ -360,8 +360,8 @@ export default function EventsArchivePage() {
               onClick={() => setViewMode("grid")}
               className={`p-2 rounded-lg text-xs font-bold transition ${
                 viewMode === "grid"
-                  ? "bg-purple-600 text-white"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-csi-brand"
+                  : "text-csi-muted hover:text-csi-ink"
               }`}
               title="Card Grid View"
             >
@@ -372,8 +372,8 @@ export default function EventsArchivePage() {
               onClick={() => setViewMode("table")}
               className={`p-2 rounded-lg text-xs font-bold transition ${
                 viewMode === "table"
-                  ? "bg-purple-600 text-white"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-csi-brand"
+                  : "text-csi-muted hover:text-csi-ink"
               }`}
               title="Table Directory View"
             >
@@ -385,13 +385,13 @@ export default function EventsArchivePage() {
         {/* Search & Filters */}
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-csi-muted" />
             <input
               type="text"
               placeholder="Search archive by title, venue, coordinator name, or description..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-black border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400 placeholder:text-slate-500 font-medium"
+              className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-csi-field border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted font-medium"
             />
           </div>
 
@@ -399,7 +399,7 @@ export default function EventsArchivePage() {
             <select
               value={filterMode}
               onChange={(e) => setFilterMode(e.target.value)}
-              className="px-3 py-2.5 rounded-xl bg-black border border-purple-500/40 text-xs text-white focus:outline-none focus:border-purple-400 font-semibold"
+              className="px-3 py-2.5 rounded-xl bg-csi-field border border-csi-border text-xs text-csi-ink focus:outline-none focus:border-csi-focus font-semibold"
             >
               <option value="all">All Modes</option>
               <option value="Offline">Offline</option>
@@ -409,7 +409,7 @@ export default function EventsArchivePage() {
             <select
               value={filterBranch}
               onChange={(e) => setFilterBranch(e.target.value)}
-              className="px-3 py-2.5 rounded-xl bg-black border border-purple-500/40 text-xs text-white focus:outline-none focus:border-purple-400 font-semibold"
+              className="px-3 py-2.5 rounded-xl bg-csi-field border border-csi-border text-xs text-csi-ink focus:outline-none focus:border-csi-focus font-semibold"
             >
               <option value="all">All Target Branches</option>
               {BRANCHES.map((b) => (
@@ -419,7 +419,7 @@ export default function EventsArchivePage() {
               ))}
             </select>
 
-            <span className="text-xs text-slate-300 font-mono font-semibold px-2 py-1 rounded bg-black/60 border border-purple-500/20">
+            <span className="text-xs text-csi-muted font-mono font-semibold px-2 py-1 rounded bg-csi-field border border-csi-border">
               {sorted.length} events listed
             </span>
           </div>
@@ -428,10 +428,10 @@ export default function EventsArchivePage() {
 
       {/* ARCHIVE CONTENT: GRID OR TABLE */}
       {sorted.length === 0 ? (
-        <div className="csi-panel bg-[#12101C] rounded-2xl border border-purple-500/30 p-12 text-center space-y-4 shadow-xl">
-          <Trophy weight="duotone" className="w-12 h-12 text-purple-400/40 mx-auto" />
-          <h3 className="text-lg font-bold text-white">No Archive Events Match Your Filters</h3>
-          <p className="text-sm text-slate-400 max-w-md mx-auto">
+        <div className="csi-panel bg-csi-surface rounded-2xl border border-csi-border p-12 text-center space-y-4 shadow-xl">
+          <Trophy weight="duotone" className="w-12 h-12 text-csi-link mx-auto" />
+          <h3 className="text-lg font-bold text-csi-ink">No Archive Events Match Your Filters</h3>
+          <p className="text-sm text-csi-muted max-w-md mx-auto">
             Try adjusting your search query, status tab, or branch filter to browse other hosted events.
           </p>
           <button
@@ -441,7 +441,7 @@ export default function EventsArchivePage() {
               setFilterMode("all");
               setFilterBranch("all");
             }}
-            className="px-4 py-2 bg-purple-600/30 hover:bg-purple-600 text-purple-200 hover:text-white rounded-lg text-xs font-bold transition border border-purple-500/40"
+            className="px-4 py-2 bg-csi-brand hover:bg-csi-raised text-csi-link hover:text-csi-ink rounded-lg text-xs font-bold transition border border-csi-border"
           >
             Clear All Filters
           </button>
@@ -452,7 +452,7 @@ export default function EventsArchivePage() {
           {sorted.map((event) => {
             const statusInfo = statusStyles[event.status] || {
               text: event.status,
-              class: "bg-slate-700 text-white",
+              class: "state-closed",
               icon: Clock,
             };
             const StatusIcon = statusInfo.icon;
@@ -475,12 +475,12 @@ export default function EventsArchivePage() {
                     </span>
 
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-white/5 border border-white/10 text-slate-300">
+                      <span data-mode={event.mode} className="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-csi-glass border border-csi-border text-csi-muted">
                         {event.mode}
                       </span>
                       <button
                         onClick={() => handleDelete(event.id, event.event_name)}
-                        className="p-1 rounded text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition"
+                        className="p-1 rounded text-csi-muted hover:text-csi-danger hover:bg-csi-raised transition"
                         title="Delete Event"
                       >
                         <Trash2 weight="bold" className="w-3.5 h-3.5" />
@@ -496,16 +496,16 @@ export default function EventsArchivePage() {
                     >
                       {event.event_name}
                     </Link>
-                    <div className="flex items-center gap-2 text-xs text-slate-400 font-mono mt-1">
-                      <Calendar weight="duotone" className="w-3.5 h-3.5 text-purple-400" />
+                    <div className="flex items-center gap-2 text-xs text-csi-muted font-mono mt-1">
+                      <Calendar weight="duotone" className="w-3.5 h-3.5 text-csi-link" />
                       <span>{formatOrdinalDate(event.event_date)}</span>
                     </div>
                   </div>
 
                   {/* Venue & Target Branches */}
-                  <div className="space-y-1.5 text-xs text-slate-300">
-                    <div className="flex items-center gap-1.5 text-slate-400 truncate">
-                      <MapPin weight="duotone" className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <div className="space-y-1.5 text-xs text-csi-muted">
+                    <div className="flex items-center gap-1.5 text-csi-muted truncate">
+                      <MapPin weight="duotone" className="w-3.5 h-3.5 text-csi-link shrink-0" />
                       <span className="truncate">{event.venue}</span>
                     </div>
 
@@ -514,13 +514,13 @@ export default function EventsArchivePage() {
                         {event.target_branches.slice(0, 5).map((b) => (
                           <span
                             key={b}
-                            className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/20 text-[10px] text-slate-400"
+                            className="px-1.5 py-0.5 rounded bg-csi-field border border-csi-border text-[10px] text-csi-muted"
                           >
                             {b}
                           </span>
                         ))}
                         {event.target_branches.length > 5 && (
-                          <span className="px-1.5 py-0.5 rounded bg-black/60 text-[10px] text-slate-500">
+                          <span className="px-1.5 py-0.5 rounded bg-csi-field text-[10px] text-csi-muted">
                             +{event.target_branches.length - 5} more
                           </span>
                         )}
@@ -529,8 +529,8 @@ export default function EventsArchivePage() {
                   </div>
 
                   {/* Coordinators Chips */}
-                  <div className="pt-2 border-t border-purple-500/20">
-                    <span className="text-[11px] font-bold text-purple-300 uppercase tracking-wider block mb-1">
+                  <div className="pt-2 border-t border-csi-border">
+                    <span className="text-[11px] font-bold text-csi-link uppercase tracking-wider block mb-1">
                       Coordinators ({event.assigned_coordinators?.length || 0}):
                     </span>
                     <div className="flex flex-wrap gap-1 max-h-16 overflow-y-auto">
@@ -538,28 +538,28 @@ export default function EventsArchivePage() {
                         event.assigned_coordinators.map((name) => (
                           <span
                             key={name}
-                            className="px-2 py-0.5 rounded bg-purple-950/40 border border-purple-500/30 text-[11px] text-purple-200 font-medium"
+                            className="px-2 py-0.5 rounded bg-csi-field border border-csi-border text-[11px] text-csi-link font-medium"
                           >
                             {name}
                           </span>
                         ))
                       ) : (
-                        <span className="text-xs text-slate-500 italic">None assigned</span>
+                        <span className="text-xs text-csi-muted italic">None assigned</span>
                       )}
                     </div>
                   </div>
                 </div>
 
                 {/* Bottom Action Footer */}
-                <div className="pt-3 border-t border-purple-500/20 flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-xs font-mono text-slate-400">
-                    <span className="text-emerald-400 font-bold">{verifiedCount}</span> participants
+                <div className="pt-3 border-t border-csi-border flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-mono text-csi-muted">
+                    <span className="text-csi-positive font-bold">{verifiedCount}</span> participants
                   </div>
 
                   <div className="flex items-center gap-1.5">
                     <Link
                       href={`/events/${event.id}/certificates`}
-                      className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-bold transition flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-accent border border-csi-border text-xs font-bold transition flex items-center gap-1"
                       title="Certificate Studio"
                     >
                       <Award weight="duotone" className="w-3.5 h-3.5" />
@@ -568,7 +568,7 @@ export default function EventsArchivePage() {
 
                     <Link
                       href={`/events/${event.id}`}
-                      className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold transition flex items-center gap-1"
                     >
                       <span>Open</span>
                       <ArrowRight weight="bold" className="w-3.5 h-3.5" />
@@ -581,10 +581,10 @@ export default function EventsArchivePage() {
         </div>
       ) : (
         /* TABLE DIRECTORY VIEW */
-        <div className="csi-panel bg-[#12101C] rounded-2xl border border-purple-500/30 shadow-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-purple-500/30 flex items-center justify-between bg-[#0B0912]">
-            <h2 className="text-base font-bold text-white">Event Archive Directory</h2>
-            <span className="text-xs text-slate-400">
+        <div className="csi-panel bg-csi-surface rounded-2xl border border-csi-border shadow-xl overflow-hidden">
+          <div className="px-6 py-4 border-b border-csi-border flex items-center justify-between bg-csi-heading">
+            <h2 className="text-base font-bold text-csi-ink">Event Archive Directory</h2>
+            <span className="text-xs text-csi-muted">
               Showing {sorted.length} events in archive
             </span>
           </div>
@@ -592,42 +592,42 @@ export default function EventsArchivePage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-purple-500/30 text-slate-300 bg-csi-sidebar/70 text-xs font-bold">
-                  <th className="py-3 px-5 text-white">EVENT NAME</th>
-                  <th className="py-3 px-5 text-white">DATE &amp; VENUE</th>
-                  <th className="py-3 px-5 text-white">STATUS</th>
-                  <th className="py-3 px-5 text-white">COORDINATORS</th>
-                  <th className="py-3 px-5 text-white text-right">ACTIONS</th>
+                <tr className="border-b border-csi-border text-csi-muted bg-csi-heading text-xs font-bold">
+                  <th className="py-3 px-5 text-csi-ink">EVENT NAME</th>
+                  <th className="py-3 px-5 text-csi-ink">DATE &amp; VENUE</th>
+                  <th className="py-3 px-5 text-csi-ink">STATUS</th>
+                  <th className="py-3 px-5 text-csi-ink">COORDINATORS</th>
+                  <th className="py-3 px-5 text-csi-ink text-right">ACTIONS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-purple-500/20 text-sm">
+              <tbody className="divide-y divide-csi-border text-sm">
                 {sorted.map((event) => {
                   const statusInfo = statusStyles[event.status] || {
                     text: event.status,
-                    class: "bg-slate-700 text-white",
+                    class: "state-closed",
                     icon: Clock,
                   };
 
                   return (
-                    <tr key={event.id} className="hover:bg-purple-950/20 transition">
-                      <td className="py-3.5 px-5 font-bold text-white">
-                        <Link href={`/events/${event.id}`} className="hover:text-purple-300">
+                    <tr key={event.id} className="hover:bg-csi-raised transition">
+                      <td className="py-3.5 px-5 font-bold text-csi-ink">
+                        <Link href={`/events/${event.id}`} className="hover:text-csi-link">
                           {event.event_name}
                         </Link>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-400 pt-0.5">
-                          <span className="px-1.5 py-0.5 rounded bg-white/5 text-[10px]">
+                        <div className="flex items-center gap-1.5 text-xs text-csi-muted pt-0.5">
+                          <span data-mode={event.mode} className="px-1.5 py-0.5 rounded bg-csi-glass text-[10px]">
                             {event.mode}
                           </span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-5 text-slate-300 font-mono text-xs">
+                      <td className="py-3.5 px-5 text-csi-muted font-mono text-xs">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5">
-                            <Calendar weight="duotone" className="w-3.5 h-3.5 text-purple-400" />
+                            <Calendar weight="duotone" className="w-3.5 h-3.5 text-csi-link" />
                             <span>{formatOrdinalDate(event.event_date)}</span>
                           </div>
-                          <div className="flex items-center gap-1.5 text-slate-400">
-                            <MapPin weight="duotone" className="w-3.5 h-3.5 text-cyan-400" />
+                          <div className="flex items-center gap-1.5 text-csi-muted">
+                            <MapPin weight="duotone" className="w-3.5 h-3.5 text-csi-link" />
                             <span>{event.venue}</span>
                           </div>
                         </div>
@@ -643,35 +643,35 @@ export default function EventsArchivePage() {
                             {event.assigned_coordinators.map((name) => (
                               <span
                                 key={name}
-                                className="px-2 py-0.5 rounded bg-black border border-purple-500/30 text-xs text-purple-200 font-medium"
+                                className="px-2 py-0.5 rounded bg-csi-field border border-csi-border text-xs text-csi-link font-medium"
                               >
                                 {name}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <span className="text-slate-500 italic text-xs">None Assigned</span>
+                          <span className="text-csi-muted italic text-xs">None Assigned</span>
                         )}
                       </td>
                       <td className="py-3.5 px-5 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <Link
                             href={`/events/${event.id}/certificates`}
-                            className="p-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition"
+                            className="p-1.5 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-accent border border-csi-border transition"
                             title="Certificate Studio"
                           >
                             <Award weight="duotone" className="w-4 h-4" />
                           </Link>
                           <Link
                             href={`/events/${event.id}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 hover:text-white border border-purple-500/40 text-xs font-bold transition shadow-sm"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-csi-link hover:text-csi-ink border border-csi-border text-xs font-bold transition shadow-sm"
                           >
                             <span>Open</span>
                             <ArrowRight weight="bold" className="w-3.5 h-3.5" />
                           </Link>
                           <button
                             onClick={() => handleDelete(event.id, event.event_name)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition"
+                            className="p-1.5 rounded-lg text-csi-muted hover:text-csi-danger hover:bg-csi-raised transition"
                             title="Delete Event"
                           >
                             <Trash2 weight="bold" className="w-4 h-4" />

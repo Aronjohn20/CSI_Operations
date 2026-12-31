@@ -21,22 +21,22 @@ const DOMAIN_OPTIONS = [
 ];
 
 const domainColors: Record<string, string> = {
-  Executive: "bg-purple-900/40 text-purple-300 border border-purple-500/40",
-  Operations: "bg-blue-900/40 text-blue-300 border border-blue-500/40",
-  Creative: "bg-pink-900/40 text-pink-300 border border-pink-500/40",
-  Documentation: "bg-amber-900/40 text-amber-300 border border-amber-500/40",
-  Marketing: "bg-emerald-900/40 text-emerald-300 border border-emerald-500/40",
-  Technical: "bg-cyan-900/40 text-cyan-300 border border-cyan-500/40",
+  Executive: "text-csi-link",
+  Operations: "text-csi-ink",
+  Creative: "text-csi-accent",
+  Documentation: "text-csi-muted",
+  Marketing: "text-csi-positive",
+  Technical: "text-csi-link",
 };
 
 const memberTypeLabel: Record<string, { text: string; class: string }> = {
   old_coordinator: {
     text: "Old Coordinator",
-    class: "bg-indigo-900/40 text-indigo-300 border border-indigo-500/40",
+    class: "bg-csi-field text-csi-link border border-csi-border",
   },
   new_coordinator: {
     text: "New Coordinator",
-    class: "bg-teal-900/40 text-teal-300 border border-teal-500/40",
+    class: "bg-csi-field text-csi-positive border border-csi-border",
   },
 };
 
@@ -148,17 +148,17 @@ export default function MembersPage() {
       {/* Header */}
       <div className="border-b border-csi-border pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-3xl font-extrabold text-csi-ink tracking-tight">
             Members Database
           </h1>
-          <p className="text-slate-300 text-[18px] mt-1">
-            Club Members &amp; Coordinator Classification — Manage active member roster, semester batches, and completed event counts.
+          <p className="text-csi-muted text-[15px] mt-1">
+            Manage active members, coordinator categories, semester batches, and completed event counts.
           </p>
         </div>
         <button
           type="button"
           onClick={openAddModal}
-          className="px-4 py-2.5 rounded-xl bg-csi-purple hover:bg-csi-purple/90 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-csi-purple/25 transition shrink-0"
+          className="px-4 py-2.5 rounded-xl bg-csi-brand font-bold text-sm flex items-center gap-2 shadow-lg transition shrink-0"
         >
           <Plus weight="bold" className="w-4 h-4" />
           <span>Add Member</span>
@@ -168,31 +168,31 @@ export default function MembersPage() {
       {/* Controls */}
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         {/* Search */}
-        <div className="relative w-full sm:w-88">
-          <Search weight="bold" className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+        <div className="relative w-full sm:flex-1 sm:min-w-0">
+          <Search weight="bold" className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-csi-muted" />
           <input
             type="text"
             placeholder="Search members by name, role, class..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-black border border-purple-500/40 text-[18px] text-white focus:outline-none focus:border-purple-400 placeholder:text-slate-500 font-medium"
+            className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-csi-field border border-csi-border text-[15px] text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted font-medium"
           />
         </div>
 
         {/* Domain Filter */}
-        <div className="flex max-w-full flex-wrap items-center gap-3 sm:flex-nowrap">
+        <div className="flex max-w-full flex-wrap items-center gap-3 sm:shrink-0">
           <select
             data-filtered={filterDomain !== "all"}
             value={filterDomain}
             onChange={(e) => setFilterDomain(e.target.value)}
-            className="px-4 py-2.5 rounded-xl bg-black border border-purple-500/40 text-[18px] text-white focus:outline-none focus:border-purple-400 font-medium"
+            className="px-4 py-2.5 rounded-xl bg-csi-field border border-csi-border text-[15px] text-csi-ink focus:outline-none focus:border-csi-focus font-medium"
           >
             <option value="all">All Domains</option>
             {domains.map((d) => (
               <option key={d} value={d}>{d}</option>
             ))}
           </select>
-          <span className="text-[18px] text-slate-300 font-mono font-semibold">
+          <span className="text-sm text-csi-muted font-mono whitespace-nowrap">
             {filtered.length} of {membersList.length} members
           </span>
         </div>
@@ -203,71 +203,71 @@ export default function MembersPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-purple-500/30 bg-[#0B0912] text-slate-300 text-[18px] font-bold">
-                <th className="px-5 py-4">MEMBER NAME</th>
-                <th className="px-5 py-4">ROLE &amp; DOMAIN</th>
-                <th className="px-5 py-4">CLASS</th>
-                <th className="px-5 py-4">CLASSIFICATION</th>
-                <th className="px-5 py-4">ASSIGNMENTS</th>
-                <th className="px-5 py-4">STATUS</th>
-                <th className="px-5 py-4 text-right">ACTIONS</th>
+              <tr className="border-b border-csi-border bg-csi-heading text-csi-muted text-sm font-bold">
+                <th className="px-4 py-4">MEMBER NAME</th>
+                <th className="px-4 py-4">ROLE &amp; DOMAIN</th>
+                <th className="px-4 py-4">CLASS</th>
+                <th className="px-4 py-4">CLASSIFICATION</th>
+                <th className="px-4 py-4">ASSIGNMENTS</th>
+                <th className="px-4 py-4">STATUS</th>
+                <th className="px-4 py-4 text-right">ACTIONS</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-purple-500/20 text-[18px]">
+            <tbody className="divide-y divide-csi-border text-[15px]">
               {filtered.map((member, idx) => {
-                const domainStyle = domainColors[member.domain] || "bg-slate-800 text-slate-300";
+                const domainStyle = domainColors[member.domain] || "text-csi-muted";
                 const typeInfo = memberTypeLabel[member.member_type] || memberTypeLabel.new_coordinator;
                 return (
                   <tr
                     key={member.id}
-                    className={`hover:bg-purple-950/20 transition ${
-                      idx % 2 === 0 ? "bg-[#12101C]" : "bg-[#0E0C16]"
+                    className={`hover:bg-csi-raised transition ${
+                      idx % 2 === 0 ? "bg-csi-dense" : "bg-csi-heading"
                     }`}
                   >
-                    <td className="px-5 py-3.5 font-medium text-white text-[18px]">
+                    <td className="px-4 py-3.5 font-medium text-csi-ink text-[15px]">
                       {member.name}
                     </td>
-                    <td className="px-5 py-3.5">
+                    <td className="px-4 py-3.5">
                       <div className="flex flex-col gap-1">
-                        <span className="text-white font-semibold text-[18px]">{member.role}</span>
-                        <span className={`inline-block w-fit text-xs px-2.5 py-0.5 rounded-full font-bold ${domainStyle}`}>
+                        <span className="text-csi-ink font-semibold text-[15px]">{member.role}</span>
+                        <span className={`text-xs font-medium ${domainStyle}`}>
                           {member.domain}
                         </span>
                       </div>
                     </td>
-                    <td className="px-5 py-3.5">
-                      <span className="bg-black text-slate-200 text-sm font-mono px-2.5 py-1 rounded-lg border border-purple-500/30 font-bold">
+                    <td className="px-4 py-3.5">
+                      <span className="text-csi-ink text-sm font-mono whitespace-nowrap">
                         {member.class_batch}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5">
-                      <span className={`text-xs px-3 py-1 rounded-full font-bold ${typeInfo.class}`}>
+                    <td className="px-4 py-3.5">
+                      <span className={`text-xs px-2 py-1 rounded-md font-bold whitespace-nowrap ${typeInfo.class}`}>
                         {typeInfo.text}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5">
-                      <span className={`font-bold text-[18px] ${member.events_coordinated_count === 0 ? "text-slate-500" : "text-white"}`}>
+                    <td className="px-4 py-3.5">
+                      <span className={`font-medium whitespace-nowrap text-[15px] ${member.events_coordinated_count === 0 ? "text-csi-muted" : "text-csi-ink"}`}>
                         <strong className="assignment-count">{member.events_coordinated_count}</strong> event(s)
                       </span>
                     </td>
-                    <td className="px-5 py-3.5">
+                    <td className="px-4 py-3.5">
                       {member.is_active ? (
-                        <span className="roster-status bg-green-500/20 text-green-300 border border-green-500/40 text-xs px-3 py-1 rounded-full font-bold">
+                        <span className="roster-status state-active border text-xs px-3 py-1 rounded-full font-bold">
                           Active
                         </span>
                       ) : (
-                        <span className="roster-status bg-red-500/20 text-red-300 border border-red-500/40 text-xs px-3 py-1 rounded-full font-bold">
+                        <span className="roster-status state-closed border text-xs px-3 py-1 rounded-full font-bold">
                           Inactive
                         </span>
                       )}
                     </td>
-                    <td className="px-5 py-3.5 text-right">
+                    <td className="px-4 py-3.5 text-right">
                       <div className="inline-flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => openEditModal(member)}
                           title="Edit member"
-                          className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+                          className="p-2 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-ink border border-csi-border transition"
                         >
                           <Pencil weight="bold" className="w-4 h-4" />
                         </button>
@@ -275,7 +275,7 @@ export default function MembersPage() {
                           type="button"
                           onClick={() => handleDelete(member)}
                           title="Remove member"
-                          className="p-2 rounded-lg bg-red-950/50 hover:bg-red-900/60 text-red-300 border border-red-500/30 transition"
+                          className="p-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-danger border border-csi-border transition"
                         >
                           <Trash2 weight="bold" className="w-4 h-4" />
                         </button>
@@ -291,16 +291,16 @@ export default function MembersPage() {
 
       {/* Add / Edit Member Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4">
-          <div className="csi-panel w-full max-w-lg rounded-2xl bg-[#12101C] border border-purple-500/40 p-6 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-csi-veil px-4">
+          <div className="csi-panel w-full max-w-lg rounded-2xl bg-csi-surface border border-csi-border p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="text-xl font-bold text-csi-ink">
                 {editingMember ? "Edit Member" : "Add New Member"}
               </h2>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition"
+                className="p-1.5 rounded-lg text-csi-muted hover:text-csi-ink hover:bg-csi-glass transition"
               >
                 <X weight="bold" className="w-5 h-5" />
               </button>
@@ -308,34 +308,34 @@ export default function MembersPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-400 mb-1">Full Name</label>
+                <label className="block text-xs font-bold uppercase text-csi-muted mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-csi-field border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-1">Role</label>
+                  <label className="block text-xs font-bold uppercase text-csi-muted mb-1">Role</label>
                   <input
                     type="text"
                     required
                     value={formState.role}
                     onChange={(e) => setFormState({ ...formState, role: e.target.value })}
                     placeholder="e.g. Operations Lead"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-csi-field border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-1">Domain</label>
+                  <label className="block text-xs font-bold uppercase text-csi-muted mb-1">Domain</label>
                   <select
                     value={formState.domain}
                     onChange={(e) => setFormState({ ...formState, domain: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-csi-field border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus"
                   >
                     {DOMAIN_OPTIONS.map((d) => (
                       <option key={d} value={d}>{d}</option>
@@ -346,18 +346,18 @@ export default function MembersPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-1">Class / Semester</label>
+                  <label className="block text-xs font-bold uppercase text-csi-muted mb-1">Class / Semester</label>
                   <input
                     type="text"
                     required
                     value={formState.class_batch}
                     onChange={(e) => setFormState({ ...formState, class_batch: e.target.value })}
                     placeholder="e.g. S6 CS A"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400 font-mono"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-csi-field border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-1">Classification</label>
+                  <label className="block text-xs font-bold uppercase text-csi-muted mb-1">Classification</label>
                   <select
                     value={formState.member_type}
                     onChange={(e) =>
@@ -366,7 +366,7 @@ export default function MembersPage() {
                         member_type: e.target.value as "old_coordinator" | "new_coordinator",
                       })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-csi-field border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus"
                   >
                     <option value="old_coordinator">Old Coordinator</option>
                     <option value="new_coordinator">New Coordinator</option>
@@ -376,7 +376,7 @@ export default function MembersPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-1">Events Coordinated</label>
+                  <label className="block text-xs font-bold uppercase text-csi-muted mb-1">Events Coordinated</label>
                   <input
                     type="number"
                     min={0}
@@ -387,31 +387,31 @@ export default function MembersPage() {
                         events_coordinated_count: Number(e.target.value) || 0,
                       })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-csi-field border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus"
                   />
                 </div>
-                <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-200 mt-5 cursor-pointer">
+                <label className="flex items-center gap-2.5 text-sm font-semibold text-csi-ink mt-5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formState.is_active}
                     onChange={(e) => setFormState({ ...formState, is_active: e.target.checked })}
-                    className="w-4 h-4 accent-purple-500"
+                    className="w-4 h-4 accent-csi-focus"
                   />
                   <span>Active Member</span>
                 </label>
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-purple-500/20">
+              <div className="flex justify-end gap-3 pt-3 border-t border-csi-border">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold transition"
+                  className="px-4 py-2 rounded-xl bg-csi-glass hover:bg-csi-raised text-csi-ink text-sm font-bold transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-csi-purple hover:bg-csi-purple/90 text-white text-sm font-bold transition"
+                  className="px-4 py-2 rounded-xl bg-csi-brand text-sm font-bold transition"
                 >
                   {editingMember ? "Save Changes" : "Add Member"}
                 </button>

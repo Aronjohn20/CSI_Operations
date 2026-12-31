@@ -54,7 +54,7 @@ export default function Home() {
       label: "TOTAL EVENTS",
       value: totalEvents,
       sub: "Active term calendar",
-      material: styles.graphite,
+      material: styles.surface,
       icon: Calendar,
     },
     {
@@ -78,8 +78,8 @@ export default function Home() {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-csi-border pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">Overview Dashboard</h1>
-          <p className="text-slate-300 text-lg mt-1">High-level executive overview of CSI chapter operations</p>
+          <h1 className="text-3xl font-extrabold text-csi-ink tracking-tight">Overview Dashboard</h1>
+          <p className="text-csi-muted text-lg mt-1">Overview of CSI chapter operations.</p>
         </div>
       </div>
 
@@ -110,11 +110,11 @@ export default function Home() {
         <div className={`${styles.tableHeader} px-4 sm:px-7 py-5 border-b flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between`}>
           <div>
             <h2 className={styles.heading}>Recent Events Activity</h2>
-            <p className="text-sm text-slate-400">Summary of latest CSI events and assigned coordinators</p>
+            <p className="text-sm text-csi-muted">Summary of latest CSI events and assigned coordinators</p>
           </div>
           <Link
             href="/events"
-            className="text-base text-purple-300 hover:text-white underline font-bold flex items-center gap-1.5"
+            className="text-base text-csi-link hover:text-csi-ink underline font-bold flex items-center gap-1.5"
           >
             <span>Go to Events Manager</span>
             <ArrowRight className="w-4 h-4" />
@@ -131,21 +131,21 @@ export default function Home() {
                 <th className="py-4 px-6 text-right">VIEW</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-purple-500/20">
+            <tbody className="divide-y divide-csi-border">
               {events.slice(0, 6).map((event) => {
                 const statusMap: Record<string, { text: string; cls: string }> = {
-                  planned: { text: "Planned", cls: "bg-amber-500/20 text-amber-300 border border-amber-500/40" },
-                  confirmed: { text: "Confirmed", cls: "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40" },
-                  completed: { text: "Completed", cls: "bg-green-500/20 text-green-300 border border-green-500/40" },
+                  planned: { text: "Planned", cls: "border state-pending" },
+                  confirmed: { text: "Confirmed", cls: "border state-confirmed" },
+                  completed: { text: "Completed", cls: "border state-completed" },
                 };
-                const statusInfo = statusMap[event.status] || { text: event.status, cls: "bg-slate-700 text-white" };
+                const statusInfo = statusMap[event.status] || { text: event.status, cls: "state-closed" };
 
                 return (
-                  <tr key={event.id} className="hover:bg-purple-950/20 transition">
+                  <tr key={event.id} className="hover:bg-csi-raised transition">
                     <td className={`${styles.eventName} py-4 px-6`}>
                       {event.event_name}
                     </td>
-                    <td className="py-4 px-6 text-slate-300 font-mono whitespace-nowrap">
+                    <td className="py-4 px-6 text-csi-muted font-mono whitespace-nowrap">
                       {event.event_date}
                     </td>
                     <td className="py-4 px-6">
@@ -153,11 +153,11 @@ export default function Home() {
                         {statusInfo.text}
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-slate-200">
+                    <td className="py-4 px-6 text-csi-ink">
                       {event.assigned_coordinators.length > 0 ? (
                         event.assigned_coordinators.join(", ")
                       ) : (
-                        <span className="text-slate-400 italic">None Assigned</span>
+                        <span className="text-csi-muted italic">None Assigned</span>
                       )}
                     </td>
                     <td className="py-4 px-6 text-right">
@@ -180,36 +180,36 @@ export default function Home() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Link
           href="/events"
-          className="group p-7 csi-panel bg-[#12101C] rounded-2xl border-2 border-purple-500/30 hover:border-purple-400 hover:shadow-xl hover:shadow-purple-600/20 transition"
+          className="group p-7 csi-panel bg-csi-surface rounded-2xl border-2 border-csi-border hover:border-csi-shine hover:shadow-xl transition"
         >
           <div className="flex items-center justify-between">
-            <div className="w-14 h-14 rounded-2xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-csi-glass text-csi-link flex items-center justify-center mb-4">
               <Calendar className="w-7 h-7" />
             </div>
-            <ArrowRight className="w-6 h-6 text-slate-400 group-hover:text-purple-300 group-hover:translate-x-1 transition" />
+            <ArrowRight className="w-6 h-6 text-csi-muted group-hover:text-csi-link group-hover:translate-x-1 transition" />
           </div>
-          <h2 className="text-2xl font-extrabold text-white group-hover:text-purple-300 transition">
+          <h2 className="text-2xl font-extrabold text-csi-ink group-hover:text-csi-link transition">
             Events Hub &amp; Creation
           </h2>
-          <p className="text-[19px] text-slate-300 mt-1.5 leading-relaxed">
+          <p className="text-[19px] text-csi-muted mt-1.5 leading-relaxed">
             Create new events, allocate coordinators, and launch 4-in-1 auto-generation containers.
           </p>
         </Link>
 
         <Link
           href="/members"
-          className="group p-7 csi-panel bg-[#12101C] rounded-2xl border-2 border-purple-500/30 hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-500/20 transition"
+          className="group p-7 csi-panel bg-csi-surface rounded-2xl border-2 border-csi-border hover:border-csi-shine hover:shadow-xl transition"
         >
           <div className="flex items-center justify-between">
-            <div className="w-14 h-14 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-csi-glass text-csi-link flex items-center justify-center mb-4">
               <Users className="w-7 h-7" />
             </div>
-            <ArrowRight className="w-6 h-6 text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-1 transition" />
+            <ArrowRight className="w-6 h-6 text-csi-muted group-hover:text-csi-link group-hover:translate-x-1 transition" />
           </div>
-          <h2 className="text-2xl font-extrabold text-white group-hover:text-cyan-300 transition">
+          <h2 className="text-2xl font-extrabold text-csi-ink group-hover:text-csi-link transition">
             Members Database &amp; Workload
           </h2>
-          <p className="text-[19px] text-slate-300 mt-1.5 leading-relaxed">
+          <p className="text-[19px] text-csi-muted mt-1.5 leading-relaxed">
             Manage 23 members, track availability, and inspect coordination counts.
           </p>
         </Link>

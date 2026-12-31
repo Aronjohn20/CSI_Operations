@@ -44,7 +44,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="csi-ui min-h-screen bg-csi-bg text-csi-text flex transition-colors duration-200">
+      <body className="csi-ui min-h-screen bg-csi-bg text-csi-ink flex transition-colors duration-200">
         <ThemeProvider>
           <AppShell>{children}</AppShell>
         </ThemeProvider>

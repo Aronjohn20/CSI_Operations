@@ -1,6 +1,6 @@
 .widget {
   --face: linear-gradient(145deg, var(--top-face), var(--base-face) 75%);
-  --surface-shadow: inset 1px 1px 0 rgb(255 255 255 / 9%),
+  --surface-shadow: inset 1px 1px 0 var(--rim),
     0 4px 0 var(--lower-edge), 0 9px 15px var(--ambient);
   --relief: 0 1px 0 var(--number-rim), 0 2px 0 var(--lower-edge);
   min-width: 0;
@@ -10,55 +10,41 @@
 }
 
 .blue {
-  --top-face: #3a31fa;
-  --base-face: #2419f5;
-  --highlight: #746aff;
-  --lower-edge: #160ba9;
-  --ink: #f2f1ed;
-  --number-rim: #a7a2e0;
+  --top-face: var(--royal);
+  --base-face: var(--electric);
+  --highlight: var(--blue-highlight);
+  --lower-edge: var(--blue-edge);
+  --ink: var(--platinum);
+  --number-rim: var(--mist);
 }
-
-.graphite, .online {
-  --top-face: #292931;
-  --base-face: #1b1b20;
-  --highlight: #414149;
-  --lower-edge: #090909;
-  --ink: #f2f1ed;
-  --number-rim: #93919a;
+.surface, .online {
+  --top-face: var(--raised);
+  --base-face: var(--surface);
+  --lower-edge: var(--edge);
+  --ink: var(--foreground);
+  --number-rim: var(--line);
 }
-
 .lime {
-  --top-face: #d5f66c;
-  --base-face: #c8f04d;
-  --highlight: #d5f66c;
-  --lower-edge: #779916;
-  --ink: #20270f;
-  --number-rim: #e3f7a3;
+  --top-face: var(--lime-highlight);
+  --base-face: var(--lime);
+  --highlight: var(--lime-highlight);
+  --lower-edge: var(--lime-edge);
+  --ink: var(--midnight);
+  --number-rim: var(--lime-highlight);
 }
-
-.online .value, .online svg { color: #65d6a0; }
-.online { --number-rim: #388963; }
+.online .value, .online svg { color: var(--positive); }
 .widget .value[class] { font-size: clamp(50px, 4vw, 56px); }
 
 .activity {
-  --row-face: #1b1b20;
-  --header-face: #292931;
-  --rule: #414149;
+  --face: linear-gradient(var(--dense-head), var(--dense));
   --surface-shadow: inset 0 1px 0 var(--rim), 0 3px 0 var(--edge), 0 7px 14px var(--ambient);
-  border: 1px solid var(--rule);
-  background-color: var(--row-face);
-}
-
-:global(html.light) .activity {
-  --row-face: #fff;
-  --header-face: #f1f1f5;
-  --rule: #d3d1da;
+  border: 1px solid var(--line);
 }
 
 .activity .heading { font: 700 24px/1.2 Oxanium, sans-serif; }
-.tableHeader { background-color: var(--header-face); border-color: var(--rule); }
+.tableHeader { background-color: var(--dense-head); border-color: var(--line); }
 .activity table { font: 400 14px/1.5 'Exo 2', sans-serif; }
-.activity tbody { background-color: var(--row-face); }
+.activity tbody { background-color: var(--dense); }
 .eventName { font: 600 14px/1.5 'Chakra Petch', sans-serif; }
 .badge {
   border-radius: 6px;
@@ -66,6 +52,6 @@
 }
 .action {
   --control-shadow: inset 1px 1px 0 var(--rim), 0 2px 0 var(--edge);
-  border: 1px solid var(--rule);
-  background: var(--face), var(--header-face);
+  border: 1px solid var(--line);
+  background: var(--surface);
 }

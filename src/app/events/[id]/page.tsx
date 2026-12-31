@@ -19,7 +19,6 @@ import {
   Lock,
   ExternalLink,
   ShieldCheck,
-  Sparkles,
   FileDown,
   Printer,
   Trash2,
@@ -938,9 +937,9 @@ export default function EventContainerPage() {
   if (!event) {
     return (
       <div className="p-16 text-center space-y-5 max-w-md mx-auto">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-400 mx-auto" />
-        <h3 className="text-lg font-bold text-white">Loading Event Details...</h3>
-        <p className="text-slate-400 text-sm">
+        <Loader2 className="w-8 h-8 animate-spin text-csi-link mx-auto" />
+        <h3 className="text-lg font-bold text-csi-ink">Loading Event Details...</h3>
+        <p className="text-csi-muted text-sm">
           Fetching event configuration from Supabase and local cache.
         </p>
         <div className="pt-2 flex items-center justify-center gap-3">
@@ -951,14 +950,14 @@ export default function EventContainerPage() {
                 if (f) setEvent(f);
               });
             }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-600/30 text-purple-200 text-xs font-semibold hover:bg-purple-600/50 border border-purple-500/30"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-csi-brand text-csi-link text-xs font-semibold hover:bg-csi-raised border border-csi-border"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Refresh
           </button>
           <Link
             href="/events"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-purple-400 hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-csi-link hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Events Archive
@@ -1069,22 +1068,19 @@ export default function EventContainerPage() {
           </Link>
           <div>
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className={`${styles.title} text-white tracking-tight`}>{event.event_name}</h1>
+              <h1 className={`${styles.title} text-csi-ink tracking-tight`}>{event.event_name}</h1>
               <span
-                className={`text-xs px-3 py-1 rounded-full font-bold border capitalize ${
-                  event.status === "completed"
-                    ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                    : "bg-purple-500/20 text-purple-300 border-purple-500/40"
-                }`}
+                data-status={event.status}
+                className="text-xs px-3 py-1 rounded-full font-bold border capitalize"
               >
                 {event.status}
               </span>
-              <span className="text-xs px-3 py-1 rounded-full font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+              <span data-mode={event.mode} className="text-xs px-3 py-1 rounded-full font-bold border">
                 {event.mode}
               </span>
             </div>
-            <p className="font-mono text-[12px] text-slate-400 mt-1">
-              Event Container ID: <span className="break-all font-mono text-purple-300 font-semibold">{event.id}</span>
+            <p className="font-mono text-[12px] text-csi-muted mt-1">
+              Event Container ID: <span className="break-all font-mono text-csi-link font-semibold">{event.id}</span>
             </p>
           </div>
         </div>
@@ -1095,7 +1091,7 @@ export default function EventContainerPage() {
             <button
               onClick={() => handleUpdateStatus("completed")}
               disabled={isUpdatingStatus}
-              className={`csi-control csi-control--lime ${styles.complete} px-4 py-2 flex items-center gap-2 disabled:opacity-50`}
+              className="csi-control csi-control--lime px-4 py-2 flex items-center gap-2 disabled:opacity-50"
               title="Mark event as Completed and move to Completed Archive"
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -1105,10 +1101,10 @@ export default function EventContainerPage() {
             <button
               onClick={() => handleUpdateStatus("confirmed")}
               disabled={isUpdatingStatus}
-              className="px-4 py-2 rounded-xl bg-amber-600/80 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-2 transition shadow-lg shadow-amber-900/30 border border-amber-400/40 disabled:opacity-50"
+              className="px-4 py-2 rounded-xl bg-csi-brand hover:bg-csi-raised text-csi-ink text-xs font-bold flex items-center gap-2 transition shadow-lg border border-csi-shine disabled:opacity-50"
               title="Reopen event into Active containers"
             >
-              <RotateCcw className="w-4 h-4 text-amber-200" />
+              <RotateCcw className="w-4 h-4" />
               <span>Reopen Event</span>
             </button>
           )}
@@ -1118,7 +1114,7 @@ export default function EventContainerPage() {
             className={`csi-control ${styles.remove} px-3.5 py-2 flex items-center gap-1.5`}
             title="Delete this event container"
           >
-            <Trash2 className="w-4 h-4 text-red-400" />
+            <Trash2 className="w-4 h-4 text-csi-danger" />
             <span>Delete Event</span>
           </button>
         </div>
@@ -1128,42 +1124,42 @@ export default function EventContainerPage() {
       <div className={`${styles.panel} border p-6 space-y-5`}>
         <div className={`${styles.modules} grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5`}>
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center text-purple-300">
+            <div className="w-11 h-11 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-link">
               <Calendar className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400 uppercase tracking-wider font-bold">Event Date</p>
-              <p className="text-sm font-bold text-white mt-0.5">{event.event_date}</p>
+              <p className="text-xs text-csi-muted uppercase tracking-wider font-bold">Event Date</p>
+              <p className="text-sm font-bold text-csi-ink mt-0.5">{event.event_date}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center text-cyan-300">
+            <div className="w-11 h-11 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-link">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400 uppercase tracking-wider font-bold">Time</p>
-              <p className="text-sm font-bold text-white mt-0.5">{event.time_start || "01:30 PM"} - {event.time_end || "04:30 PM"}</p>
+              <p className="text-xs text-csi-muted uppercase tracking-wider font-bold">Time</p>
+              <p className="text-sm font-bold text-csi-ink mt-0.5">{event.time_start || "01:30 PM"} - {event.time_end || "04:30 PM"}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center text-amber-300">
+            <div className="w-11 h-11 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-link">
               <MapPin className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400 uppercase tracking-wider font-bold">Venue</p>
-              <p className="text-sm font-bold text-white mt-0.5">{event.venue}</p>
+              <p className="text-xs text-csi-muted uppercase tracking-wider font-bold">Venue</p>
+              <p className="text-sm font-bold text-csi-ink mt-0.5">{event.venue}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center text-emerald-300">
+            <div className="w-11 h-11 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-positive">
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400 uppercase tracking-wider font-bold">Coordinators</p>
-              <p className="text-sm font-bold text-white mt-0.5">
+              <p className="text-xs text-csi-muted uppercase tracking-wider font-bold">Coordinators</p>
+              <p className="text-sm font-bold text-csi-ink mt-0.5">
                 {event.assigned_coordinators.length} of {event.required_coordinators} assigned
               </p>
             </div>
@@ -1171,8 +1167,8 @@ export default function EventContainerPage() {
         </div>
 
         {/* Assigned Coordinators */}
-        <div className="pt-4 border-t border-purple-500/20 flex flex-wrap items-center gap-2.5">
-          <span className="text-sm font-semibold text-slate-300">Assigned Team:</span>
+        <div className="pt-4 border-t border-csi-border flex flex-wrap items-center gap-2.5">
+          <span className="text-sm font-semibold text-csi-muted">Assigned Team:</span>
           {event.assigned_coordinators.length > 0 ? (
             event.assigned_coordinators.map((name) => (
               <span
@@ -1183,13 +1179,13 @@ export default function EventContainerPage() {
               </span>
             ))
           ) : (
-            <span className="text-sm text-amber-400 italic">No coordinators assigned yet</span>
+            <span className="text-sm text-csi-warning italic">No coordinators assigned yet</span>
           )}
         </div>
 
         {/* Target Branches */}
         <div className="pt-2 flex flex-wrap items-center gap-2.5">
-          <span className="text-sm font-semibold text-slate-300">Eligible Branches:</span>
+          <span className="text-sm font-semibold text-csi-muted">Eligible Branches:</span>
           {event.target_branches && event.target_branches.length > 0 ? (
             event.target_branches.map((b) => (
               <span
@@ -1200,24 +1196,23 @@ export default function EventContainerPage() {
               </span>
             ))
           ) : (
-            <span className="text-sm text-slate-400 italic">All Branches</span>
+            <span className="text-sm text-csi-muted italic">All Branches</span>
           )}
         </div>
       </div>
 
       {/* Auto-Generated Documents Section */}
       <div className="space-y-6">
-        <h2 className="text-xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-          <Sparkles className="w-6 h-6 text-purple-400" />
-          Auto-Generated Documents &amp; Operations Pipeline
+        <h2 className="text-xl font-extrabold text-csi-ink tracking-tight flex items-center gap-2.5">
+          Event documents and forms
         </h2>
 
         <div className="space-y-6">
           {/* RSMS Notice */}
           <div className={`${styles.panel} border p-6 space-y-4`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className={`${styles.sectionTitle} text-lg font-bold text-slate-200 tracking-wide flex items-center gap-2`}>
-                <FileText className="w-5 h-5 text-slate-300" />
+              <span className={`${styles.sectionTitle} text-lg font-bold text-csi-ink tracking-wide flex items-center gap-2`}>
+                <FileText className="w-5 h-5 text-csi-muted" />
                 RSMS Notice (Official Black &amp; White)
               </span>
 
@@ -1238,7 +1233,7 @@ export default function EventContainerPage() {
                       exportBitlyUrl
                     )
                   }
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-ink border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Direct Download as PDF"
                 >
                   <Download className="w-4 h-4" />
@@ -1259,7 +1254,7 @@ export default function EventContainerPage() {
                       exportBitlyUrl
                     )
                   }
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Direct Download as Word (.doc)"
                 >
                   <FileDown className="w-4 h-4" />
@@ -1270,7 +1265,7 @@ export default function EventContainerPage() {
                     const fullNoticeText = `${event.event_name.toUpperCase()}\n\n${rsmsDescription}\n\nDate: ${formattedDateFull}\nTime: ${timeFormatted}\n${venueLabel}: ${event.venue}\n\nStudent Coordinators:\n${coordinatorListWithClass.join("\n")}\n\nFaculty Coordinator: ${facultyCoordinator}\n\nRegistration Link: ${exportBitlyUrl}`;
                     copyToClipboard(fullNoticeText, "rsmsNotice");
                   }}
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-purple-900/50 hover:bg-purple-800 text-purple-200 border border-purple-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Copy formatted notice to clipboard"
                 >
                   <Copy className="w-4 h-4" />
@@ -1309,12 +1304,12 @@ export default function EventContainerPage() {
                     href={effectiveBitlyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-400 hover:text-blue-300 underline font-sans font-medium"
+                    className="text-csi-link hover:text-csi-ink underline font-sans font-medium"
                   >
                     {effectiveBitlyUrl}
                   </a>
                 ) : (
-                  <span className="text-amber-400 font-sans text-sm font-medium italic">
+                  <span className="state-pending rounded px-1 font-sans text-sm font-medium italic">
                     Pending — Click &ldquo;Create Registration Form in Drive&rdquo; to generate Bitly link
                   </span>
                 )}
@@ -1325,8 +1320,8 @@ export default function EventContainerPage() {
           {/* Permission Letter */}
           <div className={`${styles.panel} border p-6 space-y-4`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className={`${styles.sectionTitle} text-lg font-bold text-cyan-300 tracking-wide flex items-center gap-2`}>
-                <FileText className="w-5 h-5 text-cyan-400" />
+              <span className={`${styles.sectionTitle} text-lg font-bold text-csi-link tracking-wide flex items-center gap-2`}>
+                <FileText className="w-5 h-5 text-csi-link" />
                 Permission Letter to Principal
               </span>
 
@@ -1336,7 +1331,7 @@ export default function EventContainerPage() {
                   type="button"
                   onClick={handleGenerateCrispPermission}
                   disabled={isGeneratingPermission}
-                  className="px-4 py-2 rounded-lg bg-purple-900/60 hover:bg-purple-800 disabled:opacity-60 text-purple-100 border border-purple-500/50 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className="px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised disabled:opacity-60 text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow"
                   title="Generate crisp 2-paragraph summary using Gemini (with local fallback)"
                 >
                   <RefreshCw className={`w-4 h-4 ${isGeneratingPermission ? "animate-spin" : ""}`} />
@@ -1351,7 +1346,7 @@ export default function EventContainerPage() {
                     }
                     setIsEditingPermission((prev) => !prev);
                   }}
-                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className="px-4 py-2 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-ink border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow"
                 >
                   <span>{isEditingPermission ? "Done Editing" : "Edit Text"}</span>
                 </button>
@@ -1370,7 +1365,7 @@ export default function EventContainerPage() {
                       event.mode
                     )
                   }
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-cyan-900/50 hover:bg-cyan-800 text-cyan-200 border border-cyan-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Direct Download as PDF"
                 >
                   <Download className="w-4 h-4" />
@@ -1391,7 +1386,7 @@ export default function EventContainerPage() {
                       event.mode
                     )
                   }
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
                   title="Direct Download as Word (.doc)"
                 >
                   <FileDown className="w-4 h-4" />
@@ -1404,10 +1399,10 @@ export default function EventContainerPage() {
               <div
                 className={`px-4 py-2.5 rounded-xl text-sm font-semibold border ${
                   permissionNotice.type === "success"
-                    ? "bg-emerald-950/50 text-emerald-300 border-emerald-500/40"
+                    ? "state-completed"
                     : permissionNotice.type === "info"
-                    ? "bg-amber-950/50 text-amber-200 border-amber-500/40"
-                    : "bg-red-950/50 text-red-300 border-red-500/40"
+                    ? "state-pending"
+                    : "state-error"
                 }`}
               >
                 {permissionNotice.text}
@@ -1439,7 +1434,7 @@ export default function EventContainerPage() {
                       rows={3}
                       value={permissionP1}
                       onChange={(e) => setPermissionP1(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#12101C] border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-csi-surface border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus"
                     />
                   </div>
                   <div>
@@ -1450,7 +1445,7 @@ export default function EventContainerPage() {
                       rows={3}
                       value={permissionP2}
                       onChange={(e) => setPermissionP2(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#12101C] border border-purple-500/40 text-sm text-white focus:outline-none focus:border-purple-400"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-csi-surface border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus"
                     />
                   </div>
                 </div>
@@ -1485,41 +1480,41 @@ export default function EventContainerPage() {
           <div className={`${styles.panel} registration-surface border p-6 space-y-4`}>
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <span className={`${styles.sectionTitle} text-lg font-bold text-amber-300 tracking-wide flex items-center gap-2`}>
-                  <ExternalLink className="w-5 h-5 text-amber-400" />
+                <span className={`${styles.sectionTitle} text-lg font-bold text-csi-link tracking-wide flex items-center gap-2`}>
+                  <ExternalLink className="w-5 h-5 text-csi-link" />
                   Registration Form
                 </span>
                 <div className="flex items-center gap-2 flex-wrap">
                   <button
                     type="button"
                     onClick={() => setShowRegPreview(!showRegPreview)}
-                    className="text-[13px] px-3 py-1 rounded-full bg-purple-900/40 hover:bg-purple-800 text-purple-200 font-bold border border-purple-500/40 flex items-center gap-1.5 transition"
+                    className="text-[13px] px-3 py-1 rounded-full bg-csi-field hover:bg-csi-raised text-csi-link font-bold border border-csi-border flex items-center gap-1.5 transition"
                   >
-                    {showRegPreview ? <EyeOff className="w-3.5 h-3.5 text-purple-300" /> : <Eye className="w-3.5 h-3.5 text-purple-300" />}
+                    {showRegPreview ? <EyeOff className="w-3.5 h-3.5 text-csi-link" /> : <Eye className="w-3.5 h-3.5 text-csi-link" />}
                     <span>{showRegPreview ? "Hide Preview" : "Show Preview"}</span>
                   </button>
                   {event.google_form_url && (
-                    <span className="text-[14px] px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/30 flex items-center gap-1.5">
-                      <Check className="w-4 h-4 text-cyan-400" />
+                    <span className="text-[14px] px-3 py-1 rounded-full state-active font-bold border flex items-center gap-1.5">
+                      <Check className="w-4 h-4 text-csi-link" />
                       Live in CSI Drive
                     </span>
                   )}
                   {event.is_registration_closed ? (
-                    <span className="roster-status text-[14px] px-3 py-1 rounded-full bg-red-500/20 text-red-300 font-bold border border-red-500/30">
+                    <span className="roster-status state-closed text-[14px] px-3 py-1 rounded-full font-bold border">
                       Registration Closed
                     </span>
                   ) : event.google_form_url ? (
-                    <span className="roster-status text-[14px] px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                    <span className="roster-status state-active text-[14px] px-3 py-1 rounded-full font-bold border">
                       Registration Open
                     </span>
                   ) : null}
                   {event.registered_attendees && event.registered_attendees.length > 0 ? (
-                    <span className="text-[14px] px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <span className="text-[14px] px-3 py-1 rounded-full state-completed font-bold border flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4 text-csi-positive" />
                       {event.registered_attendees.length} Synced
                     </span>
                   ) : (
-                    <span className="text-[14px] px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
+                    <span className="text-[14px] px-3 py-1 rounded-full state-pending font-bold border">
                       Awaiting Sheet Sync
                     </span>
                   )}
@@ -1531,8 +1526,8 @@ export default function EventContainerPage() {
                 <div
                   className={`p-3.5 mb-3 rounded-xl text-[15px] font-semibold flex items-center gap-2.5 border ${
                     driveActionNotice.type === "success"
-                      ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-300"
-                      : "bg-red-950/60 border-red-500/50 text-red-300"
+                      ? "state-completed"
+                      : "state-error"
                   }`}
                 >
                   {driveActionNotice.type === "success" ? (
@@ -1546,16 +1541,16 @@ export default function EventContainerPage() {
 
               {/* Active Drive Links when Form is Created */}
               {event.google_form_url && (
-                <div className="p-4 rounded-xl bg-purple-950/40 border border-purple-500/40 space-y-3 mb-3 text-[15px]">
-                  <span className="font-bold text-white block">Connected CSI Drive Assets:</span>
+                <div className="p-4 rounded-xl bg-csi-field border border-csi-border space-y-3 mb-3 text-[15px]">
+                  <span className="font-bold text-csi-ink block">Connected CSI Drive Assets:</span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <a
                       href={event.google_form_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-cyan-300 hover:text-cyan-200 flex items-center gap-2 transition font-semibold"
+                      className="csi-control p-3 rounded-lg bg-csi-field hover:bg-csi-raised border border-csi-border text-csi-link hover:text-csi-ink flex items-center gap-2 transition font-semibold"
                     >
-                      <ExternalLink className="w-4 h-4 text-cyan-400" />
+                      <ExternalLink className="w-4 h-4 text-csi-link" />
                       <span className="truncate">Live Student Form</span>
                     </a>
                     {event.google_form_edit_url && (
@@ -1563,9 +1558,9 @@ export default function EventContainerPage() {
                         href={event.google_form_edit_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-purple-300 hover:text-purple-200 flex items-center gap-2 transition font-semibold"
+                        className="csi-control p-3 rounded-lg bg-csi-field hover:bg-csi-raised border border-csi-border text-csi-link hover:text-csi-ink flex items-center gap-2 transition font-semibold"
                       >
-                        <FileCode className="w-4 h-4 text-purple-400" />
+                        <FileCode className="w-4 h-4 text-csi-link" />
                         <span className="truncate">Edit in Forms</span>
                       </a>
                     )}
@@ -1574,18 +1569,18 @@ export default function EventContainerPage() {
                         href={event.google_sheet_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-emerald-300 hover:text-emerald-200 flex items-center gap-2 transition font-semibold"
+                        className="csi-control p-3 rounded-lg bg-csi-field hover:bg-csi-raised border border-csi-border text-csi-positive hover:text-csi-ink flex items-center gap-2 transition font-semibold"
                       >
-                        <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                        <FileSpreadsheet className="w-4 h-4 text-csi-positive" />
                         <span className="truncate">Responses Sheet</span>
                       </a>
                     )}
                   </div>
 
                   {/* Bitly Shortlink Row */}
-                  <div className="pt-2 border-t border-purple-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
+                  <div className="pt-2 border-t border-csi-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 font-bold font-mono text-xs border border-cyan-500/40">
+                      <span className="px-2 py-0.5 rounded bg-csi-field text-csi-link font-bold font-mono text-xs border border-csi-border">
                         BITLY LINK
                       </span>
                       {isEditingBitly ? (
@@ -1595,19 +1590,19 @@ export default function EventContainerPage() {
                             value={customBitlyInput}
                             onChange={(e) => setCustomBitlyInput(e.target.value)}
                             placeholder="https://bit.ly/your-link"
-                            className="px-2.5 py-1 bg-slate-900 border border-cyan-500/50 rounded text-cyan-200 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                            className="px-2.5 py-1 bg-csi-field border border-csi-border rounded text-csi-link text-xs font-mono focus:outline-none focus:ring-1 focus:ring-csi-focus"
                           />
                           <button
                             type="button"
                             onClick={handleSaveCustomBitly}
-                            className="px-2.5 py-1 bg-cyan-600 hover:bg-cyan-500 text-white rounded text-xs font-semibold"
+                            className="px-2.5 py-1 bg-csi-brand hover:bg-csi-raised rounded text-xs font-semibold"
                           >
                             Save
                           </button>
                           <button
                             type="button"
                             onClick={() => setIsEditingBitly(false)}
-                            className="px-2.5 py-1 bg-slate-800 text-slate-300 rounded text-xs"
+                            className="px-2.5 py-1 bg-csi-glass text-csi-muted rounded text-xs"
                           >
                             Cancel
                           </button>
@@ -1622,7 +1617,7 @@ export default function EventContainerPage() {
                           {effectiveBitlyUrl}
                         </a>
                       ) : (
-                        <span className="text-amber-400/90 font-mono text-xs italic">
+                        <span className="state-pending px-2 py-1 rounded font-mono text-xs italic">
                           Pending — generated after Drive form creation
                         </span>
                       )}
@@ -1632,7 +1627,7 @@ export default function EventContainerPage() {
                       <button
                         type="button"
                         onClick={() => copyToClipboard(effectiveBitlyUrl, "bitlyUrl")}
-                        className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition"
+                        className="px-2.5 py-1 rounded bg-csi-glass hover:bg-csi-raised text-csi-link border border-csi-border text-xs font-semibold flex items-center gap-1.5 transition"
                       >
                         <Copy className="w-3.5 h-3.5" />
                         <span>{copiedSection === "bitlyUrl" ? "Copied!" : "Copy Bitly"}</span>
@@ -1644,7 +1639,7 @@ export default function EventContainerPage() {
                             setCustomBitlyInput(effectiveBitlyUrl);
                             setIsEditingBitly(true);
                           }}
-                          className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition"
+                          className="px-2.5 py-1 rounded bg-csi-glass hover:bg-csi-raised text-csi-muted border border-csi-border text-xs font-semibold transition"
                         >
                           Edit
                         </button>
@@ -1654,7 +1649,7 @@ export default function EventContainerPage() {
                           type="button"
                           onClick={handleGenerateBitlyNow}
                           disabled={isShorteningBitly}
-                          className="px-2.5 py-1 rounded bg-cyan-900/40 hover:bg-cyan-800 text-cyan-300 border border-cyan-500/40 text-xs font-semibold flex items-center gap-1.5 transition"
+                          className="px-2.5 py-1 rounded bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-xs font-semibold flex items-center gap-1.5 transition"
                           title="Generate/Re-shorten Google Form with Bitly Token"
                         >
                           <RefreshCw className={`w-3.5 h-3.5 ${isShorteningBitly ? "animate-spin" : ""}`} />
@@ -1668,80 +1663,80 @@ export default function EventContainerPage() {
 
               {/* Form Questions Overview (Toggled via Show Preview) */}
               {showRegPreview && (
-                <div className="bg-black p-5 rounded-xl border border-purple-500/30 space-y-4">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-purple-500/20">
-                    <span className="font-bold text-slate-200 text-[17px]">Official Form Questions (10 Fields):</span>
-                    <span className="text-[14px] px-3 py-1 rounded bg-amber-500/20 text-amber-300 font-mono font-semibold">
+                <div className="bg-csi-field p-5 rounded-xl border border-csi-border space-y-4">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-csi-border">
+                    <span className="font-bold text-csi-ink text-[17px]">Official Form Questions (10 Fields):</span>
+                    <span className="text-[14px] px-3 py-1 rounded bg-csi-glass text-csi-link font-mono font-semibold">
                       All Required except CSI ID
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-[17px]">
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">1.</span>
-                      <span className="font-bold text-white">Email</span>
-                      <span className="text-red-400 font-bold">*</span>
+                      <span className="text-csi-link font-bold font-mono">1.</span>
+                      <span className="font-bold text-csi-ink">Email</span>
+                      <span className="text-csi-danger font-bold">*</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">2.</span>
-                      <span className="font-bold text-white">Title</span>
-                      <span className="text-red-400 font-bold">*</span>
-                      <span className="text-slate-400 text-[15px] font-normal">(Mr / Ms)</span>
+                      <span className="text-csi-link font-bold font-mono">2.</span>
+                      <span className="font-bold text-csi-ink">Title</span>
+                      <span className="text-csi-danger font-bold">*</span>
+                      <span className="text-csi-muted text-[15px] font-normal">(Mr / Ms)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">3.</span>
-                      <span className="font-bold text-white">Name</span>
-                      <span className="text-red-400 font-bold">*</span>
+                      <span className="text-csi-link font-bold font-mono">3.</span>
+                      <span className="font-bold text-csi-ink">Name</span>
+                      <span className="text-csi-danger font-bold">*</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">4.</span>
-                      <span className="font-bold text-white">Rajagiri Email ID</span>
-                      <span className="text-red-400 font-bold">*</span>
+                      <span className="text-csi-link font-bold font-mono">4.</span>
+                      <span className="font-bold text-csi-ink">Rajagiri Email ID</span>
+                      <span className="text-csi-danger font-bold">*</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">5.</span>
-                      <span className="font-bold text-white">Contact No.(Preferably WhatsApp)</span>
-                      <span className="text-red-400 font-bold">*</span>
+                      <span className="text-csi-link font-bold font-mono">5.</span>
+                      <span className="font-bold text-csi-ink">Contact No.(Preferably WhatsApp)</span>
+                      <span className="text-csi-danger font-bold">*</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">6.</span>
-                      <span className="font-bold text-white">Year of study</span>
-                      <span className="text-red-400 font-bold">*</span>
-                      <span className="text-slate-400 text-[15px] font-normal">(1st – 4th yr)</span>
+                      <span className="text-csi-link font-bold font-mono">6.</span>
+                      <span className="font-bold text-csi-ink">Year of study</span>
+                      <span className="text-csi-danger font-bold">*</span>
+                      <span className="text-csi-muted text-[15px] font-normal">(1st – 4th yr)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">7.</span>
-                      <span className="font-bold text-white">Department</span>
-                      <span className="text-red-400 font-bold">*</span>
+                      <span className="text-csi-link font-bold font-mono">7.</span>
+                      <span className="font-bold text-csi-ink">Department</span>
+                      <span className="text-csi-danger font-bold">*</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">8.</span>
-                      <span className="font-bold text-white">Division</span>
-                      <span className="text-red-400 font-bold">*</span>
-                      <span className="text-slate-400 text-[15px] font-normal">(Alpha - Nil)</span>
+                      <span className="text-csi-link font-bold font-mono">8.</span>
+                      <span className="font-bold text-csi-ink">Division</span>
+                      <span className="text-csi-danger font-bold">*</span>
+                      <span className="text-csi-muted text-[15px] font-normal">(Alpha - Nil)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-amber-400 font-bold font-mono">9.</span>
-                      <span className="font-bold text-white">Are you a CSI member?</span>
-                      <span className="text-red-400 font-bold">*</span>
+                      <span className="text-csi-link font-bold font-mono">9.</span>
+                      <span className="font-bold text-csi-ink">Are you a CSI member?</span>
+                      <span className="text-csi-danger font-bold">*</span>
                     </div>
                     <div className="flex items-center gap-2 col-span-1 md:col-span-2">
-                      <span className="text-slate-500 font-bold font-mono">10.</span>
-                      <span className="font-bold text-white">If yes, enter CSI membership id</span>
-                      <span className="text-slate-400 text-[15px] font-normal">(Optional)</span>
+                      <span className="text-csi-muted font-bold font-mono">10.</span>
+                      <span className="font-bold text-csi-ink">If yes, enter CSI membership id</span>
+                      <span className="text-csi-muted text-[15px] font-normal">(Optional)</span>
                     </div>
                   </div>
 
                   {/* Dynamic Departments based on event container */}
-                  <div className="pt-3 border-t border-purple-500/20 space-y-2">
-                    <span className="text-[17px] text-slate-300 font-semibold block">
+                  <div className="pt-3 border-t border-csi-border space-y-2">
+                    <span className="text-[17px] text-csi-muted font-semibold block">
                       Dynamic Department Options (injected from event branches):
                     </span>
                     <div className="flex flex-wrap gap-2.5">
                       {eventDepartments.map((dept) => (
                         <span
                           key={dept}
-                          className="px-3.5 py-1.5 rounded-md bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 font-bold font-mono text-[15px]"
+                          className="px-3.5 py-1.5 rounded-md bg-csi-field border border-csi-border text-csi-link font-bold font-mono text-[15px]"
                         >
                           {dept}
                         </span>
@@ -1753,23 +1748,22 @@ export default function EventContainerPage() {
             </div>
 
             {/* Primary Action Buttons */}
-            <div className="pt-3 border-t border-purple-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
+            <div className="pt-3 border-t border-csi-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
               <div className="flex items-center gap-2.5 flex-wrap">
                 {/* 1-Click Create Form in Drive */}
                 {!event.google_form_url ? (
                   <button
                     onClick={handleCreateFormInDrive}
                     disabled={isCreatingFormInDrive}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-purple-600 to-indigo-600 hover:from-amber-400 hover:to-indigo-500 text-white text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg shadow-purple-600/30 disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl csi-control csi-control--lime text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
                   >
                     {isCreatingFormInDrive ? (
                       <>
-                        <Loader2 className="w-5 h-5 animate-spin text-white" />
+                        <Loader2 className="w-5 h-5 animate-spin text-csi-ink" />
                         <span>Creating Form in CSI Drive...</span>
                       </>
                     ) : (
                       <>
-                        <Sparkles className="w-5 h-5 text-amber-300" />
                         <span>Create Form in Drive</span>
                       </>
                     )}
@@ -1780,7 +1774,7 @@ export default function EventContainerPage() {
                     <button
                       onClick={handleSyncFinalRosterFromDrive}
                       disabled={isSyncingFromDrive}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg shadow-emerald-600/30 disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xl bg-csi-brand text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
                       title="Fetch final responses from Google Sheet into Attendance Sheet"
                     >
                       {isSyncingFromDrive ? (
@@ -1802,8 +1796,8 @@ export default function EventContainerPage() {
                       disabled={isTogglingRegistration}
                       className={`px-4 py-2.5 rounded-xl text-[16px] font-bold border transition flex items-center gap-2 ${
                         event.is_registration_closed
-                          ? "bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-600"
-                          : "bg-red-950/60 hover:bg-red-900/80 text-red-200 border-red-500/40"
+                          ? "bg-csi-glass hover:bg-csi-raised text-csi-muted border-csi-border"
+                          : "bg-csi-field hover:bg-csi-raised text-csi-danger border-csi-border"
                       }`}
                     >
                       {isTogglingRegistration ? (
@@ -1818,16 +1812,16 @@ export default function EventContainerPage() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => copyToClipboard(event.google_form_url || mockRegUrl, "regUrl")}
-                  className="text-[16px] text-amber-300 hover:text-white font-bold underline"
+                  className="text-[16px] text-csi-link hover:text-csi-ink font-bold underline"
                 >
                   {copiedSection === "regUrl" ? "Copied Form Link!" : "Copy Public Link"}
                 </button>
                 {effectiveBitlyUrl && (
                   <>
-                    <span className="text-slate-600">•</span>
+                    <span className="text-csi-muted">•</span>
                     <button
                       onClick={() => copyToClipboard(effectiveBitlyUrl, "bitlyUrlBottom")}
-                      className="text-[16px] text-cyan-300 hover:text-white font-bold underline"
+                      className="text-[16px] text-csi-link hover:text-csi-ink font-bold underline"
                     >
                       {copiedSection === "bitlyUrlBottom" ? "Copied Bitly!" : "Copy Bitly Link"}
                     </button>
@@ -1841,31 +1835,31 @@ export default function EventContainerPage() {
           <div className={`${styles.panel} registration-surface response-module border p-6 space-y-4`}>
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <span className={`${styles.sectionTitle} text-lg font-bold text-pink-300 tracking-wide flex items-center gap-2`}>
-                  <QrCode className="w-5 h-5 text-pink-400" />
+                <span className={`${styles.sectionTitle} text-lg font-bold text-csi-link tracking-wide flex items-center gap-2`}>
+                  <QrCode className="w-5 h-5 text-csi-link" />
                   Feedback Form &amp; QR Code
                 </span>
                 <div className="flex items-center gap-2 flex-wrap">
                   <button
                     type="button"
                     onClick={() => setShowFeedbackPreview(!showFeedbackPreview)}
-                    className="text-[13px] px-3 py-1 rounded-full bg-pink-900/40 hover:bg-pink-800 text-pink-200 font-bold border border-pink-500/40 flex items-center gap-1.5 transition"
+                    className="text-[13px] px-3 py-1 rounded-full bg-csi-field hover:bg-csi-raised text-csi-link font-bold border border-csi-border flex items-center gap-1.5 transition"
                   >
-                    {showFeedbackPreview ? <EyeOff className="w-3.5 h-3.5 text-pink-300" /> : <Eye className="w-3.5 h-3.5 text-pink-300" />}
+                    {showFeedbackPreview ? <EyeOff className="w-3.5 h-3.5 text-csi-link" /> : <Eye className="w-3.5 h-3.5 text-csi-link" />}
                     <span>{showFeedbackPreview ? "Hide Preview" : "Show Preview"}</span>
                   </button>
                   {event.is_feedback_closed ? (
-                    <span className="roster-status text-[14px] px-3 py-1 rounded-full bg-red-500/20 text-red-300 font-bold border border-red-500/30">
+                    <span className="roster-status state-closed text-[14px] px-3 py-1 rounded-full font-bold border">
                       Feedback Closed
                     </span>
                   ) : event.feedback_google_form_url ? (
-                    <span className="roster-status text-[14px] px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                    <span className="roster-status state-active text-[14px] px-3 py-1 rounded-full font-bold border">
                       Feedback Open
                     </span>
                   ) : null}
                   {event.feedback_attendees && event.feedback_attendees.length > 0 && (
-                    <span className="text-[14px] px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <span className="text-[14px] px-3 py-1 rounded-full state-completed font-bold border flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4 text-csi-positive" />
                       {event.feedback_attendees.length} Verified for Certificates
                     </span>
                   )}
@@ -1877,8 +1871,8 @@ export default function EventContainerPage() {
                 <div
                   className={`p-3.5 mb-3 rounded-xl text-[15px] font-semibold flex items-center gap-2.5 border ${
                     feedbackActionNotice.type === "success"
-                      ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-300"
-                      : "bg-red-950/60 border-red-500/50 text-red-300"
+                      ? "state-completed"
+                      : "state-error"
                   }`}
                 >
                   {feedbackActionNotice.type === "success" ? (
@@ -1892,16 +1886,16 @@ export default function EventContainerPage() {
 
               {/* Connected Drive Assets */}
               {event.feedback_google_form_url && (
-                <div className="p-4 rounded-xl bg-purple-950/40 border border-purple-500/40 space-y-3 mb-3 text-[15px]">
-                  <span className="font-bold text-white block">Connected CSI Drive Feedback Assets:</span>
+                <div className="p-4 rounded-xl bg-csi-field border border-csi-border space-y-3 mb-3 text-[15px]">
+                  <span className="font-bold text-csi-ink block">Connected CSI Drive Feedback Assets:</span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <a
                       href={event.feedback_google_form_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-cyan-300 hover:text-cyan-200 flex items-center gap-2 transition font-semibold"
+                      className="csi-control p-3 rounded-lg bg-csi-field hover:bg-csi-raised border border-csi-border text-csi-link hover:text-csi-ink flex items-center gap-2 transition font-semibold"
                     >
-                      <ExternalLink className="w-4 h-4 text-cyan-400" />
+                      <ExternalLink className="w-4 h-4 text-csi-link" />
                       <span className="truncate">Live Feedback Form</span>
                     </a>
                     {event.feedback_google_form_edit_url && (
@@ -1909,9 +1903,9 @@ export default function EventContainerPage() {
                         href={event.feedback_google_form_edit_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-purple-300 hover:text-purple-200 flex items-center gap-2 transition font-semibold"
+                        className="csi-control p-3 rounded-lg bg-csi-field hover:bg-csi-raised border border-csi-border text-csi-link hover:text-csi-ink flex items-center gap-2 transition font-semibold"
                       >
-                        <FileCode className="w-4 h-4 text-purple-400" />
+                        <FileCode className="w-4 h-4 text-csi-link" />
                         <span className="truncate">Edit in Forms</span>
                       </a>
                     )}
@@ -1920,9 +1914,9 @@ export default function EventContainerPage() {
                         href={event.feedback_google_sheet_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="csi-control p-3 rounded-lg bg-black/60 hover:bg-black border border-purple-500/30 text-emerald-300 hover:text-emerald-200 flex items-center gap-2 transition font-semibold"
+                        className="csi-control p-3 rounded-lg bg-csi-field hover:bg-csi-raised border border-csi-border text-csi-positive hover:text-csi-ink flex items-center gap-2 transition font-semibold"
                       >
-                        <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                        <FileSpreadsheet className="w-4 h-4 text-csi-positive" />
                         <span className="truncate">Responses Sheet</span>
                       </a>
                     )}
@@ -1931,9 +1925,9 @@ export default function EventContainerPage() {
               )}
 
               {/* Projector Display Ready QR Code with Direct Download */}
-              <div className="bg-slate-950 p-6 rounded-xl border border-pink-500/30 mb-4">
+              <div className="bg-csi-field p-6 rounded-xl border border-csi-border mb-4">
                 <div className="flex flex-col sm:flex-row items-center gap-6">
-                  <div className="form-qr-frame w-32 h-32 bg-white p-2.5 rounded-xl flex items-center justify-center shrink-0 shadow-xl border border-white/20">
+                  <div className="form-qr-frame w-32 h-32 bg-white p-2.5 rounded-xl flex items-center justify-center shrink-0 shadow-xl border border-csi-border">
                     {qrDataUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -1956,7 +1950,7 @@ export default function EventContainerPage() {
                         <a
                           href={qrDataUrl}
                           download={`${event.event_name.replace(/[^a-zA-Z0-9_-]/g, "_")}_Feedback_QR.png`}
-                          className="csi-control px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-[15px] font-bold inline-flex items-center gap-2 transition shadow shadow-pink-600/30"
+                          className="csi-control px-4 py-2 rounded-xl bg-csi-brand hover:bg-csi-raised text-[15px] font-bold inline-flex items-center gap-2 transition shadow"
                         >
                           <Download className="w-4 h-4" />
                           <span>Download QR Code (PNG)</span>
@@ -1966,7 +1960,7 @@ export default function EventContainerPage() {
                         onClick={() =>
                           copyToClipboard(event.feedback_google_form_url || mockFeedbackUrl, "feedUrl")
                         }
-                        className="px-3.5 py-2 rounded-xl bg-purple-900/40 hover:bg-purple-800 text-purple-200 border border-purple-500/40 text-[15px] font-bold inline-flex items-center gap-2 transition"
+                        className="px-3.5 py-2 rounded-xl bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[15px] font-bold inline-flex items-center gap-2 transition"
                       >
                         <Copy className="w-4 h-4" />
                         <span>{copiedSection === "feedUrl" ? "Copied URL!" : "Copy URL"}</span>
@@ -1978,71 +1972,71 @@ export default function EventContainerPage() {
 
               {/* Form Overview (Toggled via Show Preview - Without Description or NBA / AICTE Banner) */}
               {showFeedbackPreview && (
-                <div className="bg-black p-5 rounded-xl border border-purple-500/30 space-y-5">
+                <div className="bg-csi-field p-5 rounded-xl border border-csi-border space-y-5">
                   {/* Section 1: Standard Attendee Profile (First 2 Pages) */}
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-purple-500/20">
-                      <span className="font-bold text-slate-200 text-[17px]">
+                    <div className="flex items-center justify-between pb-2 border-b border-csi-border">
+                      <span className="font-bold text-csi-ink text-[17px]">
                         Standard Attendee Profile (8 Fields - Fixed College Format):
                       </span>
-                      <span className="text-[14px] px-3 py-1 rounded bg-amber-500/20 text-amber-300 font-mono font-semibold">
+                      <span className="text-[14px] px-3 py-1 rounded bg-csi-glass text-csi-link font-mono font-semibold">
                         All 8 Required for Certificate Verification
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-[17px]">
                       <div className="flex items-center gap-2">
-                        <span className="text-amber-400 font-bold font-mono">1.</span>
-                        <span className="font-bold text-white">Name (As required in the certificate)</span>
-                        <span className="text-red-400 font-bold">*</span>
+                        <span className="text-csi-link font-bold font-mono">1.</span>
+                        <span className="font-bold text-csi-ink">Name (As required in the certificate)</span>
+                        <span className="text-csi-danger font-bold">*</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-amber-400 font-bold font-mono">2.</span>
-                        <span className="font-bold text-white">UID</span>
-                        <span className="text-red-400 font-bold">*</span>
+                        <span className="text-csi-link font-bold font-mono">2.</span>
+                        <span className="font-bold text-csi-ink">UID</span>
+                        <span className="text-csi-danger font-bold">*</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-amber-400 font-bold font-mono">3.</span>
-                        <span className="font-bold text-white">UID Email</span>
-                        <span className="text-red-400 font-bold">*</span>
-                        <span className="text-slate-400 text-[15px] font-normal">(if no then provide your personal email)</span>
+                        <span className="text-csi-link font-bold font-mono">3.</span>
+                        <span className="font-bold text-csi-ink">UID Email</span>
+                        <span className="text-csi-danger font-bold">*</span>
+                        <span className="text-csi-muted text-[15px] font-normal">(if no then provide your personal email)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-amber-400 font-bold font-mono">4.</span>
-                        <span className="font-bold text-white">Gender</span>
-                        <span className="text-red-400 font-bold">*</span>
-                        <span className="text-slate-400 text-[15px] font-normal">(Mr / Mrs)</span>
+                        <span className="text-csi-link font-bold font-mono">4.</span>
+                        <span className="font-bold text-csi-ink">Gender</span>
+                        <span className="text-csi-danger font-bold">*</span>
+                        <span className="text-csi-muted text-[15px] font-normal">(Mr / Mrs)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-amber-400 font-bold font-mono">5.</span>
-                        <span className="font-bold text-white">Year of Study</span>
-                        <span className="text-red-400 font-bold">*</span>
-                        <span className="text-slate-400 text-[15px] font-normal">(1st, 2nd, 3rd, 4th)</span>
+                        <span className="text-csi-link font-bold font-mono">5.</span>
+                        <span className="font-bold text-csi-ink">Year of Study</span>
+                        <span className="text-csi-danger font-bold">*</span>
+                        <span className="text-csi-muted text-[15px] font-normal">(1st, 2nd, 3rd, 4th)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-amber-400 font-bold font-mono">6.</span>
-                        <span className="font-bold text-white">Branch</span>
-                        <span className="text-red-400 font-bold">*</span>
-                        <span className="text-cyan-300 text-[15px] font-mono">({eventDepartments.join(", ")})</span>
+                        <span className="text-csi-link font-bold font-mono">6.</span>
+                        <span className="font-bold text-csi-ink">Branch</span>
+                        <span className="text-csi-danger font-bold">*</span>
+                        <span className="text-csi-link text-[15px] font-mono">({eventDepartments.join(", ")})</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-amber-400 font-bold font-mono">7.</span>
-                        <span className="font-bold text-white">Section</span>
-                        <span className="text-red-400 font-bold">*</span>
-                        <span className="text-slate-400 text-[15px] font-normal">(Alpha, Beta, Gamma, Delta, Nil)</span>
+                        <span className="text-csi-link font-bold font-mono">7.</span>
+                        <span className="font-bold text-csi-ink">Section</span>
+                        <span className="text-csi-danger font-bold">*</span>
+                        <span className="text-csi-muted text-[15px] font-normal">(Alpha, Beta, Gamma, Delta, Nil)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-amber-400 font-bold font-mono">8.</span>
-                        <span className="font-bold text-white">WhatsApp No</span>
-                        <span className="text-red-400 font-bold">*</span>
+                        <span className="text-csi-link font-bold font-mono">8.</span>
+                        <span className="font-bold text-csi-ink">WhatsApp No</span>
+                        <span className="text-csi-danger font-bold">*</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Section 2: Event-Specific CO/PO Evaluation (FEEDBACK FORM) */}
-                  <div className="pt-4 border-t border-purple-500/20 space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-purple-500/20 flex-wrap gap-2">
-                      <span className="font-bold text-slate-200 text-[17px]">
+                  <div className="pt-4 border-t border-csi-border space-y-4">
+                    <div className="flex items-center justify-between pb-2 border-b border-csi-border flex-wrap gap-2">
+                      <span className="font-bold text-csi-ink text-[17px]">
                         Section 2 of 2: FEEDBACK FORM (Event-Specific CO / PO Evaluation)
                       </span>
                     </div>
@@ -2051,20 +2045,20 @@ export default function EventContainerPage() {
                       {activeFeedbackQuestions.map((q, idx) => (
                         <div
                           key={q.id || idx}
-                          className="p-4 rounded-xl bg-slate-950/80 border border-purple-500/20 space-y-2 text-[17px]"
+                          className="p-4 rounded-xl bg-csi-field border border-csi-border space-y-2 text-[17px]"
                         >
                           <div className="flex items-center justify-between flex-wrap gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="text-amber-400 font-bold font-mono">{idx + 1}.</span>
-                              <span className="font-bold text-white">{q.title}</span>
-                              <span className="text-red-400 font-bold">*</span>
+                              <span className="text-csi-link font-bold font-mono">{idx + 1}.</span>
+                              <span className="font-bold text-csi-ink">{q.title}</span>
+                              <span className="text-csi-danger font-bold">*</span>
                             </div>
                             {q.po_mapping && q.po_mapping.length > 0 && (
                               <div className="flex items-center gap-1.5">
                                 {q.po_mapping.map((po) => (
                                   <span
                                     key={po}
-                                    className="px-2.5 py-0.5 rounded text-xs font-bold font-mono bg-cyan-950 text-cyan-300 border border-cyan-500/40"
+                                    className="px-2.5 py-0.5 rounded text-xs font-bold font-mono bg-csi-field text-csi-link border border-csi-border"
                                     title={PO_DEFINITIONS[po]?.title || po}
                                   >
                                     {po}
@@ -2074,22 +2068,22 @@ export default function EventContainerPage() {
                             )}
                           </div>
 
-                          <p className="text-slate-300 text-[16px] leading-relaxed pl-5">
+                          <p className="text-csi-muted text-[16px] leading-relaxed pl-5">
                             {q.description}
                           </p>
 
                           {q.type === "likert_scale" ? (
-                            <div className="pl-5 pt-2 flex flex-wrap gap-2 sm:gap-4 text-xs font-semibold text-slate-400">
+                            <div className="pl-5 pt-2 flex flex-wrap gap-2 sm:gap-4 text-xs font-semibold text-csi-muted">
                               {["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"].map((opt) => (
                                 <label key={opt} className="flex items-center gap-1.5 cursor-default">
-                                  <span className="w-3.5 h-3.5 rounded-full border border-slate-500 inline-block" />
+                                  <span className="w-3.5 h-3.5 rounded-full border border-csi-border inline-block" />
                                   <span>{opt}</span>
                                 </label>
                               ))}
                             </div>
                           ) : (
                             <div className="pl-5 pt-2">
-                              <div className="p-2.5 rounded-lg bg-black border border-white/10 text-xs text-slate-500 italic">
+                              <div className="p-2.5 rounded-lg bg-csi-field border border-csi-border text-xs text-csi-muted italic">
                                 [Long answer text (Paragraph response)]
                               </div>
                             </div>
@@ -2103,23 +2097,22 @@ export default function EventContainerPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-3 border-t border-purple-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
+            <div className="pt-3 border-t border-csi-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
               <div className="flex items-center gap-2.5 flex-wrap">
                 {/* 1-Click Create Feedback Form in Drive */}
                 {!event.feedback_google_form_url ? (
                   <button
                     onClick={handleCreateFeedbackInDrive}
                     disabled={isCreatingFeedbackInDrive}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-400 hover:to-indigo-500 text-white text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg shadow-purple-600/30 disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl csi-control csi-control--lime text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
                   >
                     {isCreatingFeedbackInDrive ? (
                       <>
-                        <Loader2 className="w-5 h-5 animate-spin text-white" />
+                        <Loader2 className="w-5 h-5 animate-spin text-csi-ink" />
                         <span>Creating Feedback Form in CSI Drive...</span>
                       </>
                     ) : (
                       <>
-                        <Sparkles className="w-5 h-5 text-amber-300" />
                         <span>Create Feedback Form in Drive</span>
                       </>
                     )}
@@ -2130,7 +2123,7 @@ export default function EventContainerPage() {
                     <button
                       onClick={handleSyncFeedbackFromDrive}
                       disabled={isSyncingFeedbackFromDrive}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg shadow-emerald-600/30 disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xl bg-csi-brand text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
                       title="Fetch responses from Google Sheet into Certificate Pipeline"
                     >
                       {isSyncingFeedbackFromDrive ? (
@@ -2149,10 +2142,10 @@ export default function EventContainerPage() {
                     {/* Open Certificate Studio in New Dedicated Page */}
                     <Link
                       href={`/events/${event.id}/certificates`}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-600 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-white text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg shadow-amber-600/30"
+                      className="px-5 py-2.5 rounded-xl csi-control csi-control--lime text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg"
                       title="Open Certificate Studio to assign winners, upload templates, and download ZIP folders"
                     >
-                      <Trophy className="w-5 h-5 text-amber-200" />
+                      <Trophy className="w-5 h-5 text-csi-link" />
                       <span>Certificate Studio &rarr;</span>
                     </Link>
 
@@ -2162,8 +2155,8 @@ export default function EventContainerPage() {
                       disabled={isTogglingFeedback}
                       className={`px-4 py-2.5 rounded-xl text-[16px] font-bold border transition flex items-center gap-2 ${
                         event.is_feedback_closed
-                          ? "bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-600"
-                          : "bg-red-950/60 hover:bg-red-900/80 text-red-200 border-red-500/40"
+                          ? "bg-csi-glass hover:bg-csi-raised text-csi-muted border-csi-border"
+                          : "bg-csi-field hover:bg-csi-raised text-csi-danger border-csi-border"
                       }`}
                     >
                       {isTogglingFeedback ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
@@ -2177,7 +2170,7 @@ export default function EventContainerPage() {
                 onClick={() =>
                   copyToClipboard(event.feedback_google_form_url || mockFeedbackUrl, "feedUrl")
                 }
-                className="text-[16px] text-pink-300 hover:text-white font-bold underline"
+                className="text-[16px] text-csi-link hover:text-csi-ink font-bold underline"
               >
                 {copiedSection === "feedUrl" ? "Copied URL!" : "Copy Public Link"}
               </button>
@@ -2185,29 +2178,29 @@ export default function EventContainerPage() {
           </div>
 
         {/* Phase 5: Certificate Generation Studio Banner */}
-        <div className="bg-gradient-to-r from-amber-950/40 via-purple-950/40 to-[#12101C] rounded-2xl border border-amber-500/40 p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="csi-panel bg-csi-surface rounded-2xl border border-csi-border p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
+              <span className="text-xs px-3 py-1 rounded-full bg-csi-glass text-csi-accent font-bold border border-csi-border">
                 Phase 5 • Attendees &amp; Winners
               </span>
               {event.feedback_attendees && event.feedback_attendees.length > 0 && (
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                <span className="text-xs px-2.5 py-0.5 rounded-full state-completed font-bold border">
                   {event.feedback_attendees.length} Verified Attendees Synced
                 </span>
               )}
             </div>
-            <h3 className="text-xl font-extrabold text-white flex items-center gap-2 pt-1">
-              <Trophy className="w-6 h-6 text-amber-400" />
-              Certificate Generation &amp; Winner Recognition Studio
+            <h3 className="text-xl font-extrabold text-csi-ink flex items-center gap-2 pt-1">
+              <Trophy className="w-6 h-6 text-csi-accent" />
+              Certificate Studio
             </h3>
-            <p className="text-slate-300 text-[15px]">
+            <p className="text-csi-muted text-[15px]">
               Multi-select 1st, 2nd, and 3rd place winners, upload custom templates for Appreciation &amp; Participation, customize write-ups, and download the two organized zip folders.
             </p>
           </div>
           <Link
             href={`/events/${event.id}/certificates`}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-purple-600 to-indigo-600 hover:from-amber-400 hover:to-indigo-500 text-white text-[16px] font-extrabold flex items-center justify-center gap-2.5 transition shadow-xl shadow-amber-600/25 shrink-0"
+            className="px-6 py-3 rounded-xl csi-control csi-control--lime text-[16px] font-extrabold flex items-center justify-center gap-2.5 transition shadow-xl shrink-0"
           >
             <span>Open Certificate Studio</span>
             <Award className="w-5 h-5" />
@@ -2218,19 +2211,19 @@ export default function EventContainerPage() {
         {event.mode === "Online" ? (
           <div className={`${styles.panel} response-module border p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}>
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-csi-glass border border-csi-border flex items-center justify-center text-csi-link shrink-0">
                 <FileText className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-lg font-bold text-white tracking-wide">
+                  <h3 className="text-lg font-bold text-csi-ink tracking-wide">
                     Attendance Sheet Not Applicable
                   </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full font-bold state-completed border">
                     Online Mode
                   </span>
                 </div>
-                <p className="text-sm text-slate-400 mt-1 leading-relaxed">
+                <p className="text-sm text-csi-muted mt-1 leading-relaxed">
                   Physical sign-in attendance sheets are only generated for on-campus / offline events. For online events, attendance is tracked digitally through platform logs and the feedback responses form below.
                 </p>
               </div>
@@ -2240,7 +2233,7 @@ export default function EventContainerPage() {
           <div className={`${styles.panel} response-module border p-6 space-y-5`}>
           <div className="response-toolbar flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-bold text-emerald-400 tracking-wide flex items-center gap-2">
+              <h3 className="text-lg font-bold text-csi-positive tracking-wide flex items-center gap-2">
                 <FileText className="w-5 h-5" />
                 Attendance Sheet (With RSET &amp; CSI Official Logos)
               </h3>
@@ -2249,7 +2242,7 @@ export default function EventContainerPage() {
               {event.registered_attendees && event.registered_attendees.length > 0 && (
                 <button
                   onClick={handleClearAttendees}
-                  className="px-4 py-2 rounded-lg bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-500/30 text-[16px] font-bold transition"
+                  className="px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-danger border border-csi-border text-[16px] font-bold transition"
                   title="Clear attendees and revert to blank roster"
                 >
                   Reset Roster
@@ -2266,7 +2259,7 @@ export default function EventContainerPage() {
                     event.registered_attendees
                   )
                 }
-                className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-emerald-900/50 hover:bg-emerald-800 text-emerald-200 border border-emerald-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-positive border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
                 title="Direct Download Attendance Sheet as PDF"
               >
                 <Download className="w-4 h-4" />
@@ -2283,7 +2276,7 @@ export default function EventContainerPage() {
                     event.registered_attendees
                   )
                 }
-                className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-blue-900/50 hover:bg-blue-800 text-blue-200 border border-blue-500/40 text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
                 title="Direct Download Attendance Sheet as Word (.doc)"
               >
                 <FileDown className="w-4 h-4" />
@@ -2391,42 +2384,42 @@ export default function EventContainerPage() {
 
       {/* GOOGLE APPS SCRIPT GENERATOR MODAL */}
       {isScriptModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
           <div className="csi-panel registration-surface border w-full max-w-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-purple-500/20 pb-3 shrink-0">
-              <div className="flex items-center gap-2.5 text-white font-bold text-base">
-                <FileCode className="w-5 h-5 text-purple-400" />
+            <div className="flex items-center justify-between border-b border-csi-border pb-3 shrink-0">
+              <div className="flex items-center gap-2.5 text-csi-ink font-bold text-base">
+                <FileCode className="w-5 h-5 text-csi-link" />
                 <span>Google Apps Script — 1-Click Form &amp; Sheet Generator</span>
               </div>
               <button
                 onClick={() => setIsScriptModalOpen(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-csi-muted hover:text-csi-ink"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-4 text-xs text-slate-300 overflow-y-auto pr-1">
-              <div className="p-3 rounded-xl bg-purple-950/40 border border-purple-500/30 space-y-1.5">
-                <p className="font-bold text-purple-200 text-sm">
+            <div className="space-y-4 text-xs text-csi-muted overflow-y-auto pr-1">
+              <div className="p-3 rounded-xl bg-csi-field border border-csi-border space-y-1.5">
+                <p className="font-bold text-csi-link text-sm">
                   Run directly inside your CSI Gmail Drive (script.google.com)
                 </p>
-                <p className="text-slate-300 leading-relaxed">
+                <p className="text-csi-muted leading-relaxed">
                   This custom script builds the exact 10-question registration form in your CSI Drive, injects only the eligible departments (<strong>{eventDepartments.join(", ")}</strong>), creates the responses Google Sheet, and automatically links them together!
                 </p>
               </div>
 
               {/* Step by Step Instructions */}
-              <div className="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2">
-                <p className="font-bold text-white uppercase tracking-wider text-[11px]">How to Run in 4 Steps:</p>
-                <ol className="list-decimal list-inside space-y-1 text-slate-300 leading-relaxed">
+              <div className="bg-csi-field p-4 rounded-xl border border-csi-border space-y-2">
+                <p className="font-bold text-csi-ink uppercase tracking-wider text-[11px]">How to Run in 4 Steps:</p>
+                <ol className="list-decimal list-inside space-y-1 text-csi-muted leading-relaxed">
                   <li>
                     Open Google Drive in your CSI Gmail account, then visit{" "}
                     <a
                       href="https://script.google.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-cyan-400 underline font-semibold"
+                      className="text-csi-link underline font-semibold"
                     >
                       script.google.com
                     </a>{" "}
@@ -2446,16 +2439,16 @@ export default function EventContainerPage() {
 
               {/* Code Box */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
-                  <span className="font-mono text-slate-300">Code.gs (Auto-Tailored for {event.event_name})</span>
+                <div className="flex items-center justify-between text-[11px] text-csi-muted">
+                  <span className="font-mono text-csi-muted">Code.gs (Auto-Tailored for {event.event_name})</span>
                   <button
                     onClick={handleCopyScript}
-                    className="px-3 py-1 rounded bg-purple-600/40 hover:bg-purple-600 text-purple-200 hover:text-white font-bold flex items-center gap-1.5 transition"
+                    className="px-3 py-1 rounded bg-csi-brand hover:bg-csi-raised text-csi-link hover:text-csi-ink font-bold flex items-center gap-1.5 transition"
                   >
                     {scriptCopied ? (
                       <>
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-300">Copied to Clipboard!</span>
+                        <CheckCircle className="w-3.5 h-3.5 text-csi-positive" />
+                        <span className="text-csi-positive">Copied to Clipboard!</span>
                       </>
                     ) : (
                       <>
@@ -2466,27 +2459,27 @@ export default function EventContainerPage() {
                   </button>
                 </div>
 
-                <pre className="p-4 rounded-xl bg-black border border-purple-500/30 text-[11px] text-emerald-300 font-mono overflow-x-auto max-h-64 leading-relaxed select-all">
+                <pre className="p-4 rounded-xl bg-csi-field border border-csi-border text-[11px] text-csi-positive font-mono overflow-x-auto max-h-64 leading-relaxed select-all">
                   {eventScriptCode}
                 </pre>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-purple-500/20 flex items-center justify-between shrink-0">
-              <span className="text-[11px] text-slate-500">
+            <div className="pt-3 border-t border-csi-border flex items-center justify-between shrink-0">
+              <span className="text-[11px] text-csi-muted">
                 Department options: {eventDepartments.join(", ")}
               </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleCopyScript}
-                  className="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow"
+                  className="px-4 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-1.5 transition shadow"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{scriptCopied ? "Copied!" : "Copy Full Script"}</span>
                 </button>
                 <button
                   onClick={() => setIsScriptModalOpen(false)}
-                  className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition"
+                  className="px-3.5 py-1.5 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-muted text-xs font-bold transition"
                 >
                   Close
                 </button>
@@ -2498,11 +2491,11 @@ export default function EventContainerPage() {
 
       {/* GOOGLE SHEET REGISTRATIONS IMPORT MODAL */}
       {isSyncModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
           <div className="csi-panel registration-surface response-module border w-full max-w-lg p-6 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
-              <div className="flex items-center gap-2.5 text-white font-bold text-base">
-                <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
+            <div className="flex items-center justify-between border-b border-csi-border pb-3">
+              <div className="flex items-center gap-2.5 text-csi-ink font-bold text-base">
+                <FileSpreadsheet className="w-5 h-5 text-csi-positive" />
                 <span>Connect Google Sheet / Import Registrations</span>
               </div>
               <button
@@ -2510,21 +2503,21 @@ export default function EventContainerPage() {
                   setIsSyncModalOpen(false);
                   setSyncStatus(null);
                 }}
-                className="text-slate-400 hover:text-white"
+                className="text-csi-muted hover:text-csi-ink"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-4 text-sm text-slate-300">
-              <p className="leading-relaxed text-xs text-slate-400">
+            <div className="space-y-4 text-sm text-csi-muted">
+              <p className="leading-relaxed text-xs text-csi-muted">
                 Paste your CSI Drive Google Sheet share link or paste copied table rows (from your CSI Gmail Drive).
                 The system maps <strong>Name</strong>, <strong>Gender</strong>, and <strong>Class</strong> into the Attendance Sheet.
               </p>
 
               <form onSubmit={handleSyncData} className="space-y-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1 uppercase tracking-wide">
+                  <label className="block text-xs font-bold text-csi-muted mb-1 uppercase tracking-wide">
                     Google Sheet Share Link OR Pasted CSV / TSV Rows
                   </label>
                   <textarea
@@ -2532,7 +2525,7 @@ export default function EventContainerPage() {
                     value={sheetInput}
                     onChange={(e) => setSheetInput(e.target.value)}
                     placeholder="e.g. https://docs.google.com/spreadsheets/d/.../edit or paste Name, Gender, Class rows..."
-                    className="w-full bg-black border border-purple-500/40 rounded-xl p-3 text-xs text-white placeholder-slate-500 font-mono focus:outline-none focus:border-purple-400"
+                    className="w-full bg-csi-field border border-csi-border rounded-xl p-3 text-xs text-csi-ink placeholder-csi-muted font-mono focus:outline-none focus:border-csi-focus"
                   />
                 </div>
 
@@ -2540,8 +2533,8 @@ export default function EventContainerPage() {
                   <div
                     className={`p-3 rounded-lg text-xs font-bold flex items-center gap-2 border ${
                       syncStatus.success
-                        ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-300"
-                        : "bg-red-950/60 border-red-500/50 text-red-300"
+                        ? "state-completed"
+                        : "state-error"
                     }`}
                   >
                     {syncStatus.success ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -2553,7 +2546,7 @@ export default function EventContainerPage() {
                   <button
                     type="button"
                     onClick={handleApplySampleAttendees}
-                    className="px-3 py-1.5 rounded-lg bg-purple-900/40 hover:bg-purple-900/70 border border-purple-500/40 text-purple-200 text-xs font-bold transition"
+                    className="px-3 py-1.5 rounded-lg bg-csi-field hover:bg-csi-raised border border-csi-border text-csi-link text-xs font-bold transition"
                   >
                     Quick Test (Load 7 Scan Attendees)
                   </button>
@@ -2565,14 +2558,14 @@ export default function EventContainerPage() {
                         setIsSyncModalOpen(false);
                         setSyncStatus(null);
                       }}
-                      className="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs font-bold"
+                      className="px-3 py-1.5 rounded-lg text-csi-muted hover:text-csi-ink text-xs font-bold"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isSyncing || !sheetInput.trim()}
-                      className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5 shadow"
+                      className="px-4 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
                     >
                       {isSyncing ? "Mapping..." : "Sync Attendees"}
                     </button>
@@ -2586,42 +2579,42 @@ export default function EventContainerPage() {
 
       {/* FEEDBACK GOOGLE APPS SCRIPT GENERATOR MODAL */}
       {isFeedbackScriptModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
           <div className="csi-panel registration-surface border w-full max-w-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-purple-500/20 pb-3 shrink-0">
-              <div className="flex items-center gap-2.5 text-white font-bold text-base">
-                <FileCode className="w-5 h-5 text-pink-400" />
+            <div className="flex items-center justify-between border-b border-csi-border pb-3 shrink-0">
+              <div className="flex items-center gap-2.5 text-csi-ink font-bold text-base">
+                <FileCode className="w-5 h-5 text-csi-link" />
                 <span>Google Apps Script — 2-Page Feedback Form &amp; Responses Generator</span>
               </div>
               <button
                 onClick={() => setIsFeedbackScriptModalOpen(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-csi-muted hover:text-csi-ink"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-4 text-xs text-slate-300 overflow-y-auto pr-1">
-              <div className="p-3 rounded-xl bg-pink-950/30 border border-pink-500/30 space-y-1.5">
-                <p className="font-bold text-pink-200 text-sm">
+            <div className="space-y-4 text-xs text-csi-muted overflow-y-auto pr-1">
+              <div className="p-3 rounded-xl bg-csi-field border border-csi-border space-y-1.5">
+                <p className="font-bold text-csi-link text-sm">
                   Run directly in your CSI Gmail Drive (script.google.com)
                 </p>
-                <p className="text-slate-300 leading-relaxed">
+                <p className="text-csi-muted leading-relaxed">
                   This custom script builds the exact 2-section feedback form (Section 1: 8 participant fields for certificates, Section 2: CO/PO Likert questions), creates the linked responses Google Sheet, and sets up your automated certificate pipeline!
                 </p>
               </div>
 
               {/* Step by Step Instructions */}
-              <div className="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2">
-                <p className="font-bold text-white uppercase tracking-wider text-[11px]">How to Run in 4 Steps:</p>
-                <ol className="list-decimal list-inside space-y-1 text-slate-300 leading-relaxed">
+              <div className="bg-csi-field p-4 rounded-xl border border-csi-border space-y-2">
+                <p className="font-bold text-csi-ink uppercase tracking-wider text-[11px]">How to Run in 4 Steps:</p>
+                <ol className="list-decimal list-inside space-y-1 text-csi-muted leading-relaxed">
                   <li>
                     Open Google Drive in your CSI Gmail account, then visit{" "}
                     <a
                       href="https://script.google.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-cyan-400 underline font-semibold"
+                      className="text-csi-link underline font-semibold"
                     >
                       script.google.com
                     </a>{" "}
@@ -2641,16 +2634,16 @@ export default function EventContainerPage() {
 
               {/* Code Box */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
-                  <span className="font-mono text-slate-300">FeedbackScript.gs (Auto-Tailored with CO/PO Mapping)</span>
+                <div className="flex items-center justify-between text-[11px] text-csi-muted">
+                  <span className="font-mono text-csi-muted">FeedbackScript.gs (Auto-Tailored with CO/PO Mapping)</span>
                   <button
                     onClick={handleCopyFeedbackScript}
-                    className="px-3 py-1 rounded bg-pink-600/40 hover:bg-pink-600 text-pink-200 hover:text-white font-bold flex items-center gap-1.5 transition"
+                    className="px-3 py-1 rounded bg-csi-brand hover:bg-csi-raised text-csi-link hover:text-csi-ink font-bold flex items-center gap-1.5 transition"
                   >
                     {feedbackScriptCopied ? (
                       <>
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-300">Copied to Clipboard!</span>
+                        <CheckCircle className="w-3.5 h-3.5 text-csi-positive" />
+                        <span className="text-csi-positive">Copied to Clipboard!</span>
                       </>
                     ) : (
                       <>
@@ -2661,27 +2654,27 @@ export default function EventContainerPage() {
                   </button>
                 </div>
 
-                <pre className="p-4 rounded-xl bg-black border border-pink-500/30 text-[11px] text-pink-300 font-mono overflow-x-auto max-h-64 leading-relaxed select-all">
+                <pre className="p-4 rounded-xl bg-csi-field border border-csi-border text-[11px] text-csi-link font-mono overflow-x-auto max-h-64 leading-relaxed select-all">
                   {feedbackScriptCode}
                 </pre>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-purple-500/20 flex items-center justify-between shrink-0">
-              <span className="text-[11px] text-slate-500">
+            <div className="pt-3 border-t border-csi-border flex items-center justify-between shrink-0">
+              <span className="text-[11px] text-csi-muted">
                 Contains {activeFeedbackQuestions.length} evaluation questions + 8 student profile fields
               </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleCopyFeedbackScript}
-                  className="px-4 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow"
+                  className="px-4 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-1.5 transition shadow"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{feedbackScriptCopied ? "Copied!" : "Copy Full Script"}</span>
                 </button>
                 <button
                   onClick={() => setIsFeedbackScriptModalOpen(false)}
-                  className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition"
+                  className="px-3.5 py-1.5 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-muted text-xs font-bold transition"
                 >
                   Close
                 </button>
@@ -2693,11 +2686,11 @@ export default function EventContainerPage() {
 
       {/* FEEDBACK SHEET RESPONSES IMPORT MODAL */}
       {isFeedbackSyncModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
           <div className="csi-panel registration-surface response-module border w-full max-w-lg p-6 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
-              <div className="flex items-center gap-2.5 text-white font-bold text-base">
-                <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
+            <div className="flex items-center justify-between border-b border-csi-border pb-3">
+              <div className="flex items-center gap-2.5 text-csi-ink font-bold text-base">
+                <FileSpreadsheet className="w-5 h-5 text-csi-positive" />
                 <span>Connect Google Sheet / Import Feedback Responses</span>
               </div>
               <button
@@ -2705,20 +2698,20 @@ export default function EventContainerPage() {
                   setIsFeedbackSyncModalOpen(false);
                   setFeedbackSyncStatus(null);
                 }}
-                className="text-slate-400 hover:text-white"
+                className="text-csi-muted hover:text-csi-ink"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-4 text-sm text-slate-300">
-              <p className="leading-relaxed text-xs text-slate-400">
+            <div className="space-y-4 text-sm text-csi-muted">
+              <p className="leading-relaxed text-xs text-csi-muted">
                 Paste your Feedback Responses Google Sheet share link or paste copied table rows directly. The system extracts <strong>Name (As required in the certificate)</strong>, <strong>UID</strong>, <strong>Gender</strong>, <strong>Branch</strong>, and <strong>Year</strong> into the Certificate Pipeline.
               </p>
 
               <form onSubmit={handleSyncFeedbackData} className="space-y-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1 uppercase tracking-wide">
+                  <label className="block text-xs font-bold text-csi-muted mb-1 uppercase tracking-wide">
                     Google Sheet Share Link OR Pasted CSV / TSV Rows
                   </label>
                   <textarea
@@ -2726,7 +2719,7 @@ export default function EventContainerPage() {
                     value={feedbackSheetInput}
                     onChange={(e) => setFeedbackSheetInput(e.target.value)}
                     placeholder="e.g. https://docs.google.com/spreadsheets/d/.../edit or paste responses rows..."
-                    className="w-full bg-black border border-purple-500/40 rounded-xl p-3 text-xs text-white placeholder-slate-500 font-mono focus:outline-none focus:border-purple-400"
+                    className="w-full bg-csi-field border border-csi-border rounded-xl p-3 text-xs text-csi-ink placeholder-csi-muted font-mono focus:outline-none focus:border-csi-focus"
                   />
                 </div>
 
@@ -2734,8 +2727,8 @@ export default function EventContainerPage() {
                   <div
                     className={`p-3 rounded-lg text-xs font-bold flex items-center gap-2 border ${
                       feedbackSyncStatus.success
-                        ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-300"
-                        : "bg-red-950/60 border-red-500/50 text-red-300"
+                        ? "state-completed"
+                        : "state-error"
                     }`}
                   >
                     {feedbackSyncStatus.success ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -2747,7 +2740,7 @@ export default function EventContainerPage() {
                   <button
                     type="button"
                     onClick={handleApplySampleFeedback}
-                    className="px-3 py-1.5 rounded-lg bg-purple-900/40 hover:bg-purple-900/70 border border-purple-500/40 text-purple-200 text-xs font-bold transition"
+                    className="px-3 py-1.5 rounded-lg bg-csi-field hover:bg-csi-raised border border-csi-border text-csi-link text-xs font-bold transition"
                   >
                     Quick Test (Load 8 Submissions)
                   </button>
@@ -2759,14 +2752,14 @@ export default function EventContainerPage() {
                         setIsFeedbackSyncModalOpen(false);
                         setFeedbackSyncStatus(null);
                       }}
-                      className="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs font-bold"
+                      className="px-3 py-1.5 rounded-lg text-csi-muted hover:text-csi-ink text-xs font-bold"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isFeedbackSyncing || !feedbackSheetInput.trim()}
-                      className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5 shadow"
+                      className="px-4 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
                     >
                       {isFeedbackSyncing ? "Mapping..." : "Sync Responses"}
                     </button>

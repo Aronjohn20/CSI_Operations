@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { X, Sparkles, UserCheck, Calendar, Check, ArrowRight, ArrowLeft } from "lucide-react";
+import { X, UserCheck, Calendar, Check, ArrowRight, ArrowLeft } from "lucide-react";
 import { Member, BRANCHES } from "@/lib/types";
 import { getStoredMembers, saveNewEvent } from "@/lib/eventsStorage";
 
@@ -112,32 +112,32 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="event-form-shell csi-panel border w-full max-w-4xl overflow-hidden my-6 max-h-[92vh] flex flex-col text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md overflow-y-auto">
+      <div className="event-form-shell csi-panel border w-full max-w-4xl overflow-hidden max-h-[92dvh] flex flex-col text-csi-ink">
         {/* Header with Step Indicator */}
-        <div className="px-4 py-3 sm:px-7 sm:py-5 border-b border-purple-500/20 flex items-center justify-between">
-          <div className="flex items-center space-x-3.5">
-            <div className="w-11 h-11 rounded-xl bg-purple-600/30 text-purple-300 flex items-center justify-center font-bold">
-              <Sparkles className="w-6 h-6" />
+        <div className="px-4 py-3 sm:px-7 sm:py-5 border-b border-csi-border flex items-center justify-between">
+          <div className="flex items-center min-w-0 gap-2 sm:gap-3.5">
+            <div className="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-csi-brand text-csi-link flex items-center justify-center font-bold">
+              <Calendar className="w-6 h-6" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-1 sm:gap-3">
-                <h2 className="text-xl font-bold text-white tracking-wide">
+                <h2 className="text-xl font-bold text-csi-ink tracking-wide">
                   Create Event Container
                 </h2>
-                <span className="text-xs px-3 py-1 rounded-full font-bold bg-purple-900/60 text-purple-200 border border-purple-500/40">
+                <span className="text-xs px-3 py-1 rounded-full font-bold bg-csi-field text-csi-link border border-csi-border">
                   Step {step} of 2: {step === 1 ? "Event Details" : "Coordinator Allocation"}
                 </span>
               </div>
-              <p className="text-sm text-slate-300 mt-0.5">
-                {step === 1 ? "Configure core event parameters" : `Assign coordinators from the ${members.length}-member roster`}
+              <p className="text-sm text-csi-muted mt-0.5">
+                {step === 1 ? "Enter the event details" : `Assign coordinators from the ${members.length}-member roster`}
               </p>
             </div>
           </div>
           <button
             onClick={handleClose}
             aria-label="Close event form"
-            className="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition"
+            className="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-csi-muted hover:text-csi-ink hover:bg-csi-glass transition"
           >
             <X className="w-6 h-6" />
           </button>
@@ -145,11 +145,11 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
         {/* STEP 1: EVENT DETAILS ONLY */}
         {step === 1 && (
-          <form onSubmit={goToStep2} className="p-7 overflow-y-auto space-y-6 flex-1">
+          <form onSubmit={goToStep2} className="p-4 sm:p-7 overflow-y-auto space-y-6 flex-1">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-[18px] font-bold text-white mb-2">
-                  Event Name <span className="text-red-400 font-extrabold">*</span>
+                <label className="block text-[18px] font-bold text-csi-ink mb-2">
+                  Event Name <span className="text-csi-danger font-extrabold">*</span>
                 </label>
                 <input
                   type="text"
@@ -157,20 +157,20 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                   placeholder="e.g. NextGen Web & AI Hackathon"
                   value={eventName}
                   onChange={(e) => setEventName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-black border border-purple-500/50 text-[18px] text-white focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400 transition placeholder:text-slate-500 font-medium"
+                  className="w-full px-4 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus focus:ring-1 focus:ring-csi-focus transition placeholder:text-csi-muted font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-[18px] font-bold text-white mb-2">
-                  Event Date <span className="text-red-400 font-extrabold">*</span>
+                <label className="block text-[18px] font-bold text-csi-ink mb-2">
+                  Event Date <span className="text-csi-danger font-extrabold">*</span>
                 </label>
                 <input
                   type="date"
                   required
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-black border border-purple-500/50 text-[18px] text-white focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400 transition font-medium"
+                  className="w-full px-4 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus focus:ring-1 focus:ring-csi-focus transition font-medium"
                 />
               </div>
             </div>
@@ -178,18 +178,18 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {/* Mode is Required */}
               <div>
-                <label className="block text-[18px] font-bold text-white mb-2">
-                  Mode <span className="text-red-400 font-extrabold">*</span>
+                <label className="block text-[18px] font-bold text-csi-ink mb-2">
+                  Mode <span className="text-csi-danger font-extrabold">*</span>
                 </label>
-                <div className="grid grid-cols-2 gap-1.5 bg-black p-1.5 rounded-xl border border-purple-500/50">
+                <div className="grid grid-cols-2 gap-1.5 bg-csi-field p-1.5 rounded-xl border border-csi-border">
                   <button
                     type="button"
                     aria-pressed={mode === "Offline"}
                     onClick={() => setMode("Offline")}
                     className={`py-2 text-[18px] font-bold rounded-lg transition ${
                       mode === "Offline"
-                        ? "bg-purple-600 text-white shadow-md shadow-purple-600/40"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-csi-brand shadow-md"
+                        : "text-csi-muted hover:text-csi-ink"
                     }`}
                   >
                     Offline
@@ -200,8 +200,8 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                     onClick={() => setMode("Online")}
                     className={`py-2 text-[18px] font-bold rounded-lg transition ${
                       mode === "Online"
-                        ? "bg-purple-600 text-white shadow-md shadow-purple-600/40"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-csi-brand shadow-md"
+                        : "text-csi-muted hover:text-csi-ink"
                     }`}
                   >
                     Online
@@ -210,8 +210,8 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
               </div>
 
               <div>
-                <label className="block text-[18px] font-bold text-white mb-2">
-                  Venue / Platform <span className="text-red-400 font-extrabold">*</span>
+                <label className="block text-[18px] font-bold text-csi-ink mb-2">
+                  Venue / Platform <span className="text-csi-danger font-extrabold">*</span>
                 </label>
                 <input
                   type="text"
@@ -219,27 +219,27 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                   placeholder={mode === "Offline" ? "e.g. Seminar Hall 1" : "e.g. Google Meet Link"}
                   value={venue}
                   onChange={(e) => setVenue(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-black border border-purple-500/50 text-[18px] text-white focus:outline-none focus:border-purple-400 transition placeholder:text-slate-500 font-medium"
+                  className="w-full px-4 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus transition placeholder:text-csi-muted font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[18px] font-bold text-white mb-2">Start Time</label>
+                  <label className="block text-[18px] font-bold text-csi-ink mb-2">Start Time</label>
                   <input
                     type="text"
                     value={timeStart}
                     onChange={(e) => setTimeStart(e.target.value)}
-                    className="w-full px-3 py-3 rounded-xl bg-black border border-purple-500/50 text-[18px] text-white focus:outline-none focus:border-purple-400 font-medium"
+                    className="w-full px-3 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus font-medium"
                   />
                 </div>
                 <div>
-                  <label className="block text-[18px] font-bold text-white mb-2">End Time</label>
+                  <label className="block text-[18px] font-bold text-csi-ink mb-2">End Time</label>
                   <input
                     type="text"
                     value={timeEnd}
                     onChange={(e) => setTimeEnd(e.target.value)}
-                    className="w-full px-3 py-3 rounded-xl bg-black border border-purple-500/50 text-[18px] text-white focus:outline-none focus:border-purple-400 font-medium"
+                    className="w-full px-3 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus font-medium"
                   />
                 </div>
               </div>
@@ -248,13 +248,13 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
             {/* Target Audience: 9 Branches */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="block text-[18px] font-bold text-white">
+                <label className="block text-[18px] font-bold text-csi-ink">
                   Eligible Branches
                 </label>
                 <button
                   type="button"
                   onClick={selectAllBranches}
-                  className="text-sm text-purple-300 hover:text-white font-bold underline"
+                  className="text-sm text-csi-link hover:text-csi-ink font-bold underline"
                 >
                   {targetBranches.length === BRANCHES.length ? "Deselect All" : "Select All 9 Branches"}
                 </button>
@@ -271,12 +271,12 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                       onClick={() => toggleBranch(branch)}
                       className={`py-2 px-2 rounded-xl border text-[18px] font-bold transition flex items-center justify-center gap-1.5 ${
                         isSelected
-                          ? "bg-purple-600/40 border-purple-400 text-white shadow-md shadow-purple-600/30"
-                          : "bg-black border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white"
+                          ? "bg-csi-brand border-csi-shine text-csi-ink shadow-md"
+                          : "bg-csi-field border-csi-border text-csi-muted hover:border-csi-shine hover:text-csi-ink"
                       }`}
                     >
                       <span>{branch}</span>
-                      {isSelected && <Check className="w-4 h-4 text-purple-200" />}
+                      {isSelected && <Check className="w-4 h-4 text-csi-link" />}
                     </button>
                   );
                 })}
@@ -285,22 +285,22 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
             {/* Brief Description */}
             <div>
-              <label className="block text-[18px] font-bold text-white mb-2">Brief Summary / Info</label>
+              <label className="block text-[18px] font-bold text-csi-ink mb-2">Brief Summary / Info</label>
               <textarea
                 rows={3}
                 placeholder="Give a concise summary of what participants will accomplish in this event..."
                 value={briefDescription}
                 onChange={(e) => setBriefDescription(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-black border border-purple-500/50 text-[18px] text-white focus:outline-none focus:border-purple-400 placeholder:text-slate-500 resize-none font-medium leading-relaxed"
+                className="w-full px-4 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted resize-none font-medium leading-relaxed"
               />
             </div>
 
             {/* Step 1 Actions */}
-            <div className="pt-5 border-t border-purple-500/20 flex flex-wrap gap-2 items-center justify-between">
+            <div className="pt-5 border-t border-csi-border flex flex-wrap gap-2 items-center justify-between">
               <button
                 type="button"
                 onClick={handleClose}
-                className="csi-control form-back px-5 py-3 text-[18px] font-bold text-slate-200 transition"
+                className="csi-control form-back px-5 py-3 text-[18px] font-bold text-csi-ink transition"
               >
                 Cancel
               </button>
@@ -317,20 +317,20 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
         {/* STEP 2: COORDINATOR ALLOCATION ONLY */}
         {step === 2 && (
-          <div className="p-7 overflow-y-auto space-y-6 flex-1">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-500/20 pb-4">
+          <div className="p-4 sm:p-7 overflow-y-auto space-y-6 flex-1">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-csi-border pb-4">
               <div>
-                <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                  <UserCheck className="w-6 h-6 text-purple-400" />
+                <h3 className="text-xl font-bold text-csi-ink flex items-center gap-2">
+                  <UserCheck className="w-6 h-6 text-csi-link" />
                   Coordinator Allocation Roster
                 </h3>
-                <p className="text-sm text-slate-300 mt-0.5">
-                  Assign coordinators from the 23-member roster. Light Workload tags indicate members with fewer past assignments.
+                <p className="text-sm text-csi-muted mt-0.5">
+                  Light Workload indicates fewer past assignments.
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 self-start sm:self-auto bg-black p-2.5 rounded-xl border border-purple-500/40">
-                <span className="text-[18px] text-slate-300 font-bold">Required:</span>
+              <div className="flex flex-wrap max-w-full items-center gap-2 self-start sm:self-auto bg-csi-field p-2.5 rounded-xl border border-csi-border">
+                <span className="text-sm text-csi-muted font-bold">Required:</span>
                 <input
                   type="number"
                   min={1}
@@ -343,13 +343,13 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                       setSelectedCoordinators(selectedCoordinators.slice(0, val));
                     }
                   }}
-                  className="w-14 px-2 py-1 rounded-lg bg-[#181622] border border-purple-500/50 text-[18px] text-white text-center font-bold focus:outline-none"
+                  className="w-14 px-2 py-1 rounded-lg bg-csi-field border border-csi-border text-[18px] text-csi-ink text-center font-bold focus:outline-none"
                 />
                 <span
-                  className={`text-[18px] px-3.5 py-1 rounded-xl font-bold ${
+                  className={`text-sm px-2 py-1 rounded-lg font-bold ${
                     selectedCoordinators.length === requiredCoordinators
-                      ? "bg-green-500/20 text-green-300 border border-green-500/50"
-                      : "bg-amber-500/20 text-amber-300 border border-amber-500/50"
+                      ? "state-completed border"
+                      : "state-pending border"
                   }`}
                 >
                   {selectedCoordinators.length} of {requiredCoordinators} Selected
@@ -363,11 +363,11 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
               placeholder="Search coordinator by name, domain, or class..."
               value={coordSearch}
               onChange={(e) => setCoordSearch(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-black border border-purple-500/50 text-[18px] text-white focus:outline-none focus:border-purple-400 placeholder:text-slate-500 font-medium"
+              className="w-full px-4 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted font-medium"
             />
 
-            {/* 23 Member Grid with 18px fonts */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 max-h-72 overflow-y-auto p-2 border border-purple-500/30 rounded-xl bg-black/60">
+            {/* Coordinator grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 max-h-72 overflow-y-auto p-2 border border-csi-border rounded-xl bg-csi-field">
               {sortedMembers.map((member) => {
                 const isSelected = selectedCoordinators.includes(member.name);
                 const isFairChoice = member.events_coordinated_count <= 1;
@@ -379,25 +379,25 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                     onClick={() => toggleCoordinator(member.name)}
                     className={`coordinator-option p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-start justify-between ${
                       isSelected
-                        ? "bg-purple-900/40 border-purple-400 text-white shadow-lg shadow-purple-600/30"
-                        : "bg-[#181622] border-slate-700 hover:border-purple-500/50 text-slate-200 hover:text-white"
+                        ? "bg-csi-field border-csi-shine text-csi-ink shadow-lg"
+                        : "bg-csi-field border-csi-border hover:border-csi-shine text-csi-ink hover:bg-csi-raised"
                     }`}
                   >
-                    <div className="space-y-1 flex-1 pr-2">
+                    <div className="space-y-1 min-w-0 break-words flex-1 pr-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[18px] font-bold text-white">{member.name}</span>
+                        <span className="text-[18px] font-bold text-csi-ink">{member.name}</span>
                         {isFairChoice && (
-                          <span className="text-xs px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-md font-bold border border-emerald-500/40">
+                          <span className="text-xs px-2 py-0.5 bg-csi-field text-csi-positive rounded-md font-bold border border-csi-border">
                             Light Workload
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-slate-300">{member.role} • {member.class_batch}</p>
-                      <div className="flex items-center gap-2 pt-1">
-                        <span className="text-xs text-purple-300 font-bold px-2 py-0.5 bg-purple-950 rounded">
+                      <p className="text-sm text-csi-muted">{member.role} • {member.class_batch}</p>
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <span className="text-xs text-csi-link font-bold px-2 py-0.5 bg-csi-field rounded">
                           {member.domain}
                         </span>
-                        <span className="text-xs text-slate-400 font-mono">
+                        <span className="text-xs text-csi-muted font-mono">
                           <strong className="assignment-count">{member.events_coordinated_count}</strong> past event(s)
                         </span>
                       </div>
@@ -406,8 +406,8 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                     <div
                       className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 border ${
                         isSelected
-                          ? "bg-purple-600 border-purple-400 text-white"
-                          : "border-slate-600 text-transparent"
+                          ? "bg-csi-brand border-csi-shine"
+                          : "border-csi-border text-transparent"
                       }`}
                     >
                       <Check className="w-4 h-4" />
@@ -418,11 +418,11 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
             </div>
 
             {/* Step 2 Actions */}
-            <div className="pt-5 border-t border-purple-500/20 flex flex-wrap gap-2 items-center justify-between">
+            <div className="pt-5 border-t border-csi-border flex flex-wrap gap-2 items-center justify-between">
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="csi-control form-back px-5 py-3 text-[18px] font-bold text-slate-200 transition flex items-center gap-2"
+                className="csi-control form-back px-5 py-3 text-[18px] font-bold text-csi-ink transition flex items-center gap-2"
               >
                 <ArrowLeft className="w-5 h-5" />
                 <span>Back to Event Details</span>
@@ -433,7 +433,6 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                 onClick={handleFinalSubmit}
                 className="csi-control csi-control--lime px-6 py-3 font-bold transition flex items-center gap-2"
               >
-                <Sparkles className="w-5 h-5" />
                 <span>Create Event &amp; Open Container</span>
               </button>
             </div>

@@ -2,253 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Base palette. Theme values describe the purpose of a surface or text. */
 :root {
-  --background: #0b0914;
-  --foreground: #ffffff;
+  --electric: #2419f5;
+  --royal: #2454f5;
+  --ocean: #142c73;
+  --midnight: #101d4d;
+  --cobalt: #1c3b92;
+  --blue-raised: #2347a8;
+  --blue-highlight: #527bff;
+  --blue-edge: #102a9c;
+  --sky: #69c6ff;
+  --lime: #c8f04d;
+  --lime-highlight: #d5f66c;
+  --lime-edge: #779916;
+  --graphite: #1b1b20;
+  --graphite-raised: #292931;
+  --mint: #65d6a0;
+  --coral: #ff6b5e;
+  --orange: #ff9f43;
+  --platinum: #f2f1ed;
+  --mist: #b8c9ea;
+  --line-blue: #3657a5;
+  --blue-glass: rgb(105 198 255 / 13%);
+  --veil: rgb(5 14 42 / 76%);
+  --brand-face: linear-gradient(145deg, var(--royal), var(--electric));
+  --lime-face: linear-gradient(var(--lime-highlight), var(--lime));
 }
 
-html.light,
-[data-theme="light"] {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+:root, .csi-ui aside {
+  --background: var(--ocean);
+  --surface: var(--cobalt);
+  --raised: var(--blue-raised);
+  --field: var(--midnight);
+  --dense: var(--graphite);
+  --dense-head: var(--graphite-raised);
+  --line: var(--line-blue);
+  --highlight: var(--blue-highlight);
+  --foreground: var(--platinum);
+  --secondary: var(--mist);
+  --link: var(--sky);
+  --positive: var(--mint);
+  --danger: var(--coral);
+  --warning: var(--orange);
+  --accent: var(--lime);
+  --focus: var(--lime);
+  --edge: var(--midnight);
+  --rim: rgb(184 201 234 / 23%);
+  --ambient: rgb(4 13 45 / 30%);
+  --recess: rgb(4 13 45 / 42%);
+  --blue-relief: 0 1px 0 var(--mist), 0 2px 0 var(--blue-edge), 0 4px 6px var(--ambient);
+  --relief: 0 1px 0 var(--line), 0 2px 0 var(--midnight), 0 4px 5px var(--ambient);
 }
 
-html {
-  font-size: 18px;
+html.light {
+  --background: #dce9ff;
+  --surface: #edf4ff;
+  --raised: #c7dbff;
+  --field: var(--background);
+  --dense: var(--surface);
+  --dense-head: var(--raised);
+  --line: #a9c1ee;
+  --highlight: var(--line);
+  --foreground: var(--midnight);
+  --secondary: #405783;
+  --link: var(--cobalt);
+  --positive: #086047;
+  --danger: #aa261c;
+  --warning: #8e4608;
+  --accent: var(--cobalt);
+  --focus: var(--royal);
+  --edge: var(--line);
+  --rim: rgb(255 255 255 / 75%);
+  --ambient: rgb(16 29 77 / 15%);
+  --recess: rgb(16 29 77 / 17%);
+  --relief: 0 1px 0 var(--line), 0 2px 0 var(--raised), 0 3px 4px var(--ambient);
 }
 
+html { font-size: 18px; }
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 18px;
-  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-/* Ensure inputs, textareas, selects, buttons, and pre inherit 18px */
-input, select, textarea, button {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 18px;
+input, textarea, select, button { font: inherit; }
+pre, code { font-family: 'IBM Plex Mono', monospace; }
+.csi-ui :where(main, aside, div, textarea, pre):not(:where(.csi-artwork, .csi-artwork *)) {
+  scrollbar-color: var(--highlight) var(--field);
 }
+.csi-ui :where(input, textarea)::placeholder { color: var(--secondary); opacity: 1; }
+.csi-ui :where(input, select, textarea) { color-scheme: dark; }
+html.light :where(input, select, textarea) { color-scheme: light; }
 
-pre, code {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 18px;
-}
-
-/* ========================================================
-   LIGHT MODE STYLING OVERRIDES (Crisp, High-Contrast Theme)
-   ======================================================== */
-
-html.light body {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-}
-
-/* Sidebar & Navigation */
-html.light aside,
-html.light .bg-csi-sidebar {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-}
-
-html.light .border-csi-border {
-  border-color: #e2e8f0 !important;
-}
-
-/* Card & Surface Overrides */
-html.light .bg-\[\#12101C\],
-html.light .bg-\[\#0E0C17\],
-html.light .bg-\[\#0B0912\],
-html.light .bg-\[\#0E0C16\],
-html.light .bg-csi-surface {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.02) !important;
-}
-
-html.light .bg-csi-surfaceLight {
-  background-color: #f1f5f9 !important;
-}
-
-html.light .bg-black {
-  background-color: #f8fafc !important;
-  border-color: #cbd5e1 !important;
-}
-
-html.light .bg-black\/60,
-html.light .bg-black\/70,
-html.light .bg-black\/80,
-html.light .bg-black\/90 {
-  background-color: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
-}
-
-/* Modals & Backdrop */
-html.light .fixed.inset-0.bg-black\/80,
-html.light .fixed.inset-0.bg-black\/85 {
-  background-color: rgba(15, 23, 42, 0.5) !important;
-}
-
-/* Typography Overrides */
-html.light .text-white {
-  color: #0f172a !important;
-}
-
-html.light .text-slate-200,
-html.light .text-slate-300 {
-  color: #334155 !important;
-}
-
-html.light .text-slate-400 {
-  color: #64748b !important;
-}
-
-html.light .text-slate-500 {
-  color: #64748b !important;
-}
-
-html.light .text-csi-text {
-  color: #0f172a !important;
-}
-
-html.light .text-csi-textMuted {
-  color: #475569 !important;
-}
-
-html.light .text-csi-textDim {
-  color: #64748b !important;
-}
-
-/* Keep text white on primary colored buttons/actions */
-html.light [class*="bg-purple-600"],
-html.light [class*="bg-purple-700"],
-html.light [class*="bg-emerald-600"],
-html.light [class*="bg-teal-600"],
-html.light [class*="bg-blue-600"],
-html.light [class*="bg-indigo-600"],
-html.light [class*="bg-red-600"],
-html.light [class*="bg-red-700"],
-html.light [class*="bg-csi-purple"],
-html.light [class*="from-purple-600"],
-html.light [class*="from-emerald-600"],
-html.light [class*="from-indigo-600"],
-html.light [class*="from-blue-600"],
-html.light [class*="from-amber-500"] {
-  color: #ffffff !important;
-}
-
-html.light [class*="bg-purple-600"] *,
-html.light [class*="bg-purple-700"] *,
-html.light [class*="bg-emerald-600"] *,
-html.light [class*="bg-teal-600"] *,
-html.light [class*="bg-blue-600"] *,
-html.light [class*="bg-indigo-600"] *,
-html.light [class*="bg-red-600"] *,
-html.light [class*="bg-red-700"] *,
-html.light [class*="bg-csi-purple"] *,
-html.light [class*="from-purple-600"] *,
-html.light [class*="from-emerald-600"] *,
-html.light [class*="from-indigo-600"] *,
-html.light [class*="from-blue-600"] *,
-html.light [class*="from-amber-500"] * {
-  color: #ffffff !important;
-}
-
-/* Inputs, Selects, & Textareas in Light Mode */
-html.light input,
-html.light select,
-html.light textarea {
-  background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-html.light input:focus,
-html.light select:focus,
-html.light textarea:focus {
-  border-color: #7c3aed !important;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15) !important;
-}
-
-html.light input::placeholder,
-html.light textarea::placeholder {
-  color: #94a3b8 !important;
-}
-
-/* Subtle Borders */
-html.light .border-purple-500\/20,
-html.light .border-purple-500\/30,
-html.light .border-purple-500\/40,
-html.light .border-purple-500\/50 {
-  border-color: #e2e8f0 !important;
-}
-
-html.light .divide-purple-500\/20 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #f1f5f9 !important;
-}
-
-/* Tables in Light Mode */
-html.light thead tr {
-  background-color: #f1f5f9 !important;
-  color: #334155 !important;
-  border-color: #e2e8f0 !important;
-}
-
-html.light tbody tr:hover {
-  background-color: #f8fafc !important;
-}
-
-html.light tbody tr.bg-\[\#12101C\] {
-  background-color: #ffffff !important;
-}
-
-html.light tbody tr.bg-\[\#0E0C16\] {
-  background-color: #fafafa !important;
-}
-
-/* Badges & Pills in Light Mode */
-html.light .bg-green-500\/20,
-html.light .bg-emerald-500\/20,
-html.light .bg-emerald-500\/15 {
-  background-color: #d1fae5 !important;
-  border-color: #6ee7b7 !important;
-  color: #065f46 !important;
-}
-
-html.light .bg-purple-500\/20,
-html.light .bg-purple-900\/40,
-html.light .bg-purple-950\/40 {
-  background-color: #ede9fe !important;
-  border-color: #c4b5fd !important;
-  color: #5b21b6 !important;
-}
-
-html.light .bg-amber-500\/20 {
-  background-color: #fef3c7 !important;
-  border-color: #fcd34d !important;
-  color: #92400e !important;
-}
-
-html.light .bg-blue-500\/20,
-html.light .bg-cyan-500\/20 {
-  background-color: #e0f2fe !important;
-  border-color: #7dd3fc !important;
-  color: #075985 !important;
-}
-
-html.light .bg-red-500\/20,
-html.light .bg-red-950\/40 {
-  background-color: #fee2e2 !important;
-  border-color: #fca5a5 !important;
-  color: #991b1b !important;
-}
-
-/* Gradient Cards in Light Mode */
-html.light .bg-gradient-to-r.from-purple-950\/40,
-html.light .bg-gradient-to-r.from-blue-950\/40 {
-  background-image: linear-gradient(to right, #f5f3ff, #ede9fe, #ffffff) !important;
-  border-color: #ddd6fe !important;
-}
+/* Document previews use their original print colours. */
+html.light .csi-artwork.bg-black { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+html.light .csi-artwork .text-slate-400 { color: #64748b; }
+html.light .csi-artwork thead tr { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+html.light .csi-artwork tbody tr:hover { background: #f8fafc; }

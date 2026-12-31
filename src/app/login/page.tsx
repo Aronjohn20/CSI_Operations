@@ -60,24 +60,24 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-csi-bg text-csi-text flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen w-full bg-csi-bg text-csi-ink flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-8">
-          <div className={`${styles.emblem} csi-module w-14 h-14 bg-csi-purple flex items-center justify-center text-xl text-white mb-4`}>
+          <div className={`${styles.emblem} csi-module w-14 h-14 bg-csi-brand flex items-center justify-center text-xl mb-4`}>
             OP
           </div>
-          <h1 className={`${styles.title} tracking-tight text-csi-text`}>
+          <h1 className={`${styles.title} tracking-tight text-csi-ink`}>
             Operations Platform
           </h1>
-          <p className="text-sm font-medium text-csi-textMuted mt-1">
+          <p className="text-sm font-medium text-csi-muted mt-1">
             Sign in to access the Student Chapter Hub
           </p>
         </div>
 
         {/* Login Card */}
         <div className={`${styles.panel} csi-panel border p-7`}>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-csi-purpleLight mb-6">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-csi-link mb-6">
             <ShieldCheck className="w-4 h-4" />
             <span>Protected Admin Access</span>
           </div>
@@ -85,7 +85,7 @@ function LoginForm() {
           {error && (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+              className="mb-5 flex items-start gap-2.5 rounded-xl border state-error px-4 py-3 text-sm"
             >
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
               <span>{error}</span>
@@ -96,12 +96,12 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="username"
-                className="block text-sm font-semibold text-csi-textMuted mb-2"
+                className="block text-sm font-semibold text-csi-muted mb-2"
               >
                 Username or Email
               </label>
               <div className="relative">
-                <UserIcon weight="duotone" aria-hidden="true" className="w-5 h-5 text-csi-textMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <UserIcon weight="duotone" aria-hidden="true" className="w-5 h-5 text-csi-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="username"
                   name="username"
@@ -112,7 +112,7 @@ function LoginForm() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter your username"
-                  className="w-full pl-10 pr-4 border text-csi-text"
+                  className="w-full pl-10 pr-4 border text-csi-ink"
                 />
               </div>
             </div>
@@ -120,12 +120,12 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-semibold text-csi-textMuted mb-2"
+                className="block text-sm font-semibold text-csi-muted mb-2"
               >
                 Password
               </label>
               <div className="relative">
-                <LockKeyIcon weight="duotone" aria-hidden="true" className="w-5 h-5 text-csi-textMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <LockKeyIcon weight="duotone" aria-hidden="true" className="w-5 h-5 text-csi-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="password"
                   name="password"
@@ -136,13 +136,13 @@ function LoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-11 border text-csi-text"
+                  className="w-full pl-10 pr-11 border text-csi-ink"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-csi-textDim hover:text-csi-text transition p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-csi-muted text-csi-ink transition p-1"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -152,7 +152,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className={`${styles.submit} csi-control csi-control--lime w-full py-2.5 px-4 disabled:opacity-60 flex items-center justify-center gap-2`}
+              className="csi-control csi-control--lime w-full py-2.5 px-4 disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
@@ -166,7 +166,7 @@ function LoginForm() {
           </form>
         </div>
 
-        <p className="text-center text-xs text-csi-textMuted mt-6 font-mono">
+        <p className="text-center text-xs text-csi-muted mt-6 font-mono">
           Operations v1.2 • Secured Session
         </p>
       </div>
@@ -178,7 +178,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen w-full bg-csi-bg flex items-center justify-center text-csi-textMuted text-sm">
+        <div className="min-h-screen w-full bg-csi-bg flex items-center justify-center text-csi-muted text-sm">
           Loading...
         </div>
       }
