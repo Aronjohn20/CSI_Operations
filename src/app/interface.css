@@ -207,7 +207,13 @@ button:disabled .theme-switch-label { background: transparent; box-shadow: none;
   background: var(--royal); color: var(--platinum); border-color: var(--blue-highlight);
 }
 .csi-ui :is(.state-active, [data-active=true]) { background: var(--lime); color: var(--midnight); border-color: var(--lime-highlight); }
-.csi-ui :is(.state-completed, [data-status=completed], [data-mode=Online]) {
+.csi-ui :is(.state-completed, [data-status=completed]) {
+  background: linear-gradient(160deg, #196346, #124832);
+  color: #c8ffdf;
+  border-color: #449b71;
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 2px 0 #093322;
+}
+.csi-ui [data-mode=Online] {
   background: var(--midnight); color: var(--mint); border-color: var(--line-blue);
 }
 .csi-ui :is(.state-pending, [data-status=planned]) {
