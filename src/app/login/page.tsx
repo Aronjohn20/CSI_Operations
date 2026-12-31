@@ -60,7 +60,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-csi-bg text-csi-ink flex items-center justify-center px-4 py-12">
+    <div className="csi-night min-h-screen w-full bg-csi-bg text-csi-ink flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-8">
@@ -96,7 +96,7 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="username"
-                className="block text-sm font-semibold text-csi-muted mb-2"
+                className="block text-sm font-semibold text-csi-ink mb-2"
               >
                 Username or Email
               </label>
@@ -120,7 +120,7 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-semibold text-csi-muted mb-2"
+                className="block text-sm font-semibold text-csi-ink mb-2"
               >
                 Password
               </label>
@@ -142,7 +142,7 @@ function LoginForm() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-csi-muted text-csi-ink transition p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-csi-muted hover:text-csi-link focus-visible:text-csi-link transition p-1"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -178,7 +178,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen w-full bg-csi-bg flex items-center justify-center text-csi-muted text-sm">
+        <div className="csi-night min-h-screen w-full bg-csi-bg flex items-center justify-center text-csi-muted text-sm">
           Loading...
         </div>
       }

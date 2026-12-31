@@ -31,7 +31,7 @@
   --lime-face: linear-gradient(var(--lime-highlight), var(--lime));
 }
 
-:root, .csi-ui aside {
+:root, .csi-ui aside, .csi-night {
   --background: var(--ocean);
   --surface: var(--cobalt);
   --raised: var(--blue-raised);
