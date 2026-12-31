@@ -70,6 +70,22 @@ button:disabled .theme-switch-label { background: transparent; box-shadow: none;
 .roster-status, .coordinator-option { box-shadow: inset 0 1px 0 var(--rim), 0 2px 0 var(--edge); }
 
 .roster-surface th { font-family: 'Chakra Petch', sans-serif; font-weight: 600; }
+/* Scroll the full sheet inside its frame before the fixed columns collide. */
+@media screen {
+  .attendance-preview > * { min-width: 580px; }
+}
+
+/* Leave room for the management controls on smaller laptops. */
+@media (max-width: 1279px) {
+  .roster-surface :is(th, td) { padding-inline: 9px; }
+  .roster-surface th { font-size: 13px; }
+  .roster-surface td { padding-block: 12px; }
+}
+@media (min-width: 1024px) and (max-width: 1120px) {
+  .roster-surface :is(th, td) { padding-inline: 5px; }
+  .roster-surface .member-actions { flex-direction: column; }
+  .roster-surface .roster-status { padding-inline: 7px; }
+}
 .member-directory select[data-filtered=true] { border-color: var(--link); }
 .csi-ui .event-form-shell h2 {
   font: 700 clamp(24px, 4vw, 34px)/1.15 Oxanium, sans-serif;

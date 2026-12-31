@@ -172,7 +172,7 @@ export default function MembersPage() {
           <Search weight="bold" className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-csi-muted" />
           <input
             type="text"
-            placeholder="Search members by name, role, class..."
+            placeholder="Name, role or class"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-csi-field border border-csi-border text-[15px] text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted font-medium"
@@ -203,7 +203,7 @@ export default function MembersPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-csi-border bg-csi-heading text-csi-muted text-sm font-bold">
+              <tr className="border-b border-csi-border bg-csi-field text-csi-muted text-sm font-bold">
                 <th className="px-4 py-4">MEMBER NAME</th>
                 <th className="px-4 py-4">ROLE &amp; DOMAIN</th>
                 <th className="px-4 py-4">CLASS</th>
@@ -221,7 +221,7 @@ export default function MembersPage() {
                   <tr
                     key={member.id}
                     className={`hover:bg-csi-raised transition ${
-                      idx % 2 === 0 ? "bg-csi-dense" : "bg-csi-heading"
+                      idx % 2 === 0 ? "bg-csi-surface" : "bg-csi-bg"
                     }`}
                   >
                     <td className="px-4 py-3.5 font-medium text-csi-ink text-[15px]">
@@ -262,12 +262,12 @@ export default function MembersPage() {
                       )}
                     </td>
                     <td className="px-4 py-3.5 text-right">
-                      <div className="inline-flex items-center gap-2">
+                      <div className="inline-flex items-center gap-2 member-actions">
                         <button
                           type="button"
                           onClick={() => openEditModal(member)}
                           title="Edit member"
-                          className="p-2 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-ink border border-csi-border transition"
+                          className="p-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-ink border border-csi-border transition"
                         >
                           <Pencil weight="bold" className="w-4 h-4" />
                         </button>
@@ -275,7 +275,7 @@ export default function MembersPage() {
                           type="button"
                           onClick={() => handleDelete(member)}
                           title="Remove member"
-                          className="p-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-danger border border-csi-border transition"
+                          className="p-2 rounded-lg bg-csi-field hover:bg-csi-bg text-csi-danger border border-csi-border transition"
                         >
                           <Trash2 weight="bold" className="w-4 h-4" />
                         </button>

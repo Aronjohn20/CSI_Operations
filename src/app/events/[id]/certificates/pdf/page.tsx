@@ -708,7 +708,7 @@ export default function CertificatePdfStudioPage() {
 
           {/* Dedicated Template Background Card */}
           <div className="csi-panel studio-controls border p-5 space-y-3.5 shadow-xl">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-csi-ink flex items-center gap-2">
                 <Upload className="w-4 h-4 text-csi-link" />
                 <span>
@@ -732,7 +732,7 @@ export default function CertificatePdfStudioPage() {
                   </button>
                 </div>
               ) : (
-                <span className="text-[11px] font-medium text-csi-warning">
+                <span className="text-xs font-medium whitespace-nowrap text-csi-warning">
                   No template
                 </span>
               )}
@@ -740,14 +740,14 @@ export default function CertificatePdfStudioPage() {
 
             {activeTab === "participation" && participationSlideBg && participationSlideBg === appreciationSlideBg && (
               <p className="text-[11px] text-csi-warning bg-csi-field border border-csi-border rounded-lg p-2.5 leading-relaxed">
-                Notice: Participation is currently borrowing the Appreciation slide image. Click <strong>Clear</strong> or upload a separate Participation slide image/PPTX below.
+                Participation uses the appreciation slide. Select <strong>Clear</strong> or upload a separate participation image or PPTX.
               </p>
             )}
 
             <p className="text-xs text-csi-muted leading-relaxed">
               {activeTab === "appreciation"
-                ? "Upload the slide image or PPTX for Appreciation Certificates. 1st, 2nd, and 3rd place positions and names are dynamically customized for each winner."
-                : "Upload the slide image or PPTX for Participation Certificates. Each participant's name is dynamically stamped."}
+                ? "Upload an image or PPTX. Each appreciation certificate includes the winner's name and place (1st, 2nd, or 3rd)."
+                : "Upload an image or PPTX. Each participation certificate includes the participant's name."}
             </p>
 
             <label className="csi-inset studio-field flex items-center justify-center gap-2 p-3.5 rounded-xl border border-dashed border-csi-border hover:border-csi-shine bg-csi-field text-csi-link text-xs font-bold cursor-pointer transition">
@@ -839,9 +839,9 @@ export default function CertificatePdfStudioPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-csi-muted px-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-csi-muted px-1">
               <span>Names are added automatically at the original aspect ratio.</span>
-              <span>100% Client-Side</span>
+              <span>Generated in your browser</span>
             </div>
           </div>
         </div>

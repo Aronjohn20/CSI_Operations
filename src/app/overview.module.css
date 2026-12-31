@@ -56,6 +56,9 @@
 .activity .heading { font: 700 24px/1.2 Oxanium, sans-serif; }
 .tableHeader { background-color: var(--raised); border-color: var(--line); }
 .activity table { font: 400 14px/1.5 'Exo 2', sans-serif; }
+@media (max-width: 1279px) {
+  .activity :is(th, td) { padding-inline: 10px; }
+}
 .activity tbody { background-color: var(--surface); }
 .activity tbody tr:nth-child(even) { background-color: color-mix(in srgb, var(--surface) 60%, var(--ocean)); }
 .activity tbody tr:is(:hover, :focus-within) { background-color: var(--raised); }

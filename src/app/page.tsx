@@ -192,7 +192,7 @@ export default function Home() {
             Events Hub &amp; Creation
           </h2>
           <p className="text-[19px] text-csi-muted mt-1.5 leading-relaxed">
-            Create events, assign coordinators, and open event containers with 4-in-1 automatic generation.
+            Create events, assign coordinators, and use the 4-in-1 event container to generate documents and forms.
           </p>
         </Link>
 
@@ -210,7 +210,7 @@ export default function Home() {
             Members Database &amp; Workload
           </h2>
           <p className="text-[19px] text-csi-muted mt-1.5 leading-relaxed">
-            Manage 23 members, check availability, and see how many events each has coordinated.
+            Manage {totalMembers} members, check availability, and see how many events each has coordinated.
           </p>
         </Link>
       </div>

@@ -1333,10 +1333,10 @@ export default function EventContainerPage() {
                   onClick={handleGenerateCrispPermission}
                   disabled={isGeneratingPermission}
                   className="csi-control csi-control--lime px-4 py-2 flex items-center gap-2"
-                  title="Generate crisp 2-paragraph summary using Gemini (with local fallback)"
+                  title="Generate a two-paragraph summary with Gemini or the local formatter"
                 >
                   <RefreshCw className={`w-4 h-4 ${isGeneratingPermission ? "animate-spin" : ""}`} />
-                  <span>{isGeneratingPermission ? "Generating..." : "Generate Crisp Letter"}</span>
+                  <span>{isGeneratingPermission ? "Generating..." : "Generate Letter Summary"}</span>
                 </button>
                 <button
                   type="button"
@@ -2127,7 +2127,7 @@ export default function EventContainerPage() {
                       onClick={handleSyncFeedbackFromDrive}
                       disabled={isSyncingFeedbackFromDrive}
                       className="px-5 py-2.5 rounded-xl csi-control csi-control--lime text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
-                      title="Fetch responses from Google Sheet into Certificate Pipeline"
+                      title="Import Google Sheets responses into Certificate Studio"
                     >
                       {isSyncingFeedbackFromDrive ? (
                         <>
@@ -2198,7 +2198,7 @@ export default function EventContainerPage() {
               Certificate Studio
             </h3>
             <p className="text-csi-ink text-[15px]">
-              Multi-select 1st, 2nd, and 3rd place winners, upload custom templates for Appreciation &amp; Participation, customize write-ups, and download the two organized zip folders.
+              Select one or more winners for each place (1st, 2nd, and 3rd). Upload appreciation and participation templates, edit the certificate text, and download both ZIP folders.
             </p>
           </div>
           <Link
@@ -2290,7 +2290,7 @@ export default function EventContainerPage() {
 
           {/* Official Document Sheet Preview (Matches Exact Scanned Format) */}
           <div
-            className="csi-artwork bg-white text-black p-6 sm:p-9 rounded-xl border border-slate-300 shadow-2xl overflow-x-auto"
+            className="csi-artwork attendance-preview bg-white text-black p-6 sm:p-9 rounded-xl border border-slate-300 shadow-2xl overflow-x-auto"
             style={{ fontFamily: "'Calibri', 'Segoe UI', Arial, sans-serif" }}
           >
             {/* Header with Logos */}

@@ -368,10 +368,10 @@ export default function EventsArchivePage() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-csi-muted" />
             <input
               type="text"
-              placeholder="Search archive by title, venue, coordinator name, or description..."
+              placeholder="Title, venue, coordinator or description"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-csi-field border border-csi-border text-sm text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted font-medium"
+              className="w-full pl-11 pr-3 py-2.5 rounded-xl bg-csi-field border border-csi-border text-[14px] sm:text-sm text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted font-medium"
             />
           </div>
 

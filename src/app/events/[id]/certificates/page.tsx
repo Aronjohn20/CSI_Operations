@@ -721,7 +721,7 @@ export default function CertificateStudioPage() {
 
       setStatusNotice({
         type: "success",
-        text: `Downloaded ${count} winner certificate(s) & saved to Supabase Storage! All associates can now access them.`,
+        text: `Downloaded ${count} winner certificate(s). Check Team Cloud Certificates for files shared with associates through Supabase.`,
       });
     } catch (err: any) {
       setStatusNotice({
@@ -815,7 +815,7 @@ export default function CertificateStudioPage() {
 
       setStatusNotice({
         type: "success",
-        text: `Downloaded ${count} participation certificate(s) & saved to Supabase Storage! All associates can now access them.`,
+        text: `Downloaded ${count} participation certificate(s). Check Team Cloud Certificates for files shared with associates through Supabase.`,
       });
     } catch (err: any) {
       setStatusNotice({
@@ -935,7 +935,7 @@ export default function CertificateStudioPage() {
 
       setStatusNotice({
         type: "success",
-        text: `Compiled and saved all certificates directly to Supabase Storage! All associates can now download them from any device.`,
+        text: `Compilation finished. Check Team Cloud Certificates for the files available to associates through Supabase.`,
       });
     } catch (err: any) {
       setStatusNotice({
@@ -963,7 +963,7 @@ export default function CertificateStudioPage() {
         <h2 className="text-xl font-bold text-csi-ink">Event Not Found</h2>
         <Link
           href="/events"
-          className="inline-block px-4 py-2 bg-csi-brand rounded-lg font-bold"
+          className="csi-control inline-block px-4 py-2 bg-csi-brand rounded-lg font-bold"
         >
           Back to Events
         </Link>
@@ -1083,12 +1083,12 @@ export default function CertificateStudioPage() {
             )}
             <div className="text-left">
               <div className="text-base xl:text-lg font-extrabold">
-                {isExportingWinnersZip ? "Generating Winners PPTX..." : "Download Winners Folder (PPTX)"}
+                {isExportingWinnersZip ? "Generating winner certificates..." : "Download Winners Folder (ZIP)"}
               </div>
               <div className="text-xs font-normal">
                 {isExportingWinnersZip
-                  ? "Packaging customized PowerPoint slides into ZIP..."
-                  : <><span className={styles.count}>{totalWinnersCount}</span> Winner(s) (Individual & Master .pptx)</>}
+                  ? "Packaging certificates into a ZIP file..."
+                  : <><span className={styles.count}>{totalWinnersCount}</span> {totalWinnersCount === 1 ? "winner" : "winners"} · One {appreciationPptxFile?.buffer ? "PPTX" : "PDF"} per winner</>}
               </div>
             </div>
           </div>
@@ -1109,12 +1109,12 @@ export default function CertificateStudioPage() {
             )}
             <div className="text-left">
               <div className="text-base xl:text-lg font-extrabold">
-                {isExportingParticipationZip ? "Generating Participation PPTX..." : "Download Participation Folder (PPTX)"}
+                {isExportingParticipationZip ? "Generating participation certificates..." : "Download Participation Folder (ZIP)"}
               </div>
               <div className="text-xs font-normal">
                 {isExportingParticipationZip
-                  ? "Packaging customized PowerPoint slides into ZIP..."
-                  : <><span className={styles.count}>{totalParticipantsCount}</span> Participant(s) (Individual & Master .pptx)</>}
+                  ? "Packaging certificates into a ZIP file..."
+                  : <><span className={styles.count}>{totalParticipantsCount}</span> {totalParticipantsCount === 1 ? "participant" : "participants"} · One {participationPptxFile?.buffer ? "PPTX" : "PDF"} per participant</>}
               </div>
             </div>
           </div>
@@ -1140,7 +1140,7 @@ export default function CertificateStudioPage() {
                 </span>
               </div>
               <p className="text-xs text-csi-muted">
-                Permanently accessible to all associates and coordinators on localhost & Vercel.
+                All associates and coordinators can access saved files on localhost and Vercel.
               </p>
             </div>
           </div>

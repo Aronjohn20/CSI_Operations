@@ -149,12 +149,12 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label className="block text-[18px] font-bold text-csi-ink mb-2">
-                  Event Name <span className="text-csi-danger font-extrabold">*</span>
+                  Event Name <span className="text-csi-accent font-extrabold">*</span>
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. NextGen Web & AI Hackathon"
+                  placeholder="e.g. AI Hackathon"
                   value={eventName}
                   onChange={(e) => setEventName(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus focus:ring-1 focus:ring-csi-focus transition placeholder:text-csi-muted font-medium"
@@ -163,7 +163,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
               <div>
                 <label className="block text-[18px] font-bold text-csi-ink mb-2">
-                  Event Date <span className="text-csi-danger font-extrabold">*</span>
+                  Event Date <span className="text-csi-accent font-extrabold">*</span>
                 </label>
                 <input
                   type="date"
@@ -179,7 +179,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
               {/* Mode is Required */}
               <div>
                 <label className="block text-[18px] font-bold text-csi-ink mb-2">
-                  Mode <span className="text-csi-danger font-extrabold">*</span>
+                  Mode <span className="text-csi-accent font-extrabold">*</span>
                 </label>
                 <div className="grid grid-cols-2 gap-1.5 bg-csi-field p-1.5 rounded-xl border border-csi-border">
                   <button
@@ -211,7 +211,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
               <div>
                 <label className="block text-[18px] font-bold text-csi-ink mb-2">
-                  Venue / Platform <span className="text-csi-danger font-extrabold">*</span>
+                  Venue / Platform <span className="text-csi-accent font-extrabold">*</span>
                 </label>
                 <input
                   type="text"
@@ -288,7 +288,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
               <label className="block text-[18px] font-bold text-csi-ink mb-2">Brief Summary / Info</label>
               <textarea
                 rows={3}
-                placeholder="Give a concise summary of what participants will accomplish in this event..."
+                placeholder="Briefly describe what participants will do."
                 value={briefDescription}
                 onChange={(e) => setBriefDescription(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted resize-none font-medium leading-relaxed"
@@ -360,7 +360,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
             {/* Coordinator Search */}
             <input
               type="text"
-              placeholder="Search coordinator by name, domain, or class..."
+              placeholder="Name, domain or class"
               value={coordSearch}
               onChange={(e) => setCoordSearch(e.target.value)}
               className="w-full px-4 py-3 rounded-xl bg-csi-field border border-csi-border text-[18px] text-csi-ink focus:outline-none focus:border-csi-focus placeholder:text-csi-muted font-medium"
