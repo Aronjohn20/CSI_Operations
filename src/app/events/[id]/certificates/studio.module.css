@@ -29,4 +29,9 @@
 .template label span { overflow-wrap: anywhere; word-break: normal; }
 .template > div:first-child { gap: 8px; flex-wrap: wrap; }
 .roster { font-family: 'Exo 2', sans-serif; }
-.rosterRow { transition: background-color 140ms ease; }
+.rosterRow {
+  border-bottom: 1px solid var(--line);
+  transition: background-color 140ms ease;
+}
+.rosterRow:not(:hover, :has(:checked)) { background: var(--ocean); }
+.rosterRow input { flex-shrink: 0; }

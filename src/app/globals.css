@@ -24,6 +24,7 @@
   --orange: #ff9f43;
   --platinum: #f2f1ed;
   --mist: #b8c9ea;
+  --ice: #dce9ff;
   --line-blue: #3657a5;
   --blue-glass: rgb(105 198 255 / 13%);
   --veil: rgb(5 14 42 / 76%);
@@ -57,7 +58,7 @@
 }
 
 html.light {
-  --background: #dce9ff;
+  --background: var(--ice);
   --surface: #edf4ff;
   --raised: #c7dbff;
   --field: var(--background);

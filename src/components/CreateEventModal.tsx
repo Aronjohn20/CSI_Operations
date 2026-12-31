@@ -113,7 +113,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md overflow-y-auto">
-      <div className="event-form-shell csi-panel border w-full max-w-4xl overflow-hidden max-h-[92dvh] flex flex-col text-csi-ink">
+      <div className="csi-night event-form-shell csi-panel border w-full max-w-4xl overflow-hidden max-h-[92dvh] flex flex-col text-csi-ink">
         {/* Header with Step Indicator */}
         <div className="px-4 py-3 sm:px-7 sm:py-5 border-b border-csi-border flex items-center justify-between">
           <div className="flex items-center min-w-0 gap-2 sm:gap-3.5">
@@ -188,8 +188,8 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                     onClick={() => setMode("Offline")}
                     className={`py-2 text-[18px] font-bold rounded-lg transition ${
                       mode === "Offline"
-                        ? "bg-csi-brand shadow-md"
-                        : "text-csi-muted hover:text-csi-ink"
+                        ? "csi-control csi-control--lime"
+                        : "csi-control bg-csi-surface text-csi-muted hover:text-csi-ink"
                     }`}
                   >
                     Offline
@@ -200,8 +200,8 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                     onClick={() => setMode("Online")}
                     className={`py-2 text-[18px] font-bold rounded-lg transition ${
                       mode === "Online"
-                        ? "bg-csi-brand shadow-md"
-                        : "text-csi-muted hover:text-csi-ink"
+                        ? "csi-control csi-control--lime"
+                        : "csi-control bg-csi-surface text-csi-muted hover:text-csi-ink"
                     }`}
                   >
                     Online
@@ -271,8 +271,8 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                       onClick={() => toggleBranch(branch)}
                       className={`py-2 px-2 rounded-xl border text-[18px] font-bold transition flex items-center justify-center gap-1.5 ${
                         isSelected
-                          ? "bg-csi-brand border-csi-shine text-csi-ink shadow-md"
-                          : "bg-csi-field border-csi-border text-csi-muted hover:border-csi-shine hover:text-csi-ink"
+                          ? "csi-control csi-control--lime"
+                          : "bg-csi-dense border-csi-border text-csi-muted hover:border-csi-shine hover:text-csi-ink"
                       }`}
                     >
                       <span>{branch}</span>
@@ -343,7 +343,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                       setSelectedCoordinators(selectedCoordinators.slice(0, val));
                     }
                   }}
-                  className="w-14 px-2 py-1 rounded-lg bg-csi-field border border-csi-border text-[18px] text-csi-ink text-center font-bold focus:outline-none"
+                  className="w-14 px-2 py-1 rounded-lg bg-csi-field focus:border-csi-focus border border-csi-border text-[18px] text-csi-ink text-center font-bold focus:outline-none"
                 />
                 <span
                   className={`text-sm px-2 py-1 rounded-lg font-bold ${
@@ -379,8 +379,8 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                     onClick={() => toggleCoordinator(member.name)}
                     className={`coordinator-option p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-start justify-between ${
                       isSelected
-                        ? "bg-csi-field border-csi-shine text-csi-ink shadow-lg"
-                        : "bg-csi-field border-csi-border hover:border-csi-shine text-csi-ink hover:bg-csi-raised"
+                        ? "bg-csi-raised border-csi-focus text-csi-ink"
+                        : "bg-csi-surface border-csi-border hover:border-csi-shine text-csi-ink hover:bg-csi-raised"
                     }`}
                   >
                     <div className="space-y-1 min-w-0 break-words flex-1 pr-2">
@@ -406,7 +406,7 @@ export default function CreateEventModal({ isOpen, onClose, onEventCreated }: Cr
                     <div
                       className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 border ${
                         isSelected
-                          ? "bg-csi-brand border-csi-shine"
+                          ? "state-active"
                           : "border-csi-border text-transparent"
                       }`}
                     >

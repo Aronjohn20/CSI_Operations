@@ -12,6 +12,7 @@ import {
   MapPin,
   Users,
   FileText,
+  FilePlus2,
   CheckCircle,
   Copy,
   QrCode,
@@ -1488,7 +1489,7 @@ export default function EventContainerPage() {
                   <button
                     type="button"
                     onClick={() => setShowRegPreview(!showRegPreview)}
-                    className={`csi-control px-3 py-1 flex items-center gap-1.5 ${showRegPreview ? "csi-control--lime" : "bg-csi-field text-csi-link hover:bg-csi-raised"}`}
+                    className={`csi-control px-3 py-1 flex items-center gap-1.5 ${showRegPreview ? "csi-control--lime" : "bg-csi-brand"}`}
                   >
                     {showRegPreview ? <EyeOff className="w-3.5 h-3.5 text-csi-link" /> : <Eye className="w-3.5 h-3.5 text-csi-link" />}
                     <span>{showRegPreview ? "Hide Preview" : "Show Preview"}</span>
@@ -1595,14 +1596,14 @@ export default function EventContainerPage() {
                           <button
                             type="button"
                             onClick={handleSaveCustomBitly}
-                            className="px-2.5 py-1 bg-csi-brand hover:bg-csi-raised rounded text-xs font-semibold"
+                            className="px-2.5 py-1 csi-control csi-control--lime rounded text-xs font-semibold"
                           >
                             Save
                           </button>
                           <button
                             type="button"
                             onClick={() => setIsEditingBitly(false)}
-                            className="px-2.5 py-1 bg-csi-glass text-csi-muted rounded text-xs"
+                            className="px-2.5 py-1 bg-csi-dense text-csi-muted rounded text-xs"
                           >
                             Cancel
                           </button>
@@ -1764,6 +1765,7 @@ export default function EventContainerPage() {
                       </>
                     ) : (
                       <>
+                        <FilePlus2 className="w-5 h-5 shrink-0" aria-hidden="true" />
                         <span>Create Form in Drive</span>
                       </>
                     )}
@@ -1774,7 +1776,7 @@ export default function EventContainerPage() {
                     <button
                       onClick={handleSyncFinalRosterFromDrive}
                       disabled={isSyncingFromDrive}
-                      className="px-5 py-2.5 rounded-xl bg-csi-brand text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xl csi-control csi-control--lime text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
                       title="Fetch final responses from Google Sheet into Attendance Sheet"
                     >
                       {isSyncingFromDrive ? (
@@ -1812,7 +1814,7 @@ export default function EventContainerPage() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => copyToClipboard(event.google_form_url || mockRegUrl, "regUrl")}
-                  className="text-[16px] text-csi-link hover:text-csi-ink font-bold underline"
+                  className="text-[16px] text-csi-accent hover:text-csi-ink font-bold underline underline-offset-4"
                 >
                   {copiedSection === "regUrl" ? "Copied Form Link!" : "Copy Public Link"}
                 </button>
@@ -1821,7 +1823,7 @@ export default function EventContainerPage() {
                     <span className="text-csi-muted">•</span>
                     <button
                       onClick={() => copyToClipboard(effectiveBitlyUrl, "bitlyUrlBottom")}
-                      className="text-[16px] text-csi-link hover:text-csi-ink font-bold underline"
+                      className="text-[16px] text-csi-accent hover:text-csi-ink font-bold underline underline-offset-4"
                     >
                       {copiedSection === "bitlyUrlBottom" ? "Copied Bitly!" : "Copy Bitly Link"}
                     </button>
@@ -1832,7 +1834,7 @@ export default function EventContainerPage() {
           </div>
 
           {/* Feedback Form & QR Code */}
-          <div className="csi-night text-csi-ink csi-panel registration-surface response-module border p-4 sm:p-6 space-y-4">
+          <div className="csi-night text-csi-ink csi-panel registration-surface feedback-surface response-module border p-4 sm:p-6 space-y-4">
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                 <span className={`${styles.sectionTitle} text-lg font-bold text-csi-ink tracking-wide flex items-center gap-2`}>
@@ -1843,7 +1845,7 @@ export default function EventContainerPage() {
                   <button
                     type="button"
                     onClick={() => setShowFeedbackPreview(!showFeedbackPreview)}
-                    className={`csi-control px-3 py-1 flex items-center gap-1.5 ${showFeedbackPreview ? "csi-control--lime" : "bg-csi-field text-csi-link hover:bg-csi-raised"}`}
+                    className={`csi-control px-3 py-1 flex items-center gap-1.5 ${showFeedbackPreview ? "csi-control--lime" : "bg-csi-brand"}`}
                   >
                     {showFeedbackPreview ? <EyeOff className="w-3.5 h-3.5 text-csi-link" /> : <Eye className="w-3.5 h-3.5 text-csi-link" />}
                     <span>{showFeedbackPreview ? "Hide Preview" : "Show Preview"}</span>
@@ -1925,7 +1927,7 @@ export default function EventContainerPage() {
               )}
 
               {/* Projector Display Ready QR Code with Direct Download */}
-              <div className="bg-csi-field p-6 rounded-xl border border-csi-border mb-4">
+              <div className="csi-inset bg-csi-field p-4 sm:p-6 rounded-xl border border-csi-border mb-4">
                 <div className="flex flex-col sm:flex-row items-center gap-6">
                   <div className="form-qr-frame w-32 h-32 bg-white p-2.5 rounded-xl flex items-center justify-center shrink-0 shadow-xl border border-csi-border">
                     {qrDataUrl ? (
@@ -1960,7 +1962,7 @@ export default function EventContainerPage() {
                         onClick={() =>
                           copyToClipboard(event.feedback_google_form_url || mockFeedbackUrl, "feedUrl")
                         }
-                        className="px-3.5 py-2 rounded-xl bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[15px] font-bold inline-flex items-center gap-2 transition"
+                        className="px-3.5 py-2 rounded-xl csi-control bg-csi-dense hover:bg-csi-heading text-csi-ink border border-csi-border text-[15px] font-bold inline-flex items-center gap-2 transition"
                       >
                         <Copy className="w-4 h-4" />
                         <span>{copiedSection === "feedUrl" ? "Copied URL!" : "Copy URL"}</span>
@@ -2113,6 +2115,7 @@ export default function EventContainerPage() {
                       </>
                     ) : (
                       <>
+                        <FilePlus2 className="w-5 h-5 shrink-0" aria-hidden="true" />
                         <span>Create Feedback Form in Drive</span>
                       </>
                     )}
@@ -2123,7 +2126,7 @@ export default function EventContainerPage() {
                     <button
                       onClick={handleSyncFeedbackFromDrive}
                       disabled={isSyncingFeedbackFromDrive}
-                      className="px-5 py-2.5 rounded-xl bg-csi-brand text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xl csi-control csi-control--lime text-[16px] font-extrabold flex items-center gap-2 transition shadow-lg disabled:opacity-50"
                       title="Fetch responses from Google Sheet into Certificate Pipeline"
                     >
                       {isSyncingFeedbackFromDrive ? (
@@ -2170,7 +2173,7 @@ export default function EventContainerPage() {
                 onClick={() =>
                   copyToClipboard(event.feedback_google_form_url || mockFeedbackUrl, "feedUrl")
                 }
-                className="text-[16px] text-csi-link hover:text-csi-ink font-bold underline"
+                className="text-[16px] text-csi-accent hover:text-csi-ink font-bold underline underline-offset-4"
               >
                 {copiedSection === "feedUrl" ? "Copied URL!" : "Copy Public Link"}
               </button>
@@ -2178,10 +2181,10 @@ export default function EventContainerPage() {
           </div>
 
         {/* Phase 5: Certificate Generation Studio Banner */}
-        <div className="csi-night text-csi-ink csi-panel bg-csi-surface rounded-2xl border border-csi-border p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="csi-night text-csi-ink csi-panel certificate-entry border p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs px-3 py-1 rounded-full bg-csi-field text-csi-accent font-bold border border-csi-border">
+              <span className="text-xs px-3 py-1 rounded-md state-active font-bold border">
                 Phase 5 • Attendees &amp; Winners
               </span>
               {event.feedback_attendees && event.feedback_attendees.length > 0 && (
@@ -2194,7 +2197,7 @@ export default function EventContainerPage() {
               <Trophy className="w-6 h-6 text-csi-accent" />
               Certificate Studio
             </h3>
-            <p className="text-csi-muted text-[15px]">
+            <p className="text-csi-ink text-[15px]">
               Multi-select 1st, 2nd, and 3rd place winners, upload custom templates for Appreciation &amp; Participation, customize write-ups, and download the two organized zip folders.
             </p>
           </div>
@@ -2565,7 +2568,7 @@ export default function EventContainerPage() {
                     <button
                       type="submit"
                       disabled={isSyncing || !sheetInput.trim()}
-                      className="px-4 py-1.5 rounded-lg csi-control csi-control--lime disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
+                      className="px-4 py-1.5 rounded-lg csi-control bg-csi-brand disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
                     >
                       {isSyncing ? "Mapping..." : "Sync Attendees"}
                     </button>
@@ -2759,7 +2762,7 @@ export default function EventContainerPage() {
                     <button
                       type="submit"
                       disabled={isFeedbackSyncing || !feedbackSheetInput.trim()}
-                      className="px-4 py-1.5 rounded-lg csi-control csi-control--lime disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
+                      className="px-4 py-1.5 rounded-lg csi-control bg-csi-brand disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
                     >
                       {isFeedbackSyncing ? "Mapping..." : "Sync Responses"}
                     </button>

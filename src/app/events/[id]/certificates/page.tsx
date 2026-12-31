@@ -998,7 +998,7 @@ export default function CertificateStudioPage() {
         <div className={`${styles.toolbar} flex items-center gap-3 flex-wrap`}>
           <Link
             href={`/events/${event.id}`}
-            className="csi-control csi-night bg-csi-surface text-csi-ink px-4 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition border border-csi-shine"
+            className="csi-control bg-csi-brand px-4 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition border border-csi-shine"
             title="Coordinator certificates (admin)"
           >
             <ShieldCheckIcon weight="duotone" size={18} className="text-csi-link" />
@@ -1591,7 +1591,7 @@ export default function CertificateStudioPage() {
                   type="button"
                   onClick={handleImportGoogleSheetUrl}
                   disabled={isImporting || !importSheetUrl.trim()}
-                  className="w-full py-2.5 rounded-xl csi-control csi-control--lime text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
+                  className="w-full py-2.5 rounded-xl csi-control bg-csi-brand text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isImporting ? "animate-spin" : ""}`} />
                   <span>{isImporting ? "Connecting Sheet..." : "Connect & Fetch Responses"}</span>
@@ -1616,7 +1616,7 @@ export default function CertificateStudioPage() {
                   type="button"
                   onClick={handleImportPastedData}
                   disabled={!importPastedText.trim()}
-                  className="w-full py-2.5 rounded-xl csi-control csi-control--lime text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
+                  className="w-full py-2.5 rounded-xl csi-control bg-csi-brand text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
                 >
                   <Clipboard className="w-3.5 h-3.5" />
                   <span>Parse &amp; Import Participants</span>

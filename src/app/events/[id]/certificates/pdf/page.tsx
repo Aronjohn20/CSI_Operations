@@ -616,7 +616,7 @@ export default function CertificatePdfStudioPage() {
   const totalParticipantsCount = attendees.length - totalWinnersCount;
 
   return (
-    <div className="pdf-workbench min-h-screen bg-csi-bg text-csi-ink p-4 sm:p-8 space-y-6 max-w-7xl mx-auto">
+    <div className="event-workspace pdf-workbench min-h-screen bg-csi-bg text-csi-ink space-y-6 max-w-7xl mx-auto">
       {/* Preload Google Cursive Calligraphy Fonts */}
       <link
         rel="stylesheet"
@@ -645,7 +645,7 @@ export default function CertificatePdfStudioPage() {
           <button
             onClick={handleDownloadMasterPdf}
             disabled={isExportingMasterPdf || targetAttendees.length === 0}
-            className="csi-control studio-export px-4 py-2.5 rounded-xl bg-csi-brand text-xs font-bold flex items-center gap-2 transition shadow-lg disabled:opacity-40"
+            className="csi-control studio-export px-4 py-2.5 rounded-xl csi-control--lime text-xs font-bold flex items-center gap-2 transition shadow-lg disabled:opacity-40"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isExportingMasterPdf ? "animate-spin" : ""}`} />
             <span>{isExportingMasterPdf ? "Compiling PDF..." : "Download Combined PDF"}</span>
@@ -677,22 +677,18 @@ export default function CertificatePdfStudioPage() {
       )}
 
       {/* Main Grid: Controls + Live Canvas */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="csi-night text-csi-ink grid grid-cols-1 lg:grid-cols-[minmax(300px,1fr)_2fr] gap-6">
         {/* Left Column: Template Background & Export Cards */}
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           {/* Category Toggle */}
-          <div className="csi-inset studio-controls p-1.5 rounded-2xl border border-csi-border grid grid-cols-2 gap-2 text-xs font-bold">
+          <div className="csi-segments p-1.5 grid grid-cols-2 gap-2 text-xs font-bold">
             <button
               aria-pressed={activeTab === "appreciation"}
               onClick={() => {
                 setActiveTab("appreciation");
                 setPreviewAttendeeIndex(0);
               }}
-              className={`py-2 px-3 rounded-xl flex items-center justify-center gap-2 transition ${
-                activeTab === "appreciation"
-                  ? "bg-csi-brand shadow-lg"
-                  : "text-csi-muted hover:text-csi-ink"
-              }`}
+              className="csi-control py-2 px-1 flex items-center justify-center gap-1.5"
             >
               <Trophy className="w-4 h-4" />
               <span>Winners ({totalWinnersCount})</span>
@@ -703,11 +699,7 @@ export default function CertificatePdfStudioPage() {
                 setActiveTab("participation");
                 setPreviewAttendeeIndex(0);
               }}
-              className={`py-2 px-3 rounded-xl flex items-center justify-center gap-2 transition ${
-                activeTab === "participation"
-                  ? "bg-csi-brand shadow-lg"
-                  : "text-csi-muted hover:text-csi-ink"
-              }`}
+              className="csi-control py-2 px-1 flex items-center justify-center gap-1.5"
             >
               <Award className="w-4 h-4" />
               <span>Participants ({totalParticipantsCount})</span>
@@ -789,11 +781,7 @@ export default function CertificatePdfStudioPage() {
                 (activeTab === "appreciation" ? isExportingWinners : isExportingParticipation) ||
                 targetAttendees.length === 0
               }
-              className={`csi-control studio-export w-full py-3 rounded-xl font-extrabold text-xs flex items-center justify-center gap-2 transition shadow-lg ${
-                activeTab === "appreciation"
-                  ? "csi-control--lime"
-                  : "bg-csi-brand"
-              } disabled:opacity-40 disabled:cursor-not-allowed`}
+              className="csi-control csi-control--lime studio-export w-full py-3 flex items-center justify-center gap-2"
             >
               <RefreshCw
                 className={`w-4 h-4 ${
@@ -812,9 +800,9 @@ export default function CertificatePdfStudioPage() {
         </div>
 
         {/* Right Column (2 spans): Interactive Live Stamped Preview */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="csi-panel studio-controls border p-5 space-y-3 shadow-xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-csi-border pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-csi-border pb-3">
               <div className="flex items-center gap-2">
                 <Eye className="w-4 h-4 text-csi-link" />
                 <h3 className="text-sm font-bold text-csi-ink">Live Stamped Preview</h3>
@@ -822,7 +810,7 @@ export default function CertificatePdfStudioPage() {
 
               {/* Select Attendee to Preview */}
               {targetAttendees.length > 0 && (
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
                   <span className="studio-label text-xs text-csi-muted">Previewing:</span>
                   <select
                     value={previewAttendeeIndex}
