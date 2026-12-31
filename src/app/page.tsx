@@ -54,7 +54,7 @@ export default function Home() {
       label: "TOTAL EVENTS",
       value: totalEvents,
       sub: "Active term calendar",
-      material: styles.surface,
+      material: styles.royal,
       icon: Calendar,
     },
     {
@@ -84,15 +84,15 @@ export default function Home() {
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
             <div
               key={card.label}
-              className={`csi-panel ${styles.widget} ${card.material} p-6`}
+              className={`csi-panel ${styles.widget} ${card.material} p-5 lg:p-3 xl:p-5`}
             >
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center justify-between gap-1 mb-3">
                 <span className="text-xs font-bold uppercase tracking-wider">
                   {card.label}
                 </span>
@@ -106,15 +106,15 @@ export default function Home() {
       </div>
 
       {/* Recent Activity Table */}
-      <div className={`csi-panel ${styles.activity} overflow-hidden`}>
+      <div className={`csi-night csi-panel text-csi-ink ${styles.activity} overflow-hidden`}>
         <div className={`${styles.tableHeader} px-4 sm:px-7 py-5 border-b flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between`}>
           <div>
             <h2 className={styles.heading}>Recent Events Activity</h2>
-            <p className="text-sm text-csi-muted">Summary of latest CSI events and assigned coordinators</p>
+            <p className="text-sm text-csi-muted">Latest CSI events and their coordinators</p>
           </div>
           <Link
             href="/events"
-            className="text-base text-csi-link hover:text-csi-ink underline font-bold flex items-center gap-1.5"
+            className="text-base text-csi-accent hover:underline underline-offset-4 font-bold flex items-center gap-1.5 shrink-0"
           >
             <span>Go to Events Manager</span>
             <ArrowRight className="w-4 h-4" />
@@ -123,7 +123,7 @@ export default function Home() {
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className={`${styles.tableHeader} border-b font-bold`}>
+              <tr className="bg-csi-field border-b border-csi-border font-bold">
                 <th className="py-4 px-6">EVENT NAME</th>
                 <th className="py-4 px-6">DATE</th>
                 <th className="py-4 px-6">STATUS</th>
@@ -141,7 +141,7 @@ export default function Home() {
                 const statusInfo = statusMap[event.status] || { text: event.status, cls: "state-closed" };
 
                 return (
-                  <tr key={event.id} className="hover:bg-csi-raised transition">
+                  <tr key={event.id} className="transition-colors">
                     <td className={`${styles.eventName} py-4 px-6`}>
                       {event.event_name}
                     </td>
@@ -192,7 +192,7 @@ export default function Home() {
             Events Hub &amp; Creation
           </h2>
           <p className="text-[19px] text-csi-muted mt-1.5 leading-relaxed">
-            Create new events, allocate coordinators, and launch 4-in-1 auto-generation containers.
+            Create events, assign coordinators, and open event containers with 4-in-1 automatic generation.
           </p>
         </Link>
 
@@ -210,7 +210,7 @@ export default function Home() {
             Members Database &amp; Workload
           </h2>
           <p className="text-[19px] text-csi-muted mt-1.5 leading-relaxed">
-            Manage 23 members, track availability, and inspect coordination counts.
+            Manage 23 members, check availability, and see how many events each has coordinated.
           </p>
         </Link>
       </div>

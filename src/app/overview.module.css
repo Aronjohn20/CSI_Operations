@@ -4,25 +4,33 @@
     0 4px 0 var(--lower-edge), 0 9px 15px var(--ambient);
   --relief: 0 1px 0 var(--number-rim), 0 2px 0 var(--lower-edge);
   min-width: 0;
+  container-type: inline-size;
   border: 1px solid var(--lower-edge);
   border-top-color: var(--highlight);
   color: var(--ink);
 }
 
-.blue {
-  --top-face: var(--royal);
-  --base-face: var(--electric);
+.blue, .royal {
   --highlight: var(--blue-highlight);
   --lower-edge: var(--blue-edge);
   --ink: var(--platinum);
   --number-rim: var(--mist);
 }
-.surface, .online {
-  --top-face: var(--raised);
-  --base-face: var(--surface);
-  --lower-edge: var(--edge);
-  --ink: var(--foreground);
-  --number-rim: var(--line);
+.blue {
+  --top-face: var(--royal);
+  --base-face: var(--electric);
+}
+.royal {
+  --top-face: color-mix(in srgb, var(--blue-highlight) 22%, var(--royal));
+  --base-face: var(--royal);
+}
+.online {
+  --top-face: var(--graphite-raised);
+  --base-face: var(--graphite);
+  --lower-edge: var(--midnight);
+  --highlight: var(--line-blue);
+  --ink: var(--platinum);
+  --number-rim: var(--graphite-raised);
 }
 .lime {
   --top-face: var(--lime-highlight);
@@ -32,26 +40,33 @@
   --ink: var(--midnight);
   --number-rim: var(--lime-highlight);
 }
-.online .value, .online svg { color: var(--positive); }
-.widget .value[class] { font-size: clamp(50px, 4vw, 56px); }
+.online .value, .online svg { color: var(--mint); }
+.widget .value[class] { font-size: clamp(38px, 36cqi, 56px); }
+@container (max-width: 215px) {
+  .widget > div { min-height: 2.25rem; }
+  .widget > div span { font-size: 12px; letter-spacing: .02em; }
+  .widget > p:last-child { font-size: 14px; }
+}
 
 .activity {
-  --face: linear-gradient(var(--dense-head), var(--dense));
   --surface-shadow: inset 0 1px 0 var(--rim), 0 3px 0 var(--edge), 0 7px 14px var(--ambient);
   border: 1px solid var(--line);
 }
 
 .activity .heading { font: 700 24px/1.2 Oxanium, sans-serif; }
-.tableHeader { background-color: var(--dense-head); border-color: var(--line); }
+.tableHeader { background-color: var(--raised); border-color: var(--line); }
 .activity table { font: 400 14px/1.5 'Exo 2', sans-serif; }
-.activity tbody { background-color: var(--dense); }
+.activity tbody { background-color: var(--surface); }
+.activity tbody tr:nth-child(even) { background-color: color-mix(in srgb, var(--surface) 60%, var(--ocean)); }
+.activity tbody tr:is(:hover, :focus-within) { background-color: var(--raised); }
 .eventName { font: 600 14px/1.5 'Chakra Petch', sans-serif; }
 .badge {
   border-radius: 6px;
   box-shadow: inset 0 1px 0 var(--rim), 0 2px 0 var(--edge);
 }
 .action {
-  --control-shadow: inset 1px 1px 0 var(--rim), 0 2px 0 var(--edge);
-  border: 1px solid var(--line);
-  background: var(--surface);
+  --edge: var(--blue-edge);
+  --control-shadow: inset 0 1px 0 var(--blue-highlight), 0 3px 0 var(--edge), 0 5px 8px var(--ambient);
+  background: var(--royal);
+  color: var(--platinum);
 }
