@@ -29,11 +29,11 @@ export default function Navbar() {
   ];
 
   return (
-    <aside className="grid grid-cols-[1fr_auto_auto] items-center border-b bg-csi-sidebar border-csi-border lg:fixed lg:top-0 lg:left-0 lg:z-50 lg:flex lg:h-screen lg:w-60 lg:flex-col lg:items-stretch lg:overflow-y-auto lg:border-b-0 lg:border-r transition-colors duration-200">
+    <aside className="grid grid-cols-[1fr_auto_auto] items-center border-b bg-csi-sidebar border-csi-border lg:fixed lg:top-0 lg:left-0 lg:z-50 lg:flex lg:h-screen lg:w-[var(--sidebar-width)] lg:flex-col lg:items-stretch lg:overflow-y-auto lg:border-b-0 lg:border-r transition-colors duration-200">
       {/* Brand */}
-      <div className="px-4 py-2 lg:px-5 lg:py-6 lg:border-b border-csi-border">
+      <div className="px-4 py-2 lg:py-6 lg:border-b border-csi-border">
         <div className="flex items-center space-x-3">
-          <div className="csi-module w-10 h-10 rounded-xl bg-csi-brand flex items-center justify-center font-extrabold text-base shadow-lg">
+          <div className="csi-module w-10 h-10 shrink-0 bg-csi-brand flex items-center justify-center font-extrabold text-base">
             CSI
           </div>
           <div>
@@ -57,8 +57,8 @@ export default function Navbar() {
               aria-current={isActive ? "location" : undefined}
               className={`flex min-h-11 items-center justify-center gap-1 px-1 py-2 rounded-xl text-sm lg:justify-start lg:gap-3 lg:px-3.5 lg:py-3 lg:text-[18px] font-bold transition-all ${
                 isActive
-                  ? "bg-csi-brand shadow-lg"
-                  : "text-csi-muted hover:bg-csi-raised hover:text-csi-ink"
+                  ? "csi-control csi-control--lime"
+                  : "text-csi-muted hover:bg-csi-surface hover:text-csi-ink"
               }`}
             >
               <motion.span className="inline-flex" animate={{ y: isActive && !reduceMotion ? -1 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.15 }}>
@@ -88,7 +88,7 @@ export default function Navbar() {
               {theme === "light" ? "Light Mode" : "Dark Mode"}
             </span>
           </div>
-          <span className="hidden lg:inline text-xs text-csi-link">
+          <span className="theme-switch-label hidden lg:inline rounded-md px-2 py-0.5 text-xs">
             Switch
           </span>
         </button>
@@ -100,7 +100,7 @@ export default function Navbar() {
           onClick={handleLogout}
           aria-label="Sign out"
           type="button"
-          className="min-h-11 min-w-11 lg:w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-csi-field hover:bg-csi-raised text-csi-danger border border-csi-border text-xs font-bold transition"
+          className="min-h-11 min-w-11 lg:w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-csi-field hover:bg-csi-bg text-csi-danger border border-csi-border text-xs font-bold transition"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span className="hidden lg:inline">Sign Out</span>

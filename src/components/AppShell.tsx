@@ -14,7 +14,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex w-full min-w-0 flex-col lg:contents">
       <Navbar />
-      <main className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:ml-60 lg:px-8 lg:py-8 transition-colors duration-200">
+      <main className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:ml-[var(--sidebar-width)] lg:px-8 lg:py-8 transition-colors duration-200">
         {children}
       </main>
     </div>

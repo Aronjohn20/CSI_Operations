@@ -7,6 +7,14 @@
 }
 .csi-ui { font: 400 15px/1.55 'Exo 2', sans-serif; }
 .csi-ui aside { color: var(--foreground); }
+.csi-ui aside .bg-csi-brand { background: var(--royal); }
+.csi-ui aside nav a[aria-current] { background: var(--lime); }
+.theme-switch-label {
+  background: var(--lime);
+  color: var(--midnight);
+  box-shadow: inset 0 1px 0 var(--lime-highlight), 0 2px 0 var(--lime-edge);
+}
+button:disabled .theme-switch-label { background: transparent; box-shadow: none; }
 
 .csi-ui :is(h1, h2, h3):not(:where(.csi-artwork *)) {
   font-family: Oxanium, sans-serif;

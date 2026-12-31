@@ -4,6 +4,7 @@
 
 /* Base palette. Theme values describe the purpose of a surface or text. */
 :root {
+  --sidebar-width: 248px;
   --electric: #2419f5;
   --royal: #2454f5;
   --ocean: #142c73;
