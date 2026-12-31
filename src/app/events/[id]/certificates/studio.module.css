@@ -8,22 +8,16 @@
   border: 1px solid var(--line);
   color: var(--link);
 }
-.winners { --accent-color: var(--lime); --trim: var(--lime-edge); }
-.ice { --accent-color: var(--sky); --trim: var(--blue-highlight); }
+.winners { --trim: var(--lime-edge); }
+.ice { --trim: var(--blue-highlight); }
 :global(.csi-ui) button.download {
-  --edge: var(--blue-edge);
-  --control-shadow: inset 1px 1px 0 var(--rim), 0 4px 0 var(--edge), 0 8px 14px var(--ambient);
-  border: 1px solid var(--line-blue);
-  border-top-color: var(--accent-color);
+  min-width: 0;
   border-radius: 10px;
-  background: linear-gradient(145deg, var(--blue-raised), var(--ocean));
-  color: var(--platinum);
+  overflow-wrap: anywhere;
 }
-.download :global(.text-csi-accent), .download :global(.text-csi-link) { color: var(--platinum); }
-.awardIcon { flex: none; color: var(--accent-color); filter: drop-shadow(0 2px 1px var(--ambient)); }
-.count { font: 700 22px/1 Rajdhani, sans-serif; color: var(--accent-color); font-variant-numeric: tabular-nums; }
-.cloud, .template { border-color: var(--line); }
-.recessedBox, .segments {
+.awardIcon { flex: none; filter: drop-shadow(0 2px 1px var(--ambient)); }
+.count { font: 700 22px/1 Rajdhani, sans-serif; font-variant-numeric: tabular-nums; }
+.recessedBox {
   background: var(--field);
   border-color: var(--line);
 }
@@ -32,12 +26,7 @@
   min-width: 0;
   border-top-color: var(--trim);
 }
+.template label span { overflow-wrap: anywhere; word-break: normal; }
 .template > div:first-child { gap: 8px; flex-wrap: wrap; }
 .roster { font-family: 'Exo 2', sans-serif; }
 .rosterRow { transition: background-color 140ms ease; }
-.segments {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: var(--inset-shadow);
-}
-.segments button[aria-pressed=false] { background: var(--blue-glass); }

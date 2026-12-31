@@ -136,7 +136,7 @@ export default function EventsArchivePage() {
   }, [events]);
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto pb-16">
+    <div className="event-workspace space-y-8 max-w-7xl mx-auto pb-16">
       {/* Header with Title and Create Action */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-csi-border pb-6">
         <div>
@@ -144,13 +144,13 @@ export default function EventsArchivePage() {
             Events Manager
           </h1>
           <p className="text-csi-muted text-[16px] mt-1.5 max-w-3xl">
-            Manage upcoming events and browse past competitions, workshops, and flagship events hosted by CSI SB RSET.
+            Manage upcoming events and explore CSI SB RSET&apos;s past competitions, workshops, and flagship events.
           </p>
         </div>
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="csi-control csi-control--lime font-extrabold px-5 py-3 rounded-xl text-[16px] transition shadow-lg flex items-center gap-2 self-start md:self-auto shrink-0 border border-csi-shine"
+          className="csi-control csi-control--lime px-5 py-3 flex items-center gap-2 self-start md:self-auto shrink-0"
         >
           <Plus className="w-5 h-5" />
           <span>Create New Event</span>
@@ -158,47 +158,47 @@ export default function EventsArchivePage() {
       </div>
 
       {/* KPI Summary Metrics Banner */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className={`csi-panel ${styles.metric} bg-csi-surface border border-csi-border p-5 flex items-center gap-4`}>
-          <div className="w-12 h-12 rounded-xl bg-csi-glass border border-csi-border flex items-center justify-center text-csi-link shrink-0">
+      <div className="csi-night text-csi-ink grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className={`csi-panel ${styles.metric} ${styles.total} border border-csi-border p-4 xl:p-5 flex items-center gap-3`}>
+          <div className="w-12 h-12 rounded-xl bg-csi-glass flex items-center justify-center shrink-0">
             <Trophy weight="duotone" className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-xs font-bold text-csi-muted uppercase tracking-wider block">
+            <span className="text-xs font-bold uppercase tracking-wide block">
               Total Events Hosted
             </span>
-            <span className="csi-stat text-2xl font-black text-csi-ink font-mono">{metrics.totalEvents}</span>
+            <span className="csi-stat">{metrics.totalEvents}</span>
           </div>
         </div>
 
-        <div className={`csi-panel ${styles.metric} bg-csi-surface border border-csi-border p-5 flex items-center gap-4`}>
-          <div className="w-12 h-12 rounded-xl bg-csi-glass border border-csi-border flex items-center justify-center text-csi-link shrink-0">
+        <div className={`csi-panel ${styles.metric} ${styles.active} border border-csi-border p-4 xl:p-5 flex items-center gap-3`}>
+          <div className="w-12 h-12 rounded-xl bg-csi-glass flex items-center justify-center shrink-0">
             <Clock weight="duotone" className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-xs font-bold text-csi-muted uppercase tracking-wider block">
+            <span className="text-xs font-bold uppercase tracking-wide block">
               Active / Upcoming
             </span>
-            <span className="csi-stat text-2xl font-black text-csi-link font-mono">{metrics.activeEvents}</span>
+            <span className="csi-stat">{metrics.activeEvents}</span>
           </div>
         </div>
 
-        <div className={`csi-panel ${styles.metric} bg-csi-surface border border-csi-border p-5 flex items-center gap-4`}>
+        <div className={`csi-panel ${styles.metric} bg-csi-surface border border-csi-border p-4 xl:p-5 flex items-center gap-3`}>
           <div className="w-12 h-12 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-positive shrink-0">
             <CheckCircle2 weight="duotone" className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-xs font-bold text-csi-muted uppercase tracking-wider block">
+            <span className="text-xs font-bold uppercase tracking-wide block">
               Completed Events
             </span>
-            <span className="csi-stat text-2xl font-black text-csi-positive font-mono">{metrics.completedEvents}</span>
+            <span className="csi-stat text-csi-positive">{metrics.completedEvents}</span>
           </div>
         </div>
       </div>
 
       {/* FEATURED ACTIVE OR LATEST EVENT HIGHLIGHT CONTAINER */}
       {activeOrUpcomingEvent && (
-        <div className={`csi-panel ${styles.spotlight} border p-6 space-y-4`}>
+        <div className={`csi-night csi-panel ${styles.spotlight} border p-6 space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-csi-border pb-3">
             <div className="flex items-center gap-2.5">
               <span
@@ -290,7 +290,7 @@ export default function EventsArchivePage() {
                 </Link>
                 <Link
                   href={`/events/${activeOrUpcomingEvent.id}/certificates`}
-                  className={`csi-control ${styles.certificates} py-2 px-3 flex items-center gap-1`}
+                  className="csi-control bg-csi-brand py-2 px-3 flex items-center gap-1"
                   title="Certificate Studio"
                 >
                   <Award weight="duotone" className="w-3.5 h-3.5" />
@@ -303,21 +303,17 @@ export default function EventsArchivePage() {
       )}
 
       {/* Control Bar: Status Tabs, Search, Filters, View Toggle */}
-      <div className="space-y-4">
+      <div className="csi-night space-y-4">
         {/* Archive Status Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-csi-border pb-3">
-          <div className={`${styles.segments} flex flex-wrap items-center gap-2 p-1.5`}>
+          <div className="csi-segments flex flex-wrap items-center gap-2 p-1.5">
             <button
               aria-pressed={activeTab === "all"}
               onClick={() => setActiveTab("all")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
-                activeTab === "all"
-                  ? "bg-csi-brand shadow-md"
-                  : "text-csi-muted hover:text-csi-ink"
-              }`}
+              className="csi-control px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2"
             >
               <span>All Events</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-csi-glass text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-csi-surface text-csi-ink text-xs">
                 {events.length}
               </span>
             </button>
@@ -325,14 +321,10 @@ export default function EventsArchivePage() {
             <button
               aria-pressed={activeTab === "active"}
               onClick={() => setActiveTab("active")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
-                activeTab === "active"
-                  ? "bg-csi-brand shadow-md"
-                  : "text-csi-muted hover:text-csi-ink"
-              }`}
+              className="csi-control px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2"
             >
               <span>Active &amp; Planned</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-csi-glass text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-csi-surface text-csi-ink text-xs">
                 {metrics.activeEvents}
               </span>
             </button>
@@ -340,29 +332,21 @@ export default function EventsArchivePage() {
             <button
               aria-pressed={activeTab === "completed"}
               onClick={() => setActiveTab("completed")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
-                activeTab === "completed"
-                  ? "bg-csi-brand shadow-md"
-                  : "text-csi-muted hover:text-csi-ink"
-              }`}
+              className="csi-control px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2"
             >
               <span>Completed Archive</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-csi-glass text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-csi-surface text-csi-ink text-xs">
                 {metrics.completedEvents}
               </span>
             </button>
           </div>
 
           {/* View Mode Toggle */}
-          <div className={`${styles.segments} flex items-center gap-2 p-1 self-end sm:self-auto`}>
+          <div className="csi-segments flex items-center gap-2 p-1.5 self-end sm:self-auto">
             <button
               aria-pressed={viewMode === "grid"}
               onClick={() => setViewMode("grid")}
-              className={`p-2 rounded-lg text-xs font-bold transition ${
-                viewMode === "grid"
-                  ? "bg-csi-brand"
-                  : "text-csi-muted hover:text-csi-ink"
-              }`}
+              className="csi-control p-2 rounded-lg text-xs font-bold transition"
               title="Card Grid View"
             >
               <LayoutGrid className="w-4 h-4" />
@@ -370,11 +354,7 @@ export default function EventsArchivePage() {
             <button
               aria-pressed={viewMode === "table"}
               onClick={() => setViewMode("table")}
-              className={`p-2 rounded-lg text-xs font-bold transition ${
-                viewMode === "table"
-                  ? "bg-csi-brand"
-                  : "text-csi-muted hover:text-csi-ink"
-              }`}
+              className="csi-control p-2 rounded-lg text-xs font-bold transition"
               title="Table Directory View"
             >
               <List className="w-4 h-4" />
@@ -383,7 +363,7 @@ export default function EventsArchivePage() {
         </div>
 
         {/* Search & Filters */}
-        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div className="flex flex-col xl:flex-row gap-3 items-stretch xl:items-center justify-between">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-csi-muted" />
             <input
@@ -430,9 +410,9 @@ export default function EventsArchivePage() {
       {sorted.length === 0 ? (
         <div className="csi-panel bg-csi-surface rounded-2xl border border-csi-border p-12 text-center space-y-4 shadow-xl">
           <Trophy weight="duotone" className="w-12 h-12 text-csi-link mx-auto" />
-          <h3 className="text-lg font-bold text-csi-ink">No Archive Events Match Your Filters</h3>
+          <h3 className="text-lg font-bold text-csi-ink">No matching events</h3>
           <p className="text-sm text-csi-muted max-w-md mx-auto">
-            Try adjusting your search query, status tab, or branch filter to browse other hosted events.
+            Try a different search, status, mode, or branch.
           </p>
           <button
             onClick={() => {
@@ -448,7 +428,7 @@ export default function EventsArchivePage() {
         </div>
       ) : viewMode === "grid" ? (
         /* GRID CARDS VIEW */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="csi-night text-csi-ink grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {sorted.map((event) => {
             const statusInfo = statusStyles[event.status] || {
               text: event.status,
@@ -466,7 +446,7 @@ export default function EventsArchivePage() {
               >
                 {/* Top Status & Mode Bar */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`${styles.status} text-xs px-2.5 py-1 font-bold flex items-center gap-1.5 ${statusInfo.class}`}
                     >
@@ -559,7 +539,7 @@ export default function EventsArchivePage() {
                   <div className="flex items-center gap-1.5">
                     <Link
                       href={`/events/${event.id}/certificates`}
-                      className="px-2.5 py-1.5 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-accent border border-csi-border text-xs font-bold transition flex items-center gap-1"
+                      className="csi-control px-2.5 py-1.5 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-accent border border-csi-border text-xs font-bold transition flex items-center gap-1"
                       title="Certificate Studio"
                     >
                       <Award weight="duotone" className="w-3.5 h-3.5" />
@@ -568,7 +548,7 @@ export default function EventsArchivePage() {
 
                     <Link
                       href={`/events/${event.id}`}
-                      className="px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold transition flex items-center gap-1"
+                      className="csi-control px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold transition flex items-center gap-1"
                     >
                       <span>Open</span>
                       <ArrowRight weight="bold" className="w-3.5 h-3.5" />
@@ -581,8 +561,8 @@ export default function EventsArchivePage() {
         </div>
       ) : (
         /* TABLE DIRECTORY VIEW */
-        <div className="csi-panel bg-csi-surface rounded-2xl border border-csi-border shadow-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-csi-border flex items-center justify-between bg-csi-heading">
+        <div className="csi-panel csi-night text-csi-ink border border-csi-border overflow-hidden">
+          <div className="px-6 py-4 border-b border-csi-border flex items-center justify-between gap-3 flex-wrap bg-csi-raised">
             <h2 className="text-base font-bold text-csi-ink">Event Archive Directory</h2>
             <span className="text-xs text-csi-muted">
               Showing {sorted.length} events in archive
@@ -592,7 +572,7 @@ export default function EventsArchivePage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-csi-border text-csi-muted bg-csi-heading text-xs font-bold">
+                <tr className="border-b border-csi-border text-csi-muted bg-csi-field text-xs font-bold">
                   <th className="py-3 px-5 text-csi-ink">EVENT NAME</th>
                   <th className="py-3 px-5 text-csi-ink">DATE &amp; VENUE</th>
                   <th className="py-3 px-5 text-csi-ink">STATUS</th>
@@ -657,14 +637,14 @@ export default function EventsArchivePage() {
                         <div className="flex items-center justify-end gap-2">
                           <Link
                             href={`/events/${event.id}/certificates`}
-                            className="p-1.5 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-accent border border-csi-border transition"
+                            className="csi-control p-1.5 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-accent border border-csi-border transition"
                             title="Certificate Studio"
                           >
                             <Award weight="duotone" className="w-4 h-4" />
                           </Link>
                           <Link
                             href={`/events/${event.id}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-csi-link hover:text-csi-ink border border-csi-border text-xs font-bold transition shadow-sm"
+                            className="csi-control inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-csi-link hover:text-csi-ink border border-csi-border text-xs font-bold transition shadow-sm"
                           >
                             <span>Open</span>
                             <ArrowRight weight="bold" className="w-3.5 h-3.5" />

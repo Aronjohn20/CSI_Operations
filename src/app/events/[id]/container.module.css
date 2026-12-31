@@ -1,9 +1,10 @@
-.header, .panel {
-  background: var(--face);
-  border: 1px solid var(--line);
-  border-top-color: var(--highlight);
+.header {
+  --edge: var(--blue-edge);
+  --relief: var(--blue-relief);
+  background: linear-gradient(145deg, var(--royal), var(--electric) 62%);
+  border: 1px solid var(--blue-highlight);
   border-radius: 10px;
-  box-shadow: var(--surface-shadow);
+  box-shadow: inset 0 1px 0 var(--rim), 0 4px 0 var(--edge), 0 9px 16px var(--ambient);
 }
 .header > div:first-child, .header > div:first-child > div { min-width: 0; }
 :global(.csi-ui) h1.title {
@@ -33,7 +34,6 @@
 .modules p:first-child { font: 600 12px/1.4 'Chakra Petch', sans-serif; }
 .modules p + p { font-family: 'Exo 2', sans-serif; font-weight: 500; }
 .modules > div:last-child p + p { font: 700 18px/1.15 Rajdhani, sans-serif; }
-.team, .branch { box-shadow: inset 0 1px 0 var(--rim), 0 2px 0 var(--edge); }
+.team, .branch { background: var(--ocean); color: var(--platinum); box-shadow: inset 0 1px 0 var(--rim), 0 2px 0 var(--edge); }
 .sectionTitle { font-family: Oxanium, sans-serif; font-weight: 700; }
-.documentAction { background-image: var(--face); }
 .documentAction svg, .sectionTitle svg, .header svg { stroke-width: 2.6; }

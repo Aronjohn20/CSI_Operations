@@ -976,13 +976,13 @@ export default function CertificateStudioPage() {
   const totalParticipantsCount = Math.max(0, attendees.length - totalWinnersCount);
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-16">
+    <div className="event-workspace space-y-6 max-w-7xl mx-auto pb-16">
       {/* Top Header Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-csi-border pb-5">
-        <div className="flex items-center space-x-4">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-csi-border pb-5">
+        <div className="flex min-w-0 items-center space-x-4">
           <Link
             href={`/events/${event.id}`}
-            className={`csi-control ${styles.backBtn} w-10 h-10 rounded-xl flex items-center justify-center transition`}
+            className={`csi-control ${styles.backBtn} w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition`}
             title="Back to Event Details"
           >
             <ArrowLeftIcon weight="bold" size={20} />
@@ -995,10 +995,10 @@ export default function CertificateStudioPage() {
         </div>
 
         {/* Sync & Import Controls */}
-        <div className={`${styles.toolbar} flex items-center gap-2.5 flex-wrap`}>
+        <div className={`${styles.toolbar} flex items-center gap-3 flex-wrap`}>
           <Link
             href={`/events/${event.id}`}
-            className="csi-control studio-nav px-4 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition border border-csi-shine"
+            className="csi-control csi-night bg-csi-surface text-csi-ink px-4 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition border border-csi-shine"
             title="Coordinator certificates (admin)"
           >
             <ShieldCheckIcon weight="duotone" size={18} className="text-csi-link" />
@@ -1026,7 +1026,7 @@ export default function CertificateStudioPage() {
           <button
             onClick={handleSyncFromDriveSheet}
             disabled={isSyncing}
-            className="csi-control px-4 py-2.5 rounded-xl bg-csi-brand text-[14px] font-bold flex items-center gap-2 transition disabled:opacity-50"
+            className="csi-control px-4 py-2.5 rounded-xl csi-control--lime text-[14px] font-bold flex items-center gap-2 transition disabled:opacity-50"
             title="Pull latest feedback submissions directly from Google Drive Sheet"
           >
             <ArrowsClockwiseIcon weight="bold" size={17} className={isSyncing ? "animate-spin" : ""} />
@@ -1035,7 +1035,7 @@ export default function CertificateStudioPage() {
 
           <button
             onClick={handleLoadSampleAttendees}
-            className={`csi-control ${styles.backBtn} px-3.5 py-2.5 rounded-xl text-[14px] font-bold transition flex items-center gap-2`}
+            className="csi-control csi-night bg-csi-dense text-csi-ink border border-csi-border px-3.5 py-2.5 rounded-xl text-[14px] font-bold transition flex items-center gap-2"
             title="Load realistic sample CSE attendees for testing"
           >
             <UsersThreeIcon weight="duotone" size={18} className="text-csi-link" />
@@ -1073,64 +1073,64 @@ export default function CertificateStudioPage() {
         <button
           onClick={handleDownloadWinnersZip}
           disabled={isExportingWinnersZip || totalWinnersCount === 0}
-          className={`csi-control ${styles.download} ${styles.winners} p-5 flex items-center justify-between gap-2 disabled:cursor-not-allowed`}
+          className={`csi-control ${styles.download} csi-control--lime p-5 flex items-center justify-between gap-2 disabled:cursor-not-allowed`}
         >
           <div className="flex items-center gap-3">
             {isExportingWinnersZip ? (
-              <RefreshCw className="w-6 h-6 text-csi-accent animate-spin" />
+              <RefreshCw className="w-6 h-6 animate-spin" />
             ) : (
               <TrophyIcon size={30} weight="duotone" className={styles.awardIcon} />
             )}
             <div className="text-left">
-              <div className="text-lg font-extrabold">
+              <div className="text-base xl:text-lg font-extrabold">
                 {isExportingWinnersZip ? "Generating Winners PPTX..." : "Download Winners Folder (PPTX)"}
               </div>
-              <div className="text-xs text-csi-accent font-normal">
+              <div className="text-xs font-normal">
                 {isExportingWinnersZip
                   ? "Packaging customized PowerPoint slides into ZIP..."
                   : <><span className={styles.count}>{totalWinnersCount}</span> Winner(s) (Individual & Master .pptx)</>}
               </div>
             </div>
           </div>
-          <DownloadSimpleIcon weight="bold" size={20} className="text-csi-accent shrink-0" />
+          <DownloadSimpleIcon weight="bold" size={20} className="shrink-0" />
         </button>
 
         {/* BUTTON 2: Participation ZIP */}
         <button
           onClick={handleDownloadParticipationZip}
           disabled={isExportingParticipationZip || totalParticipantsCount === 0}
-          className={`csi-control ${styles.download} ${styles.ice} p-5 flex items-center justify-between gap-2 disabled:cursor-not-allowed`}
+          className={`csi-control ${styles.download} bg-csi-brand p-5 flex items-center justify-between gap-2 disabled:cursor-not-allowed`}
         >
           <div className="flex items-center gap-3">
             {isExportingParticipationZip ? (
-              <RefreshCw className="w-6 h-6 text-csi-link animate-spin" />
+              <RefreshCw className="w-6 h-6 animate-spin" />
             ) : (
               <MedalIcon size={30} weight="duotone" className={styles.awardIcon} />
             )}
             <div className="text-left">
-              <div className="text-lg font-extrabold">
+              <div className="text-base xl:text-lg font-extrabold">
                 {isExportingParticipationZip ? "Generating Participation PPTX..." : "Download Participation Folder (PPTX)"}
               </div>
-              <div className="text-xs text-csi-link font-normal">
+              <div className="text-xs font-normal">
                 {isExportingParticipationZip
                   ? "Packaging customized PowerPoint slides into ZIP..."
                   : <><span className={styles.count}>{totalParticipantsCount}</span> Participant(s) (Individual & Master .pptx)</>}
               </div>
             </div>
           </div>
-          <DownloadSimpleIcon weight="bold" size={20} className="text-csi-link shrink-0" />
+          <DownloadSimpleIcon weight="bold" size={20} className="shrink-0" />
         </button>
       </div>
 
       {/* CLOUD CERTIFICATES ARCHIVE (SHARED WITH ALL ASSOCIATES) */}
-      <div className={`csi-panel ${styles.cloud} border p-5 space-y-4`}>
+      <div className="csi-night text-csi-ink csi-panel border p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-csi-border pb-4">
           <div className="flex items-center gap-3">
-            <div className="csi-module w-10 h-10 rounded-xl bg-csi-glass border border-csi-border flex items-center justify-center text-csi-ink">
+            <div className="csi-module w-10 h-10 shrink-0 rounded-xl bg-csi-glass border border-csi-border flex items-center justify-center text-csi-ink">
               <CloudIcon weight="duotone" size={24} className="text-csi-link" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-base font-bold text-csi-ink">
                   Team Cloud Certificates
                 </h3>
@@ -1148,7 +1148,7 @@ export default function CertificateStudioPage() {
           <button
             onClick={handleCompileAllToCloud}
             disabled={isCompilingToCloud || attendees.length === 0}
-            className="csi-control px-4 py-2 rounded-xl bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+            className="csi-control px-4 py-2 rounded-xl csi-control--lime text-xs font-bold flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
             title="Generate batch vector PDFs and save directly to Supabase bucket"
           >
             <ArrowsClockwiseIcon weight="bold" size={15} className={isCompilingToCloud ? "animate-spin" : ""} />
@@ -1159,11 +1159,11 @@ export default function CertificateStudioPage() {
         {/* Cloud Files Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {/* Winners Cloud File */}
-          <div className={`csi-inset ${styles.recessedBox} rounded-xl p-4 border border-csi-border flex items-center justify-between gap-3`}>
+          <div className={`csi-inset ${styles.recessedBox} rounded-xl p-4 border border-csi-border flex flex-wrap items-center justify-between gap-3`}>
             <div className="flex items-center gap-3 min-w-0">
               <TrophyIcon weight="duotone" size={22} className="text-csi-accent shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-csi-accent truncate">
+                <div className="text-sm font-bold text-csi-accent">
                   Winners Batch Presentation (.pptx)
                 </div>
                 <div className="text-xs text-csi-muted">
@@ -1178,13 +1178,13 @@ export default function CertificateStudioPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 flex-wrap">
               {event.certificate_templates?.winners_pptx_url && (
                 <a
                   href={event.certificate_templates.winners_pptx_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-1.5 transition shadow-md"
+                  className="csi-control px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-1.5 transition shadow-md"
                   title="Download all winner slides compiled in one PowerPoint presentation"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -1196,7 +1196,7 @@ export default function CertificateStudioPage() {
                   href={event.certificate_templates.winners_pdf_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2.5 py-1.5 rounded-lg bg-csi-field border border-csi-border hover:bg-csi-raised text-csi-accent text-xs font-semibold flex items-center gap-1 transition"
+                  className="csi-control px-2.5 py-1.5 rounded-lg bg-csi-field border border-csi-border hover:bg-csi-raised text-csi-accent text-xs font-semibold flex items-center gap-1 transition"
                 >
                   <span>PDF</span>
                 </a>
@@ -1205,11 +1205,11 @@ export default function CertificateStudioPage() {
           </div>
 
           {/* Participation Cloud File */}
-          <div className={`csi-inset ${styles.recessedBox} rounded-xl p-4 border border-csi-border flex items-center justify-between gap-3`}>
+          <div className={`csi-inset ${styles.recessedBox} rounded-xl p-4 border border-csi-border flex flex-wrap items-center justify-between gap-3`}>
             <div className="flex items-center gap-3 min-w-0">
               <MedalIcon weight="duotone" size={22} className="text-csi-link shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-csi-link truncate">
+                <div className="text-sm font-bold text-csi-link">
                   Participation Batch Presentation (.pptx)
                 </div>
                 <div className="text-xs text-csi-muted">
@@ -1224,13 +1224,13 @@ export default function CertificateStudioPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 flex-wrap">
               {event.certificate_templates?.participation_master_pptx_url && (
                 <a
                   href={event.certificate_templates.participation_master_pptx_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-1.5 transition shadow-md"
+                  className="csi-control px-3 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-1.5 transition shadow-md"
                   title="Download all participant slides compiled in one PowerPoint presentation"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -1242,7 +1242,7 @@ export default function CertificateStudioPage() {
                   href={event.certificate_templates.participation_pdf_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2.5 py-1.5 rounded-lg bg-csi-field border border-csi-border hover:bg-csi-raised text-csi-link text-xs font-semibold flex items-center gap-1 transition"
+                  className="csi-control px-2.5 py-1.5 rounded-lg bg-csi-field border border-csi-border hover:bg-csi-raised text-csi-link text-xs font-semibold flex items-center gap-1 transition"
                 >
                   <span>PDF</span>
                 </a>
@@ -1260,7 +1260,7 @@ export default function CertificateStudioPage() {
 
       {/* COMPACT WINNER SELECTION (ONLY SHOWN WHEN PARTICIPANTS ARE LOADED) */}
       {attendees.length > 0 && (
-        <div className={`csi-panel response-module ${styles.roster} border p-5 space-y-4`}>
+        <div className={`csi-night text-csi-ink csi-panel response-module ${styles.roster} border p-5 space-y-4`}>
           <div className="flex items-center justify-between flex-wrap gap-2">
             <span className="roster-heading text-sm font-bold text-csi-ink flex items-center gap-2">
               <TrophyIcon weight="duotone" size={18} className="text-csi-accent" />
@@ -1289,7 +1289,7 @@ export default function CertificateStudioPage() {
                         isChecked ? "bg-csi-raised text-csi-accent font-bold" : "text-csi-muted hover:bg-csi-raised"
                       }`}
                     >
-                      <span className="truncate">{formatCertificateName(a.name)}</span>
+                      <span className="min-w-0 break-words">{formatCertificateName(a.name)}</span>
                       <input
                         type="checkbox"
                         checked={isChecked}
@@ -1316,15 +1316,15 @@ export default function CertificateStudioPage() {
                     <label
                       key={key}
                       className={`${styles.rosterRow} flex items-center justify-between p-1.5 rounded text-xs cursor-pointer ${
-                        isChecked ? "bg-csi-raised text-csi-ink font-bold" : "text-csi-muted hover:bg-csi-raised"
+                        isChecked ? "bg-csi-raised text-csi-accent font-bold" : "text-csi-muted hover:bg-csi-raised"
                       }`}
                     >
-                      <span className="truncate">{formatCertificateName(a.name)}</span>
+                      <span className="min-w-0 break-words">{formatCertificateName(a.name)}</span>
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleWinner(key, "2nd")}
-                        className="response-check rounded border-csi-shine text-csi-muted focus:ring-0 ml-2"
+                        className="response-check rounded border-csi-border text-csi-accent focus:ring-0 ml-2"
                       />
                     </label>
                   );
@@ -1349,7 +1349,7 @@ export default function CertificateStudioPage() {
                         isChecked ? "bg-csi-raised text-csi-accent font-bold" : "text-csi-muted hover:bg-csi-raised"
                       }`}
                     >
-                      <span className="truncate">{formatCertificateName(a.name)}</span>
+                      <span className="min-w-0 break-words">{formatCertificateName(a.name)}</span>
                       <input
                         type="checkbox"
                         checked={isChecked}
@@ -1368,7 +1368,7 @@ export default function CertificateStudioPage() {
       {/* PPTX TEMPLATE UPLOAD BOXES */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {/* Appreciation Template Box */}
-        <div className={`csi-panel ${styles.template} ${styles.winners} border p-5 space-y-3`}>
+        <div className={`csi-night text-csi-ink csi-panel ${styles.template} ${styles.winners} border p-5 space-y-3`}>
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-csi-accent flex items-center gap-2">
               <TrophyIcon weight="duotone" size={18} className="text-csi-accent" />
@@ -1401,7 +1401,7 @@ export default function CertificateStudioPage() {
                     text: "Switched to Official CSI SB RSET Appreciation Certificate vector template.",
                   });
                 }}
-                className="csi-control text-xs px-2.5 py-1 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link hover:text-csi-ink flex items-center gap-1 font-bold border border-csi-border transition"
+                className="csi-control text-xs px-2.5 py-1 rounded-lg bg-csi-brand flex items-center gap-1 font-bold border border-csi-border transition"
                 title="Reset to built-in official CSI SB RSET vector template"
               >
                 <ArrowCounterClockwiseIcon weight="bold" size={13} />
@@ -1410,9 +1410,9 @@ export default function CertificateStudioPage() {
             </div>
           </div>
 
-          <label className={`csi-inset ${styles.recessedBox} flex items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-csi-border hover:border-csi-shine text-csi-accent text-xs font-bold cursor-pointer transition`}>
-            <UploadSimpleIcon weight="bold" size={16} className="text-csi-accent" />
-            <span className="truncate">
+          <label className={`csi-inset ${styles.recessedBox} flex items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-csi-border hover:border-csi-shine text-csi-ink text-xs font-bold cursor-pointer transition`}>
+            <UploadSimpleIcon weight="bold" size={16} className="shrink-0 text-csi-accent" />
+            <span className="min-w-0">
               {appreciationPptxFile
                 ? `Loaded: ${appreciationPptxFile.name}`
                 : appreciationTemplate
@@ -1429,7 +1429,7 @@ export default function CertificateStudioPage() {
         </div>
 
         {/* Participation Template Box */}
-        <div className={`csi-panel ${styles.template} ${styles.ice} border p-5 space-y-3`}>
+        <div className={`csi-night text-csi-ink csi-panel ${styles.template} ${styles.ice} border p-5 space-y-3`}>
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-csi-link flex items-center gap-2">
               <MedalIcon weight="duotone" size={18} className="text-csi-link" />
@@ -1462,7 +1462,7 @@ export default function CertificateStudioPage() {
                     text: "Switched to Official CSI SB RSET Participation Certificate vector template.",
                   });
                 }}
-                className="csi-control text-xs px-2.5 py-1 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link hover:text-csi-ink flex items-center gap-1 font-bold border border-csi-border transition"
+                className="csi-control text-xs px-2.5 py-1 rounded-lg bg-csi-brand flex items-center gap-1 font-bold border border-csi-border transition"
                 title="Reset to built-in official CSI SB RSET vector template"
               >
                 <ArrowCounterClockwiseIcon weight="bold" size={13} />
@@ -1471,9 +1471,9 @@ export default function CertificateStudioPage() {
             </div>
           </div>
 
-          <label className={`csi-inset ${styles.recessedBox} flex items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-csi-border hover:border-csi-shine text-csi-link text-xs font-bold cursor-pointer transition`}>
-            <UploadSimpleIcon weight="bold" size={16} className="text-csi-link" />
-            <span className="truncate">
+          <label className={`csi-inset ${styles.recessedBox} flex items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-csi-border hover:border-csi-shine text-csi-ink text-xs font-bold cursor-pointer transition`}>
+            <UploadSimpleIcon weight="bold" size={16} className="shrink-0 text-csi-link" />
+            <span className="min-w-0">
               {participationPptxFile
                 ? `Loaded: ${participationPptxFile.name}`
                 : participationTemplate
@@ -1493,7 +1493,7 @@ export default function CertificateStudioPage() {
       {/* IMPORT RESPONSES MODAL */}
       {isImportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
-          <div className={`csi-panel ${styles.cloud} border w-full max-w-lg rounded-2xl p-6 space-y-5`}>
+          <div className="csi-night text-csi-ink csi-panel border w-full max-w-lg rounded-2xl p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-csi-border pb-3">
               <div className="flex items-center gap-2.5">
                 <TableIcon weight="duotone" size={22} className="text-csi-link" />
@@ -1508,16 +1508,12 @@ export default function CertificateStudioPage() {
             </div>
 
             {/* Import Method Tabs */}
-            <div className={`${styles.segments} grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 text-xs font-bold`}>
+            <div className="csi-segments grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 text-xs font-bold">
               <button
                 type="button"
                 aria-pressed={importMethod === "file"}
                 onClick={() => setImportMethod("file")}
-                className={`py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition ${
-                  importMethod === "file"
-                    ? "bg-csi-brand"
-                    : "text-csi-muted hover:text-csi-ink"
-                }`}
+                className="csi-control py-2 px-1 flex items-center justify-center gap-1.5"
               >
                 <UploadSimpleIcon weight="bold" size={14} />
                 <span>Upload File</span>
@@ -1526,11 +1522,7 @@ export default function CertificateStudioPage() {
                 type="button"
                 aria-pressed={importMethod === "sheet"}
                 onClick={() => setImportMethod("sheet")}
-                className={`py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition ${
-                  importMethod === "sheet"
-                    ? "bg-csi-brand"
-                    : "text-csi-muted hover:text-csi-ink"
-                }`}
+                className="csi-control py-2 px-1 flex items-center justify-center gap-1.5"
               >
                 <Link2 className="w-3.5 h-3.5" />
                 <span>Google Sheet</span>
@@ -1539,11 +1531,7 @@ export default function CertificateStudioPage() {
                 type="button"
                 aria-pressed={importMethod === "paste"}
                 onClick={() => setImportMethod("paste")}
-                className={`py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition ${
-                  importMethod === "paste"
-                    ? "bg-csi-brand"
-                    : "text-csi-muted hover:text-csi-ink"
-                }`}
+                className="csi-control py-2 px-1 flex items-center justify-center gap-1.5"
               >
                 <Clipboard className="w-3.5 h-3.5" />
                 <span>Paste Table</span>
@@ -1552,11 +1540,7 @@ export default function CertificateStudioPage() {
                 type="button"
                 aria-pressed={importMethod === "sample"}
                 onClick={() => setImportMethod("sample")}
-                className={`py-2 px-2.5 rounded-lg flex items-center justify-center gap-1.5 transition ${
-                  importMethod === "sample"
-                    ? "bg-csi-brand"
-                    : "text-csi-muted hover:text-csi-ink"
-                }`}
+                className="csi-control py-2 px-1 flex items-center justify-center gap-1.5"
               >
                 <UsersThreeIcon weight="duotone" size={15} />
                 <span>Sample Data</span>
@@ -1569,7 +1553,7 @@ export default function CertificateStudioPage() {
                 <p className="text-xs text-csi-muted">
                   Upload an Excel spreadsheet or CSV file with respondent names:
                 </p>
-                <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-csi-border hover:border-csi-shine rounded-xl bg-csi-field cursor-pointer transition text-center space-y-2">
+                <label className="csi-inset flex flex-col items-center justify-center p-6 border-2 border-dashed border-csi-border hover:border-csi-shine rounded-xl bg-csi-field cursor-pointer transition text-center space-y-2">
                   <FileSpreadsheet className="w-8 h-8 text-csi-link" />
                   <span className="text-sm font-bold text-csi-ink">Click to choose Excel or CSV file</span>
                   <span className="text-xs text-csi-muted">Supports .xlsx, .xls, .csv, .tsv</span>
@@ -1607,7 +1591,7 @@ export default function CertificateStudioPage() {
                   type="button"
                   onClick={handleImportGoogleSheetUrl}
                   disabled={isImporting || !importSheetUrl.trim()}
-                  className="w-full py-2.5 rounded-xl bg-csi-brand text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
+                  className="w-full py-2.5 rounded-xl csi-control csi-control--lime text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isImporting ? "animate-spin" : ""}`} />
                   <span>{isImporting ? "Connecting Sheet..." : "Connect & Fetch Responses"}</span>
@@ -1632,7 +1616,7 @@ export default function CertificateStudioPage() {
                   type="button"
                   onClick={handleImportPastedData}
                   disabled={!importPastedText.trim()}
-                  className="w-full py-2.5 rounded-xl bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
+                  className="w-full py-2.5 rounded-xl csi-control csi-control--lime text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
                 >
                   <Clipboard className="w-3.5 h-3.5" />
                   <span>Parse &amp; Import Participants</span>
@@ -1660,7 +1644,7 @@ export default function CertificateStudioPage() {
                     handleLoadSampleAttendees();
                     setIsImportModalOpen(false);
                   }}
-                  className="w-full py-2.5 rounded-xl bg-csi-brand text-xs font-bold flex items-center justify-center gap-2 transition shadow-lg"
+                  className="w-full py-2.5 rounded-xl bg-csi-dense border border-csi-border text-xs font-bold flex items-center justify-center gap-2 transition shadow-lg"
                 >
                   <Users className="w-4 h-4" />
                   <span>Load Sample Attendees Now</span>

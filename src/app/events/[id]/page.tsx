@@ -1055,9 +1055,9 @@ export default function EventContainerPage() {
   };
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto pb-12">
+    <div className="event-workspace space-y-8 max-w-6xl mx-auto pb-12">
       {/* Top Header Navigation */}
-      <div className={`${styles.header} flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5`}>
+      <div className={`csi-night ${styles.header} flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5`}>
         <div className="flex items-center space-x-4">
           <Link
             href="/events"
@@ -1079,8 +1079,8 @@ export default function EventContainerPage() {
                 {event.mode}
               </span>
             </div>
-            <p className="font-mono text-[12px] text-csi-muted mt-1">
-              Event Container ID: <span className="break-all font-mono text-csi-link font-semibold">{event.id}</span>
+            <p className="font-mono text-[12px] text-csi-ink mt-1">
+              Event Container ID: <span className="break-all font-mono text-csi-ink font-semibold">{event.id}</span>
             </p>
           </div>
         </div>
@@ -1101,7 +1101,7 @@ export default function EventContainerPage() {
             <button
               onClick={() => handleUpdateStatus("confirmed")}
               disabled={isUpdatingStatus}
-              className="px-4 py-2 rounded-xl bg-csi-brand hover:bg-csi-raised text-csi-ink text-xs font-bold flex items-center gap-2 transition shadow-lg border border-csi-shine disabled:opacity-50"
+              className="csi-control csi-control--lime px-4 py-2 flex items-center gap-2 disabled:opacity-50"
               title="Reopen event into Active containers"
             >
               <RotateCcw className="w-4 h-4" />
@@ -1121,8 +1121,8 @@ export default function EventContainerPage() {
       </div>
 
       {/* Event Overview Card with Larger Fonts */}
-      <div className={`${styles.panel} border p-6 space-y-5`}>
-        <div className={`${styles.modules} grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5`}>
+      <div className="csi-night text-csi-ink csi-panel border p-6 space-y-5">
+        <div className={`${styles.modules} grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4`}>
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-link">
               <Calendar className="w-5 h-5" />
@@ -1154,7 +1154,7 @@ export default function EventContainerPage() {
           </div>
 
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-positive">
+            <div className="w-11 h-11 rounded-xl bg-csi-field border border-csi-border flex items-center justify-center text-csi-link">
               <Users className="w-5 h-5" />
             </div>
             <div>
@@ -1209,10 +1209,10 @@ export default function EventContainerPage() {
 
         <div className="space-y-6">
           {/* RSMS Notice */}
-          <div className={`${styles.panel} border p-6 space-y-4`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="csi-panel border p-6 space-y-4">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
               <span className={`${styles.sectionTitle} text-lg font-bold text-csi-ink tracking-wide flex items-center gap-2`}>
-                <FileText className="w-5 h-5 text-csi-muted" />
+                <FileText className="w-5 h-5 text-csi-link" />
                 RSMS Notice (Official Black &amp; White)
               </span>
 
@@ -1233,7 +1233,7 @@ export default function EventContainerPage() {
                       exportBitlyUrl
                     )
                   }
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-ink border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} bg-csi-brand px-4 py-2 flex items-center gap-2`}
                   title="Direct Download as PDF"
                 >
                   <Download className="w-4 h-4" />
@@ -1254,7 +1254,7 @@ export default function EventContainerPage() {
                       exportBitlyUrl
                     )
                   }
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} bg-csi-brand px-4 py-2 flex items-center gap-2`}
                   title="Direct Download as Word (.doc)"
                 >
                   <FileDown className="w-4 h-4" />
@@ -1265,7 +1265,7 @@ export default function EventContainerPage() {
                     const fullNoticeText = `${event.event_name.toUpperCase()}\n\n${rsmsDescription}\n\nDate: ${formattedDateFull}\nTime: ${timeFormatted}\n${venueLabel}: ${event.venue}\n\nStudent Coordinators:\n${coordinatorListWithClass.join("\n")}\n\nFaculty Coordinator: ${facultyCoordinator}\n\nRegistration Link: ${exportBitlyUrl}`;
                     copyToClipboard(fullNoticeText, "rsmsNotice");
                   }}
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} bg-csi-brand px-4 py-2 flex items-center gap-2`}
                   title="Copy formatted notice to clipboard"
                 >
                   <Copy className="w-4 h-4" />
@@ -1318,9 +1318,9 @@ export default function EventContainerPage() {
           </div>
 
           {/* Permission Letter */}
-          <div className={`${styles.panel} border p-6 space-y-4`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className={`${styles.sectionTitle} text-lg font-bold text-csi-link tracking-wide flex items-center gap-2`}>
+          <div className="csi-panel border p-6 space-y-4">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+              <span className={`${styles.sectionTitle} text-lg font-bold text-csi-ink tracking-wide flex items-center gap-2`}>
                 <FileText className="w-5 h-5 text-csi-link" />
                 Permission Letter to Principal
               </span>
@@ -1331,7 +1331,7 @@ export default function EventContainerPage() {
                   type="button"
                   onClick={handleGenerateCrispPermission}
                   disabled={isGeneratingPermission}
-                  className="px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised disabled:opacity-60 text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className="csi-control csi-control--lime px-4 py-2 flex items-center gap-2"
                   title="Generate crisp 2-paragraph summary using Gemini (with local fallback)"
                 >
                   <RefreshCw className={`w-4 h-4 ${isGeneratingPermission ? "animate-spin" : ""}`} />
@@ -1346,7 +1346,7 @@ export default function EventContainerPage() {
                     }
                     setIsEditingPermission((prev) => !prev);
                   }}
-                  className="px-4 py-2 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-ink border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow"
+                  className="px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-ink border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow"
                 >
                   <span>{isEditingPermission ? "Done Editing" : "Edit Text"}</span>
                 </button>
@@ -1365,7 +1365,7 @@ export default function EventContainerPage() {
                       event.mode
                     )
                   }
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} bg-csi-brand px-4 py-2 flex items-center gap-2`}
                   title="Direct Download as PDF"
                 >
                   <Download className="w-4 h-4" />
@@ -1386,7 +1386,7 @@ export default function EventContainerPage() {
                       event.mode
                     )
                   }
-                  className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                  className={`csi-control ${styles.documentAction} bg-csi-brand px-4 py-2 flex items-center gap-2`}
                   title="Direct Download as Word (.doc)"
                 >
                   <FileDown className="w-4 h-4" />
@@ -1477,10 +1477,10 @@ export default function EventContainerPage() {
           </div>
 
           {/* Registration Form */}
-          <div className={`${styles.panel} registration-surface border p-6 space-y-4`}>
+          <div className="csi-night text-csi-ink csi-panel registration-surface border p-4 sm:p-6 space-y-4">
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <span className={`${styles.sectionTitle} text-lg font-bold text-csi-link tracking-wide flex items-center gap-2`}>
+                <span className={`${styles.sectionTitle} text-lg font-bold text-csi-ink tracking-wide flex items-center gap-2`}>
                   <ExternalLink className="w-5 h-5 text-csi-link" />
                   Registration Form
                 </span>
@@ -1488,7 +1488,7 @@ export default function EventContainerPage() {
                   <button
                     type="button"
                     onClick={() => setShowRegPreview(!showRegPreview)}
-                    className="text-[13px] px-3 py-1 rounded-full bg-csi-field hover:bg-csi-raised text-csi-link font-bold border border-csi-border flex items-center gap-1.5 transition"
+                    className={`csi-control px-3 py-1 flex items-center gap-1.5 ${showRegPreview ? "csi-control--lime" : "bg-csi-field text-csi-link hover:bg-csi-raised"}`}
                   >
                     {showRegPreview ? <EyeOff className="w-3.5 h-3.5 text-csi-link" /> : <Eye className="w-3.5 h-3.5 text-csi-link" />}
                     <span>{showRegPreview ? "Hide Preview" : "Show Preview"}</span>
@@ -1578,19 +1578,19 @@ export default function EventContainerPage() {
                   </div>
 
                   {/* Bitly Shortlink Row */}
-                  <div className="pt-2 border-t border-csi-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-                    <div className="flex items-center gap-2 flex-wrap">
+                  <div className="pt-2 border-t border-csi-border flex flex-wrap flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
+                    <div className="flex min-w-0 max-w-full items-center gap-2 flex-wrap">
                       <span className="px-2 py-0.5 rounded bg-csi-field text-csi-link font-bold font-mono text-xs border border-csi-border">
                         BITLY LINK
                       </span>
                       {isEditingBitly ? (
-                        <div className="flex items-center gap-1.5 flex-wrap">
+                        <div className="flex min-w-0 max-w-full items-center gap-1.5 flex-wrap">
                           <input
                             type="text"
                             value={customBitlyInput}
                             onChange={(e) => setCustomBitlyInput(e.target.value)}
                             placeholder="https://bit.ly/your-link"
-                            className="px-2.5 py-1 bg-csi-field border border-csi-border rounded text-csi-link text-xs font-mono focus:outline-none focus:ring-1 focus:ring-csi-focus"
+                            className="max-w-full px-2.5 py-1 bg-csi-field border border-csi-border rounded text-csi-link text-xs font-mono focus:outline-none focus:ring-1 focus:ring-csi-focus"
                           />
                           <button
                             type="button"
@@ -1623,7 +1623,7 @@ export default function EventContainerPage() {
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => copyToClipboard(effectiveBitlyUrl, "bitlyUrl")}
@@ -1796,8 +1796,8 @@ export default function EventContainerPage() {
                       disabled={isTogglingRegistration}
                       className={`px-4 py-2.5 rounded-xl text-[16px] font-bold border transition flex items-center gap-2 ${
                         event.is_registration_closed
-                          ? "bg-csi-glass hover:bg-csi-raised text-csi-muted border-csi-border"
-                          : "bg-csi-field hover:bg-csi-raised text-csi-danger border-csi-border"
+                          ? "csi-control csi-control--lime"
+                          : "bg-csi-field hover:bg-csi-raised text-csi-ink border-csi-border"
                       }`}
                     >
                       {isTogglingRegistration ? (
@@ -1832,10 +1832,10 @@ export default function EventContainerPage() {
           </div>
 
           {/* Feedback Form & QR Code */}
-          <div className={`${styles.panel} registration-surface response-module border p-6 space-y-4`}>
+          <div className="csi-night text-csi-ink csi-panel registration-surface response-module border p-4 sm:p-6 space-y-4">
             <div>
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <span className={`${styles.sectionTitle} text-lg font-bold text-csi-link tracking-wide flex items-center gap-2`}>
+                <span className={`${styles.sectionTitle} text-lg font-bold text-csi-ink tracking-wide flex items-center gap-2`}>
                   <QrCode className="w-5 h-5 text-csi-link" />
                   Feedback Form &amp; QR Code
                 </span>
@@ -1843,7 +1843,7 @@ export default function EventContainerPage() {
                   <button
                     type="button"
                     onClick={() => setShowFeedbackPreview(!showFeedbackPreview)}
-                    className="text-[13px] px-3 py-1 rounded-full bg-csi-field hover:bg-csi-raised text-csi-link font-bold border border-csi-border flex items-center gap-1.5 transition"
+                    className={`csi-control px-3 py-1 flex items-center gap-1.5 ${showFeedbackPreview ? "csi-control--lime" : "bg-csi-field text-csi-link hover:bg-csi-raised"}`}
                   >
                     {showFeedbackPreview ? <EyeOff className="w-3.5 h-3.5 text-csi-link" /> : <Eye className="w-3.5 h-3.5 text-csi-link" />}
                     <span>{showFeedbackPreview ? "Hide Preview" : "Show Preview"}</span>
@@ -1940,7 +1940,7 @@ export default function EventContainerPage() {
                     )}
                   </div>
 
-                  <div className="space-y-3 text-center sm:text-left flex-1">
+                  <div className="min-w-0 max-w-full space-y-3 text-center sm:text-left flex-1">
                     <p className="form-url font-mono text-[17px] break-all">
                       {event.feedback_google_form_url || mockFeedbackUrl}
                     </p>
@@ -2045,16 +2045,16 @@ export default function EventContainerPage() {
                       {activeFeedbackQuestions.map((q, idx) => (
                         <div
                           key={q.id || idx}
-                          className="p-4 rounded-xl bg-csi-field border border-csi-border space-y-2 text-[17px]"
+                          className="p-3 sm:p-4 rounded-xl bg-csi-field border border-csi-border space-y-2 text-[17px]"
                         >
                           <div className="flex items-center justify-between flex-wrap gap-2">
-                            <div className="flex items-center gap-2">
+                            <div className="flex min-w-0 items-start gap-2">
                               <span className="text-csi-link font-bold font-mono">{idx + 1}.</span>
-                              <span className="font-bold text-csi-ink">{q.title}</span>
+                              <span className="min-w-0 [overflow-wrap:anywhere] font-bold text-csi-ink">{q.title}</span>
                               <span className="text-csi-danger font-bold">*</span>
                             </div>
                             {q.po_mapping && q.po_mapping.length > 0 && (
-                              <div className="flex items-center gap-1.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
                                 {q.po_mapping.map((po) => (
                                   <span
                                     key={po}
@@ -2068,12 +2068,12 @@ export default function EventContainerPage() {
                             )}
                           </div>
 
-                          <p className="text-csi-muted text-[16px] leading-relaxed pl-5">
+                          <p className="text-csi-muted text-[16px] leading-relaxed break-words sm:pl-5">
                             {q.description}
                           </p>
 
                           {q.type === "likert_scale" ? (
-                            <div className="pl-5 pt-2 flex flex-wrap gap-2 sm:gap-4 text-xs font-semibold text-csi-muted">
+                            <div className="sm:pl-5 pt-2 flex flex-wrap gap-2 sm:gap-4 text-xs font-semibold text-csi-muted">
                               {["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"].map((opt) => (
                                 <label key={opt} className="flex items-center gap-1.5 cursor-default">
                                   <span className="w-3.5 h-3.5 rounded-full border border-csi-border inline-block" />
@@ -2155,8 +2155,8 @@ export default function EventContainerPage() {
                       disabled={isTogglingFeedback}
                       className={`px-4 py-2.5 rounded-xl text-[16px] font-bold border transition flex items-center gap-2 ${
                         event.is_feedback_closed
-                          ? "bg-csi-glass hover:bg-csi-raised text-csi-muted border-csi-border"
-                          : "bg-csi-field hover:bg-csi-raised text-csi-danger border-csi-border"
+                          ? "csi-control csi-control--lime"
+                          : "bg-csi-field hover:bg-csi-raised text-csi-ink border-csi-border"
                       }`}
                     >
                       {isTogglingFeedback ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
@@ -2178,10 +2178,10 @@ export default function EventContainerPage() {
           </div>
 
         {/* Phase 5: Certificate Generation Studio Banner */}
-        <div className="csi-panel bg-csi-surface rounded-2xl border border-csi-border p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="csi-night text-csi-ink csi-panel bg-csi-surface rounded-2xl border border-csi-border p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="text-xs px-3 py-1 rounded-full bg-csi-glass text-csi-accent font-bold border border-csi-border">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs px-3 py-1 rounded-full bg-csi-field text-csi-accent font-bold border border-csi-border">
                 Phase 5 • Attendees &amp; Winners
               </span>
               {event.feedback_attendees && event.feedback_attendees.length > 0 && (
@@ -2209,7 +2209,7 @@ export default function EventContainerPage() {
 
         {/* Attendance Sheet - Only for Offline events */}
         {event.mode === "Online" ? (
-          <div className={`${styles.panel} response-module border p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}>
+          <div className="csi-night text-csi-ink csi-panel response-module border p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-csi-glass border border-csi-border flex items-center justify-center text-csi-link shrink-0">
                 <FileText className="w-6 h-6" />
@@ -2230,10 +2230,10 @@ export default function EventContainerPage() {
             </div>
           </div>
         ) : (
-          <div className={`${styles.panel} response-module border p-6 space-y-5`}>
-          <div className="response-toolbar flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="csi-panel response-module border p-6 space-y-5">
+          <div className="response-toolbar flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-bold text-csi-positive tracking-wide flex items-center gap-2">
+              <h3 className="text-lg font-bold text-csi-ink tracking-wide flex items-center gap-2">
                 <FileText className="w-5 h-5" />
                 Attendance Sheet (With RSET &amp; CSI Official Logos)
               </h3>
@@ -2259,7 +2259,7 @@ export default function EventContainerPage() {
                     event.registered_attendees
                   )
                 }
-                className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-positive border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                className={`csi-control ${styles.documentAction} bg-csi-brand px-4 py-2 flex items-center gap-2`}
                 title="Direct Download Attendance Sheet as PDF"
               >
                 <Download className="w-4 h-4" />
@@ -2276,7 +2276,7 @@ export default function EventContainerPage() {
                     event.registered_attendees
                   )
                 }
-                className={`csi-control ${styles.documentAction} px-4 py-2 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-link border border-csi-border text-[16px] font-bold flex items-center gap-2 transition shadow`}
+                className={`csi-control ${styles.documentAction} bg-csi-brand px-4 py-2 flex items-center gap-2`}
                 title="Direct Download Attendance Sheet as Word (.doc)"
               >
                 <FileDown className="w-4 h-4" />
@@ -2385,7 +2385,7 @@ export default function EventContainerPage() {
       {/* GOOGLE APPS SCRIPT GENERATOR MODAL */}
       {isScriptModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
-          <div className="csi-panel registration-surface border w-full max-w-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
+          <div className="csi-night text-csi-ink csi-panel registration-surface border w-full max-w-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-csi-border pb-3 shrink-0">
               <div className="flex items-center gap-2.5 text-csi-ink font-bold text-base">
                 <FileCode className="w-5 h-5 text-csi-link" />
@@ -2472,14 +2472,14 @@ export default function EventContainerPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleCopyScript}
-                  className="px-4 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-1.5 transition shadow"
+                  className="px-4 py-1.5 rounded-lg csi-control csi-control--lime text-xs font-bold flex items-center gap-1.5 transition shadow"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{scriptCopied ? "Copied!" : "Copy Full Script"}</span>
                 </button>
                 <button
                   onClick={() => setIsScriptModalOpen(false)}
-                  className="px-3.5 py-1.5 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-muted text-xs font-bold transition"
+                  className="px-3.5 py-1.5 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-muted text-xs font-bold transition"
                 >
                   Close
                 </button>
@@ -2492,7 +2492,7 @@ export default function EventContainerPage() {
       {/* GOOGLE SHEET REGISTRATIONS IMPORT MODAL */}
       {isSyncModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
-          <div className="csi-panel registration-surface response-module border w-full max-w-lg p-6 space-y-5 shadow-2xl">
+          <div className="csi-night text-csi-ink csi-panel registration-surface response-module border w-full max-w-lg p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-csi-border pb-3">
               <div className="flex items-center gap-2.5 text-csi-ink font-bold text-base">
                 <FileSpreadsheet className="w-5 h-5 text-csi-positive" />
@@ -2565,7 +2565,7 @@ export default function EventContainerPage() {
                     <button
                       type="submit"
                       disabled={isSyncing || !sheetInput.trim()}
-                      className="px-4 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
+                      className="px-4 py-1.5 rounded-lg csi-control csi-control--lime disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
                     >
                       {isSyncing ? "Mapping..." : "Sync Attendees"}
                     </button>
@@ -2580,7 +2580,7 @@ export default function EventContainerPage() {
       {/* FEEDBACK GOOGLE APPS SCRIPT GENERATOR MODAL */}
       {isFeedbackScriptModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
-          <div className="csi-panel registration-surface border w-full max-w-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
+          <div className="csi-night text-csi-ink csi-panel registration-surface border w-full max-w-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-csi-border pb-3 shrink-0">
               <div className="flex items-center gap-2.5 text-csi-ink font-bold text-base">
                 <FileCode className="w-5 h-5 text-csi-link" />
@@ -2667,14 +2667,14 @@ export default function EventContainerPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleCopyFeedbackScript}
-                  className="px-4 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised text-xs font-bold flex items-center gap-1.5 transition shadow"
+                  className="px-4 py-1.5 rounded-lg csi-control csi-control--lime text-xs font-bold flex items-center gap-1.5 transition shadow"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{feedbackScriptCopied ? "Copied!" : "Copy Full Script"}</span>
                 </button>
                 <button
                   onClick={() => setIsFeedbackScriptModalOpen(false)}
-                  className="px-3.5 py-1.5 rounded-lg bg-csi-glass hover:bg-csi-raised text-csi-muted text-xs font-bold transition"
+                  className="px-3.5 py-1.5 rounded-lg bg-csi-field hover:bg-csi-raised text-csi-muted text-xs font-bold transition"
                 >
                   Close
                 </button>
@@ -2687,7 +2687,7 @@ export default function EventContainerPage() {
       {/* FEEDBACK SHEET RESPONSES IMPORT MODAL */}
       {isFeedbackSyncModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-csi-veil backdrop-blur-md">
-          <div className="csi-panel registration-surface response-module border w-full max-w-lg p-6 space-y-5 shadow-2xl">
+          <div className="csi-night text-csi-ink csi-panel registration-surface response-module border w-full max-w-lg p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-csi-border pb-3">
               <div className="flex items-center gap-2.5 text-csi-ink font-bold text-base">
                 <FileSpreadsheet className="w-5 h-5 text-csi-positive" />
@@ -2759,7 +2759,7 @@ export default function EventContainerPage() {
                     <button
                       type="submit"
                       disabled={isFeedbackSyncing || !feedbackSheetInput.trim()}
-                      className="px-4 py-1.5 rounded-lg bg-csi-brand hover:bg-csi-raised disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
+                      className="px-4 py-1.5 rounded-lg csi-control csi-control--lime disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow"
                     >
                       {isFeedbackSyncing ? "Mapping..." : "Sync Responses"}
                     </button>
